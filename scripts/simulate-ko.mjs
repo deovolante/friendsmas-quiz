@@ -374,6 +374,44 @@ async function main() {
   hs = await advance('skip')
   check('the bee can be ended early', hs.state.phase === 'leaderboard')
 
+  // -------------------------------------------------------------------------
+  section('Game 4: a steal on a word that beats everyone, repeated taps, skipped joker')
+  await host('host_reset_game')
+  await advance()
+  await advance()
+  await advance()
+  let step = (await hostState()).state.step
+  await Promise.all([
+    fails(host('host_ko', { p_expected_step: step, p_action: 'life_down', p_arg: A.id })),
+    fails(host('host_ko', { p_expected_step: step, p_action: 'life_down', p_arg: A.id })),
+  ])
+  hs = await hostState()
+  check('a doubled "take a life" tap only takes one', lives(hs, A) === 1, `lives ${lives(hs, A)}`)
+  check('a guest in the bee cannot be removed', (await fails(host('host_remove_guest', { p_guest: A.id }))) !== null)
+  for (const p of players.slice(3)) {
+    await ko('life_down', p.id)
+    await ko('life_down', p.id)
+  }
+  await heat({ expectPoints: false }) // word 1: A, B and C all right
+  await ko('life_down', B.id)
+  await ko('life_down', C.id)
+  await advance() // -> word 2, with A, B and C on one life each
+  ;({ s: hs } = await heat({ wrong: [A, B, C], ghosts: [D], ghostsFirst: true, expectPoints: false }))
+  check('a word that beats everyone left keeps them all in, even with a steal',
+    hs.state.ko.result.reinstated === true && [A, B, C].every((p) => lives(hs, p) === 1), JSON.stringify(hs.state.ko.result))
+  check('the stealer comes back as well, and nobody is crowned', hs.state.ko.result.back === D.id && lives(hs, D) === 1 && alive(hs).length === 4)
+  hs = await advance()
+  check('the bee carries on to the next word', hs.state.ko.stage === 'ready' && hs.state.ko.champion_id == null, hs.state.ko.stage)
+
+  await host('host_reset_game')
+  await advance()
+  hs = await advance() // round intro
+  const skipTeam = hs.state.teams[0].id
+  await rpc('play_joker', { p_code: CODE, p_token: players.find((p) => hs.state.guests.find((g) => g.id === p.id).team_id === skipTeam).token })
+  hs = await advance('skip')
+  check('skipping a round hands back a joker played on it',
+    hs.state.round.title === 'After' && hs.state.teams.find((t) => t.id === skipTeam).joker_used === false && hs.state.round.jokers.length === 0)
+
   console.log(`\n${passed} passed, ${failures.length} failed`)
   if (failures.length) {
     for (const f of failures) console.log(`  - ${f}`)

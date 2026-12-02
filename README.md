@@ -24,7 +24,8 @@ Things worth knowing:
 
 - A question closes by itself when the timer ends or when everyone has answered.
 - Each question reveals in stages: how answers were spread, then the answer, then the leaderboard. "Skip leaderboard" on the reveal goes straight to the next question.
-- A phone that locks, refreshes or changes network rejoins as the same player with the same score.
+- A phone that locks, refreshes or changes network rejoins as the same player with the same score. Phones, the remote and the TV keep their screens awake while the quiz is running.
+- A spelling still being typed when the clock runs out is sent as it stands.
 - Wrong name tapped, or a new phone: **People → Release**. Walk-ins: add them on the People tab; they are put on a team when they join.
 - Someone who joins mid-question scores from the next one.
 - **Void this question** removes its points. **Scores** tab adds or subtracts points with a reason.
@@ -60,7 +61,7 @@ Words needed for the bee: teams × spellers per team turns in total, and any dif
 - **Heats.** You read the word and its sentence from the remote, then tap **Open typing**. Everyone still in types it on their phone at once, on a built-in keyboard so autocorrect cannot help. It closes when they are all in or after 25 seconds. A wrong or missing spelling costs one of two lives. The TV then shows the word and every wrong attempt.
 - **Words get harder**: one easy, two medium, two hard, two very hard, then impossible.
 - **Steal.** Players who are out keep typing. If someone still in gets a word wrong, the fastest knocked-out player to spell it right comes back with one life. Once per player, and not on impossible words.
-- If a word beats everyone left, they all stay in.
+- If a word beats everyone left, they all stay in (and a steal on that word still counts).
 - **Final.** With two left, phones go down and they spell aloud while you tap **Correct** or **Wrong**. It is sudden death: a miss only counts if the other finalist then spells that same word. Each finalist can phone a friend once (pick the friend on the remote: their phone shows the word, they give one letter and may lie). **Language of origin** puts a made-up etymology on the TV.
 - **Type-off.** After five final words with no winner, or whenever you tap **Settle it with a type-off**, the finalists both type one last word. Closest spelling wins and the faster entry breaks a tie. The same happens if more than two are still in after ten heats.
 - **Fix lives** on the remote, between words, undoes a ruling you disagree with.
@@ -103,7 +104,7 @@ SUPABASE_URL=https://guedurlxcjapcruirnmu.supabase.co SUPABASE_KEY=<publishable 
 
 Never point it at `XMAS` once people have started joining.
 
-`npm run simulate:ko` does the same for the knockout spelling bee (62 checks: lives, steals, reinstatement, the spoken final, phone a friend, type-offs and the scores).
+`npm run simulate:ko` does the same for the knockout spelling bee (68 checks: lives, steals, reinstatement, the spoken final, phone a friend, type-offs, repeated taps and the scores).
 
 To click through the screens against the local database without touching `.env.local`, copy `.env.localdb.example` to `.env.localdb` and run `npm run dev -- --mode localdb`.
 
@@ -112,7 +113,7 @@ To click through the screens against the local database without touching `.env.l
 - All game logic is Postgres functions in `supabase/migrations`. Clients never write to tables; every table has row-level security on.
 - `game_state.state` is the single public source of truth. It is rebuilt after every change and every screen renders purely from it, so a refresh always lands in the right place. Answers, spelling words and stakes are only copied into it at the reveal.
 - Screens subscribe to that row over Realtime and also poll `get_state`, immediately on unlock or reconnect.
-- Host actions carry the step number they were tapped on, so a double tap or a retry is ignored.
+- Host actions that move the game on carry the step number they were tapped on, so a double tap or a retry is ignored. The remote also holds its big button for a moment after each step.
 - Speed is measured on the server clock.
 
 ### Changing the database
