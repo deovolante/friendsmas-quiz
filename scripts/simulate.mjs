@@ -420,6 +420,8 @@ async function main() {
   let hs = await host('host_reset_game')
   for (const k of hs.host.keep_apart) await host('host_set_keep_apart', { p_a: k.a, p_b: k.b, p_on: false })
   for (const g of hs.host.guests.filter((g) => g.claimed)) await host('host_release_claim', { p_guest: g.id })
+  // Guests left by an earlier test run would throw the team sizes out.
+  for (const g of hs.host.guests) await host('host_remove_guest', { p_guest: g.id })
   hs = await host('host_add_guests', { p_names: NAMES })
   hs = await host('host_add_guests', { p_names: ['alex', ' Bea '] })
   const guests = NAMES.map((n) => hs.host.guests.find((g) => g.name === n))
