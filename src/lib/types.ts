@@ -7,6 +7,7 @@ export type Phase =
   | 'reveal'
   | 'leaderboard'
   | 'bee'
+  | 'ko'
   | 'awards'
 
 export type RoundType =
@@ -16,6 +17,7 @@ export type RoundType =
   | 'who_in_room'
   | 'closest_wins'
   | 'spelling_bee'
+  | 'spelling_knockout'
   | 'final_wager'
 
 export type Difficulty = 'easy' | 'medium' | 'hard'
@@ -101,6 +103,83 @@ export interface Bee {
   team_points?: number
 }
 
+/** The knockout spelling bee (round type "spelling_knockout"). */
+export interface KoPlayer {
+  id: string
+  name: string
+  team_id: string | null
+  lives: number
+  redeemed: boolean
+  friend_used: boolean
+  /** Has typed the current word. */
+  locked: boolean
+}
+
+export interface KoEntry {
+  guest_id: string
+  entry: string | null
+  correct: boolean
+  /** Type-off only: letters away from the right spelling. */
+  dist?: number | null
+}
+
+export interface KoResult {
+  word: string
+  entries?: KoEntry[]
+  lost?: string[]
+  out?: string[]
+  back?: string | null
+  reinstated?: boolean
+  points?: number
+  champion?: string | null
+  outcome?: 'correct' | 'both_wrong' | 'won'
+  by?: string
+}
+
+export interface Ko {
+  stage: 'ready' | 'typing' | 'result' | 'final' | 'final_result' | 'champion'
+  mode: 'heat' | 'final' | 'typeoff'
+  n: number
+  tier: number
+  lives_max: number
+  max_words: number
+  steal_open: boolean
+  started_ms: number | null
+  ends_ms: number | null
+  players: KoPlayer[]
+  finalists: string[]
+  speller_id: string | null
+  attempt: number | null
+  fn: number | null
+  fmax: number
+  friend: { by: string; friend: string } | null
+  origin: string | null
+  /** The word only appears here, once it has been marked. */
+  result: KoResult | null
+  champion_id: string | null
+  runner_up_id: string | null
+  how: 'spelled' | 'typeoff' | 'last_standing' | null
+}
+
+export interface KoMe {
+  player: boolean
+  lives: number
+  redeemed: boolean
+  can_type: boolean
+  entry: string | null
+  friend_word: { word: string; for_name: string } | null
+}
+
+export interface KoHost {
+  word: string | null
+  accept: string[]
+  pronunciation: string | null
+  definition: string | null
+  sentence: string | null
+  words_left: number
+  waiting: string[]
+}
+
 export interface Award {
   key: string
   title: string
@@ -120,6 +199,7 @@ export interface GameState {
   round: Round | null
   question: Question | null
   bee: Bee | null
+  ko?: Ko | null
   awards: Award[] | null
 }
 
@@ -138,6 +218,7 @@ export interface Me {
   wager: { max: number; score: number; amount: number | null } | null
   answer: { payload: AnswerPayload; by_name: string; by_me: boolean } | null
   result: { correct: boolean | null; points: number } | null
+  ko?: KoMe | null
 }
 
 export interface HostGuest extends Guest {
@@ -171,6 +252,7 @@ export interface HostInfo {
     points: Record<Difficulty, number>
     candidates: { id: string; name: string; spelled: boolean }[]
   } | null
+  ko?: KoHost | null
   wagers: { team_id: string; name: string; amount: number | null }[] | null
   next:
     | { kind: 'question'; prompt: string; audio_cue: boolean; host_notes: string | null }
@@ -199,5 +281,6 @@ export const ROUND_LABEL: Record<RoundType, string> = {
   who_in_room: 'Who in this room',
   closest_wins: 'Closest wins',
   spelling_bee: 'Spelling bee',
+  spelling_knockout: 'Knockout spelling bee',
   final_wager: 'Final wager',
 }

@@ -44,6 +44,7 @@ Everything loads from one JSON file: **Setup → Load questions.json** on the ho
 | `who_in_room` | always solo | `prompt` only |
 | `closest_wins` | `team` or `solo` | `prompt`, `answer` (a number), optional `unit` |
 | `spelling_bee` | n/a | No questions. `words: { easy: [], medium: [], hard: [] }`, each `{ word, pronunciation, definition, sentence }`. `config.spellers_per_team` defaults to 2. |
+| `spelling_knockout` | n/a | No questions. `words: [{ tier, word, accept, pronunciation, definition, sentence }]`, where `tier` runs 1 (easy) to 5 (impossible) and `accept` lists other spellings to mark right. See below. |
 | `final_wager` | always team | `category` on the round, and exactly one multiple-choice question |
 
 Optional on any question: `time_limit` in seconds (default 20, closest wins 30) and `host_notes` (shown only on the remote).
@@ -51,6 +52,20 @@ Optional on any question: `time_limit` in seconds (default 20, closest wins 30) 
 Pictures go in `public/images/` and are referenced as `/images/your-file.jpg`. They are part of the site, so adding one means deploying again.
 
 Words needed for the bee: teams × spellers per team turns in total, and any difficulty can be picked every turn, so keep a few spare per tier. A swapped word is used up.
+
+## Knockout spelling bee
+
+`content/spelling-knockout.json` holds the full round with its 73 words. Copy the round object into your questions file where you want it to fall in the quiz.
+
+- **Heats.** You read the word and its sentence from the remote, then tap **Open typing**. Everyone still in types it on their phone at once, on a built-in keyboard so autocorrect cannot help. It closes when they are all in or after 25 seconds. A wrong or missing spelling costs one of two lives. The TV then shows the word and every wrong attempt.
+- **Words get harder**: one easy, two medium, two hard, two very hard, then impossible.
+- **Steal.** Players who are out keep typing. If someone still in gets a word wrong, the fastest knocked-out player to spell it right comes back with one life. Once per player, and not on impossible words.
+- If a word beats everyone left, they all stay in.
+- **Final.** With two left, phones go down and they spell aloud while you tap **Correct** or **Wrong**. It is sudden death: a miss only counts if the other finalist then spells that same word. Each finalist can phone a friend once (pick the friend on the remote: their phone shows the word, they give one letter and may lie). **Language of origin** puts a made-up etymology on the TV.
+- **Type-off.** After five final words with no winner, or whenever you tap **Settle it with a type-off**, the finalists both type one last word. Closest spelling wins and the faster entry breaks a tie. The same happens if more than two are still in after ten heats.
+- **Fix lives** on the remote, between words, undoes a ruling you disagree with.
+
+Round `config` can change `lives` (2), `time_limit` (25), `tier_words` (`[1,2,2,2]`), `max_words` (10), `final_tiers` (`[3,4,4,5,5]`) and the points below. The defaults are in `private.ko_cfg()` in the knockout migration.
 
 ## Scoring
 
@@ -61,6 +76,7 @@ All values live in one config object per game (`games.config`, defaults in `priv
 - Who in this room: 500 to everyone who voted for the most-voted guest (ties all count).
 - Closest wins: 1000 for the closest down to 0 for the furthest, by rank. Ties share the better score.
 - Spelling bee: easy 300, medium 600, hard 1000, to the speller and to their team.
+- Knockout spelling bee: 200, 300, 400, 500 or 600 per word typed right while still in, by tier. 500 per word spelled aloud in the final. 1000 to the champion and 500 to the runner-up. Each team gets the average of what its players earned.
 - Final wager: stake 0 to 50% of the team's score. Right wins the stake, wrong or no answer loses it.
 - Team rounds score for the team. Solo rounds score for the player, and the team gets the average of its present members (a non-answer counts as zero).
 - Joker: one per team per game, played from a phone on a round intro. Doubles that team's points for the round. Not allowed on the final wager.
@@ -86,6 +102,10 @@ SUPABASE_URL=https://guedurlxcjapcruirnmu.supabase.co SUPABASE_KEY=<publishable 
 ```
 
 Never point it at `XMAS` once people have started joining.
+
+`npm run simulate:ko` does the same for the knockout spelling bee (62 checks: lives, steals, reinstatement, the spoken final, phone a friend, type-offs and the scores).
+
+To click through the screens against the local database without touching `.env.local`, copy `.env.localdb.example` to `.env.localdb` and run `npm run dev -- --mode localdb`.
 
 ### How it fits together
 

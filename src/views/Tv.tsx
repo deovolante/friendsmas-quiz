@@ -7,6 +7,7 @@ import { getItem, setItem } from '../lib/storage'
 import { isOptionKind, type GameState, type Snapshot } from '../lib/types'
 import { useGame, useTicker } from '../lib/useGame'
 import { Board, LETTERS, Snow, TeamChip, modeBlurb, useRemaining } from '../components/common'
+import { KoTv } from './Knockout'
 
 interface Floater {
   id: number
@@ -84,7 +85,7 @@ export default function Tv() {
   }
 
   const { state } = snap
-  const snowy = state.phase === 'lobby' || state.phase === 'awards'
+  const snowy = state.phase === 'lobby' || state.phase === 'awards' || state.ko?.stage === 'champion'
 
   return (
     <main className={`tv phase-${state.phase}`}>
@@ -210,6 +211,8 @@ function TvScreen({ state, code, now }: { state: GameState; code: string; now: (
       return <QuestionView state={state} now={now} />
     case 'bee':
       return <BeeView state={state} />
+    case 'ko':
+      return <KoTv state={state} now={now} />
     case 'leaderboard': {
       const solo = state.leaderboard.players.some((p) => p.score !== 0)
       return (
@@ -301,6 +304,8 @@ function RoundIntro({ state }: { state: GameState }) {
   const blurb =
     r.type === 'spelling_bee'
       ? 'Stand-up spelling. Phones down. Pick easy, medium or hard.'
+      : r.type === 'spelling_knockout'
+        ? 'Everyone spells on their phone at once. Two lives each. The last two spell it out loud.'
       : r.type === 'final_wager'
         ? 'One last question. Stake up to half your points on your phone.'
         : r.type === 'who_in_room'

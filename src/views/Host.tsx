@@ -4,6 +4,7 @@ import { getItem, removeItem, setItem } from '../lib/storage'
 import { ROUND_LABEL, type GameState, type HostInfo, type RoundType, type Snapshot } from '../lib/types'
 import { useGame } from '../lib/useGame'
 import { Board, LETTERS, TeamChip, TimerBar } from '../components/common'
+import { KoHostCard, koPrimary } from './Knockout'
 
 type Tab = 'play' | 'people' | 'teams' | 'scores' | 'setup'
 type Act = (fn: string, args?: Record<string, unknown>) => Promise<Snapshot | null>
@@ -195,6 +196,9 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
     case 'bee':
       if (b?.stage === 'judged') primary = b.turn >= b.total ? 'Finish the bee' : 'Next speller'
       break
+    case 'ko':
+      if (state.ko) primary = koPrimary(state.ko)
+      break
     case 'awards':
       hint = 'That is the end of the quiz.'
       break
@@ -242,7 +246,7 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
           <span className="muted small">
             R{state.round.number}
             {q ? ` · Q${q.number}/${state.round.question_count}` : ''}
-            {b ? ` · turn ${b.turn}/${b.total}` : ''} · {state.round.mode}
+            {b ? ` · turn ${b.turn}/${b.total}` : ''} · {state.round.type === 'spelling_knockout' ? 'knockout' : state.round.mode}
           </span>
         )}
       </div>
@@ -341,6 +345,8 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
         </div>
       )}
 
+      {state.phase === 'ko' && <KoHostCard state={state} host={host} act={act} busy={busy} now={now} />}
+
       {state.phase === 'round_intro' && host.wagers && (
         <div className="card">
           <b>Stakes (only you can see these)</b>
@@ -372,7 +378,7 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
         </button>
       )}
 
-      {next && !['question_open', 'lobby', 'teams', 'bee'].includes(state.phase) && (
+      {next && !['question_open', 'lobby', 'teams', 'bee', 'ko'].includes(state.phase) && (
         <div className="card quiet">
           <span className="eyebrow">Up next</span>
           {next.kind === 'question' && (
@@ -398,7 +404,7 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
         {state.phase === 'round_intro' && (
           <Confirm label="Skip this round" sure="Tap again to skip the round" disabled={busy} onGo={() => go('skip')} />
         )}
-        {state.phase === 'bee' && (
+        {(state.phase === 'bee' || state.phase === 'ko') && (
           <Confirm label="End the bee early" sure="Tap again to end the bee" disabled={busy} onGo={() => go('skip')} />
         )}
         {q && hq && !hq.voided && ['question_closed', 'reveal', 'leaderboard'].includes(state.phase) && (
@@ -684,7 +690,7 @@ function SetupTab({ state, host, act, busy, code, say, forget }: TabProps & { co
             <li key={r.id}>
               {r.title}{' '}
               <small>
-                {ROUND_LABEL[r.type as RoundType] ?? r.type} · {r.type === 'spelling_bee' ? `${r.words} words` : `${r.mode} · ${r.questions} q`}
+                {ROUND_LABEL[r.type as RoundType] ?? r.type} · {r.type === 'spelling_bee' || r.type === 'spelling_knockout' ? `${r.words} words` : `${r.mode} · ${r.questions} q`}
               </small>
             </li>
           ))}

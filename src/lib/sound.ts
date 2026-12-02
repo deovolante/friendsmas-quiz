@@ -79,6 +79,12 @@ export const sfx = {
       tone(f / 2, gaps[i], last ? 1.1 : 0.2, 'triangle', 0.22)
     })
   },
+  /** The spelling bee's desk bell. */
+  bell() {
+    tone(2093, 0, 1.3, 'sine', 0.45)
+    tone(4186, 0, 0.5, 'sine', 0.12)
+    tone(6279, 0, 0.25, 'sine', 0.05)
+  },
   pop() {
     tone(520, 0, 0.08, 'sine', 0.2, 880)
   },

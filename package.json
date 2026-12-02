@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "db": "node scripts/local-db.mjs",
-    "simulate": "node scripts/simulate.mjs"
+    "simulate": "node scripts/simulate.mjs",
+    "simulate:ko": "node scripts/simulate-ko.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

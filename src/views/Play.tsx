@@ -5,6 +5,7 @@ import { deviceToken } from '../lib/storage'
 import { isOptionKind, type GameState, type Me, type Snapshot, type Team } from '../lib/types'
 import { useGame, useTicker } from '../lib/useGame'
 import { Board, LETTERS, TeamChip, TimerBar, modeBlurb, ordinal } from '../components/common'
+import { KoPhone } from './Knockout'
 
 function buzz(pattern: number | number[]) {
   try {
@@ -14,6 +15,10 @@ function buzz(pattern: number | number[]) {
   }
 }
 
+// Declared once: a new function on every render would restart the ticker's
+// effect each time and can spin React into an update loop.
+const wallClock = () => Date.now()
+
 export default function Play() {
   const code = useMemo(gameCode, [])
   const token = useMemo(() => deviceToken(code), [code])
@@ -21,7 +26,7 @@ export default function Play() {
   const { snap, error, lastOk, apply, now } = useGame(code, fetcher)
   const [toast, setToast] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const clock = useTicker(() => Date.now(), true, 1000)
+  const clock = useTicker(wallClock, true, 1000)
 
   useEffect(() => {
     if (!toast) return
@@ -75,7 +80,7 @@ export default function Play() {
           <Screen state={state} me={me} team={team ?? null} now={now} busy={busy} act={act} token={token} />
         )}
       </section>
-      {me && state.phase !== 'question_open' && <EmojiBar code={code} name={me.name} />}
+      {me && state.phase !== 'question_open' && state.ko?.stage !== 'typing' && <EmojiBar code={code} name={me.name} />}
       {toast && (
         <div className="toast" role="alert" onClick={() => setToast(null)}>
           {toast}
@@ -179,6 +184,8 @@ function Screen(p: ScreenProps) {
       return <QuestionScreen {...p} />
     case 'bee':
       return <BeeScreen {...p} />
+    case 'ko':
+      return <KoPhone state={state} me={me} now={p.now} busy={p.busy} token={p.token} act={p.act} />
     case 'leaderboard':
     case 'awards': {
       const mine = state.leaderboard.players.find((x) => x.id === me.guest_id)
@@ -311,7 +318,11 @@ function RoundIntro({ state, me, team, busy, act, token }: ScreenProps) {
     <div className="stack center grow">
       <p className="eyebrow">Round {round.number}</p>
       <h1 className="display">{round.title}</h1>
-      <p className="muted">{round.type === 'spelling_bee' ? 'Phones down for this one. Spellers will be called up.' : modeBlurb(round.mode)}</p>
+      <p className="muted">{round.type === 'spelling_bee'
+          ? 'Phones down for this one. Spellers will be called up.'
+          : round.type === 'spelling_knockout'
+            ? 'Keep your phone out. John reads a word, everyone types it. Get one wrong and you lose a life. You have two.'
+            : modeBlurb(round.mode)}</p>
       {jokerOn && (
         <div className="result good">
           <b>Joker played</b>
