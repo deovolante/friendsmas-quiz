@@ -1,0 +1,152 @@
+{
+  "rounds": [
+    {
+      "title": "Christmas classics",
+      "type": "multiple_choice",
+      "mode": "team",
+      "questions": [
+        {
+          "prompt": "In 'The Twelve Days of Christmas', what arrives on the fifth day?",
+          "options": ["Five calling birds", "Five golden rings", "Five turtle doves", "Five French hens"],
+          "correct": 1,
+          "time_limit": 20,
+          "host_notes": "Placeholder question. 'correct' counts from 0, so 1 means the second option."
+        },
+        {
+          "prompt": "Which of Santa's reindeer comes first alphabetically?",
+          "options": ["Dasher", "Comet", "Blitzen", "Cupid"],
+          "correct": 2,
+          "time_limit": 20
+        },
+        {
+          "prompt": "What colour is the Grinch?",
+          "options": ["Red", "Green", "Blue", "Purple"],
+          "correct": 1,
+          "time_limit": 15
+        }
+      ]
+    },
+    {
+      "title": "Quick fire",
+      "type": "multiple_choice",
+      "mode": "solo",
+      "questions": [
+        {
+          "prompt": "How many points does a typical snowflake have?",
+          "options": ["Four", "Five", "Six", "Eight"],
+          "correct": 2,
+          "time_limit": 15
+        },
+        {
+          "prompt": "Which country sends London the Trafalgar Square Christmas tree each year?",
+          "options": ["Sweden", "Norway", "Denmark", "Finland"],
+          "correct": 1,
+          "time_limit": 15
+        }
+      ]
+    },
+    {
+      "title": "Picture this",
+      "type": "picture_reveal",
+      "mode": "team",
+      "config": { "effect": "blur" },
+      "questions": [
+        {
+          "prompt": "What is this?",
+          "image": "/images/sample-tree.svg",
+          "options": ["A snowman", "A Christmas tree", "A reindeer", "A present"],
+          "correct": 1,
+          "time_limit": 20,
+          "host_notes": "Put your own pictures in public/images and point 'image' at them. Set effect to 'zoom' to start zoomed in instead of blurred."
+        },
+        {
+          "prompt": "And this?",
+          "image": "/images/sample-snowman.svg",
+          "options": ["A snowman", "A Christmas tree", "A bauble", "A candle"],
+          "correct": 0,
+          "time_limit": 20
+        }
+      ]
+    },
+    {
+      "title": "Who in this room",
+      "type": "who_in_room",
+      "questions": [
+        { "prompt": "Who is most likely to miss their flight?", "time_limit": 25 },
+        { "prompt": "Who is most likely to still be dancing at 2am?", "time_limit": 25 },
+        { "prompt": "Who has definitely already finished their Christmas shopping?", "time_limit": 25 }
+      ]
+    },
+    {
+      "title": "Closest wins",
+      "type": "closest_wins",
+      "mode": "team",
+      "questions": [
+        {
+          "prompt": "Add up every gift in 'The Twelve Days of Christmas'. How many are there in total?",
+          "answer": 364,
+          "unit": "gifts",
+          "time_limit": 40,
+          "host_notes": "One short of a gift for every day of the year."
+        },
+        {
+          "prompt": "The first ever text message said 'Merry Christmas'. In what year was it sent?",
+          "answer": 1992,
+          "time_limit": 30
+        }
+      ]
+    },
+    {
+      "title": "Name that tune",
+      "type": "music",
+      "mode": "solo",
+      "questions": [
+        {
+          "prompt": "Which song is this?",
+          "options": ["Last Christmas", "All I Want for Christmas Is You", "Fairytale of New York", "Jingle Bell Rock"],
+          "correct": 0,
+          "time_limit": 25,
+          "host_notes": "Placeholder. You play the clip yourself; the remote reminds you when the question opens."
+        }
+      ]
+    },
+    {
+      "title": "Spelling bee",
+      "type": "spelling_bee",
+      "config": { "spellers_per_team": 2 },
+      "words": {
+        "easy": [
+          { "word": "tinsel", "pronunciation": "TIN-suhl", "definition": "Shiny strips used to decorate a Christmas tree.", "sentence": "The cat pulled all the tinsel off the tree." },
+          { "word": "sleigh", "pronunciation": "SLAY", "definition": "A sledge pulled over snow, famously by reindeer.", "sentence": "Santa parked his sleigh on the roof." },
+          { "word": "wreath", "pronunciation": "REETH", "definition": "A ring of leaves or flowers hung on a door.", "sentence": "They hung a wreath on the front door." },
+          { "word": "cracker", "pronunciation": "KRAK-er", "definition": "A paper tube that bangs when pulled apart at the table.", "sentence": "She won the bigger half of the cracker." }
+        ],
+        "medium": [
+          { "word": "mistletoe", "pronunciation": "MISS-uhl-toe", "definition": "A plant with white berries that people kiss under.", "sentence": "He lingered hopefully under the mistletoe." },
+          { "word": "nutcracker", "pronunciation": "NUT-krak-er", "definition": "A tool for cracking nuts, and a famous Christmas ballet.", "sentence": "The nutcracker stood guard on the mantelpiece." },
+          { "word": "gingerbread", "pronunciation": "JIN-jer-bred", "definition": "A sweet biscuit or cake flavoured with ginger.", "sentence": "The gingerbread house collapsed before lunch." },
+          { "word": "nativity", "pronunciation": "nuh-TIV-uh-tee", "definition": "The birth of Jesus, or a play that tells the story.", "sentence": "She played a sheep in the school nativity." }
+        ],
+        "hard": [
+          { "word": "poinsettia", "pronunciation": "poyn-SET-ee-uh", "definition": "A plant with large red leaves, popular at Christmas.", "sentence": "The poinsettia on the table dropped its leaves by Boxing Day." },
+          { "word": "frankincense", "pronunciation": "FRANK-in-sens", "definition": "A fragrant resin, one of the gifts of the three wise men.", "sentence": "Gold, frankincense and myrrh were carried across the desert." },
+          { "word": "myrrh", "pronunciation": "MUR", "definition": "A bitter resin used in perfume, another of the wise men's gifts.", "sentence": "Nobody at the table could say what myrrh was actually for." },
+          { "word": "wassail", "pronunciation": "WOSS-ayl", "definition": "Hot spiced cider, or to go carolling from house to house.", "sentence": "They went out to wassail the neighbours." }
+        ]
+      }
+    },
+    {
+      "title": "Final wager",
+      "type": "final_wager",
+      "category": "Christmas dinner",
+      "questions": [
+        {
+          "prompt": "What was traditionally hidden inside a Christmas pudding for luck?",
+          "options": ["A silver coin", "A gold button", "A brass key", "A glass marble"],
+          "correct": 0,
+          "time_limit": 30
+        }
+      ]
+    }
+  ]
+}

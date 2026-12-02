@@ -1,0 +1,591 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import QRCode from 'qrcode'
+import { gameCode, rpc } from '../lib/api'
+import { useEmojiFeed } from '../lib/fx'
+import { isMuted, setMuted, sfx, unlock } from '../lib/sound'
+import { getItem, setItem } from '../lib/storage'
+import { isOptionKind, type GameState, type Snapshot } from '../lib/types'
+import { useGame, useTicker } from '../lib/useGame'
+import { Board, LETTERS, Snow, TeamChip, modeBlurb, useRemaining } from '../components/common'
+
+interface Floater {
+  id: number
+  e: string
+  n: string
+  left: number
+}
+
+export default function Tv() {
+  const code = useMemo(gameCode, [])
+  const fetcher = useCallback(() => rpc<Snapshot>('get_state', { p_code: code, p_token: null }), [code])
+  const { snap, error, now, refresh } = useGame(code, fetcher)
+  const [askSecret, setAskSecret] = useState(false)
+  const [flash, setFlash] = useState<string | null>(null)
+  const [started, setStarted] = useState(false)
+  const [floaters, setFloaters] = useState<Floater[]>([])
+  const stepRef = useRef(0)
+  stepRef.current = snap?.state.step ?? 0
+
+  const note = useCallback((m: string) => {
+    setFlash(m)
+    window.setTimeout(() => setFlash(null), 2500)
+  }, [])
+
+  // Backup control from the laptop keyboard. Needs the host secret, entered
+  // once behind a password field (the TV mirrors this screen).
+  useEffect(() => {
+    const send = async (action: string) => {
+      const secret = getItem(`fq:host:${code}`)
+      if (!secret) return setAskSecret(true)
+      try {
+        await rpc('host_advance', { p_code: code, p_secret: secret, p_expected_step: stepRef.current, p_action: action })
+        refresh()
+      } catch (e) {
+        note(e instanceof Error ? e.message : String(e))
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || (e.target as HTMLElement)?.tagName === 'INPUT') return
+      const k = e.key.toLowerCase()
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault()
+        if (!started) {
+          unlock()
+          setStarted(true)
+        } else void send('next')
+      } else if (k === 'c') void send('close')
+      else if (k === 'h') setAskSecret(true)
+      else if (k === 'f') void document.documentElement.requestFullscreen?.().catch(() => {})
+      else if (k === 'm') {
+        setMuted(!isMuted())
+        note(isMuted() ? 'Sound off' : 'Sound on')
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [code, refresh, started, note])
+
+  useEmojiFeed(code, (e, n) => {
+    sfx.pop()
+    const id = Date.now() + Math.random()
+    setFloaters((f) => [...f.slice(-24), { id, e, n, left: 4 + Math.random() * 88 }])
+    window.setTimeout(() => setFloaters((f) => f.filter((x) => x.id !== id)), 4200)
+  })
+
+  useTvSounds(snap?.state ?? null, now)
+
+  if (!snap) {
+    return (
+      <main className="tv center">
+        <h1 className="display tv-title">Friendsmas Quiz</h1>
+        <p className="tv-sub">{error ? `Can't reach the game: ${error}` : 'Loading…'}</p>
+      </main>
+    )
+  }
+
+  const { state } = snap
+  const snowy = state.phase === 'lobby' || state.phase === 'awards'
+
+  return (
+    <main className={`tv phase-${state.phase}`}>
+      {snowy && <Snow />}
+      <TvScreen state={state} code={code} now={now} />
+      <div className="floaters" aria-hidden="true">
+        {floaters.map((f) => (
+          <span key={f.id} style={{ left: `${f.left}%` }}>
+            {f.e}
+            <small>{f.n}</small>
+          </span>
+        ))}
+      </div>
+      {flash && <div className="tv-flash">{flash}</div>}
+      {!started && (
+        <button
+          className="tv-start"
+          onClick={() => {
+            unlock()
+            sfx.fanfare()
+            setStarted(true)
+          }}
+        >
+          <span className="display">Tap to start</span>
+          <small>This switches the sound on. Then press F for full screen.</small>
+        </button>
+      )}
+      {askSecret && (
+        <form
+          className="tv-secret"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const v = new FormData(e.currentTarget).get('s')
+            if (typeof v === 'string' && v) setItem(`fq:host:${code}`, v)
+            setAskSecret(false)
+          }}
+        >
+          <label htmlFor="s">Host secret (for keyboard control)</label>
+          <input id="s" name="s" type="password" autoFocus autoComplete="off" />
+          <button className="btn primary">Save</button>
+        </form>
+      )}
+    </main>
+  )
+}
+
+/** Plays the TV's sounds off changes in the game state. */
+function useTvSounds(state: GameState | null, now: () => number) {
+  const open = state?.phase === 'question_open'
+  const t = useTicker(now, !!open, 100)
+  const q = state?.question ?? null
+  const secs = open && q ? Math.ceil(Math.max(0, q.ends_ms - t) / 1000) : -1
+
+  const lastSecs = useRef(-1)
+  useEffect(() => {
+    if (secs > 0 && secs !== lastSecs.current && lastSecs.current !== -1) sfx.tick(secs <= 5)
+    lastSecs.current = secs
+  }, [secs])
+
+  const answered = q?.answered ?? 0
+  const lastAnswered = useRef(0)
+  useEffect(() => {
+    if (open && answered > lastAnswered.current) sfx.lock()
+    lastAnswered.current = answered
+  }, [answered, open])
+
+  const joined = state?.guests.filter((g) => g.claimed).length ?? 0
+  const lastJoined = useRef<number | null>(null)
+  useEffect(() => {
+    if (state?.phase === 'lobby' && lastJoined.current !== null && joined > lastJoined.current) sfx.pop()
+    lastJoined.current = joined
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [joined])
+
+  const phase = state?.phase
+  const beeKey = state?.bee ? `${state.bee.turn}:${state.bee.stage}` : ''
+  const lastKey = useRef<string | null>(null)
+  useEffect(() => {
+    if (!state) return
+    const key = `${phase}|${beeKey}|${state.round?.id ?? ''}`
+    const first = lastKey.current === null
+    const changed = lastKey.current !== key
+    lastKey.current = key
+    if (first || !changed) return // no sound for the state we loaded into
+    switch (phase) {
+      case 'teams':
+      case 'round_intro':
+        sfx.fanfare()
+        break
+      case 'question_closed':
+        sfx.timeUp()
+        break
+      case 'reveal':
+        sfx.sting()
+        break
+      case 'leaderboard':
+        if (state.leaderboard.teams.some((x) => x.prev_rank !== null && x.prev_rank !== x.rank)) sfx.fanfare()
+        else sfx.pop()
+        break
+      case 'awards':
+        sfx.fanfare(true)
+        break
+      case 'bee':
+        if (state.bee?.stage === 'speller') sfx.fanfare()
+        else if (state.bee?.stage === 'judged') state.bee.correct ? sfx.sting() : sfx.wrong()
+        break
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, beeKey, state?.round?.id])
+}
+
+function TvScreen({ state, code, now }: { state: GameState; code: string; now: () => number }) {
+  switch (state.phase) {
+    case 'lobby':
+      return <Lobby state={state} code={code} />
+    case 'teams':
+      return <Teams state={state} />
+    case 'round_intro':
+      return <RoundIntro state={state} />
+    case 'question_open':
+    case 'question_closed':
+    case 'reveal':
+      return <QuestionView state={state} now={now} />
+    case 'bee':
+      return <BeeView state={state} />
+    case 'leaderboard': {
+      const solo = state.leaderboard.players.some((p) => p.score !== 0)
+      return (
+        <section className={`tv-boards${solo ? '' : ' single'}`}>
+          <div>
+            <p className="tv-eyebrow">Teams</p>
+            <Board entries={state.leaderboard.teams} rowHeight="11vh" />
+          </div>
+          {solo && (
+            <div>
+              <p className="tv-eyebrow">Top players</p>
+              <Board entries={state.leaderboard.players} limit={6} rowHeight="9vh" />
+            </div>
+          )}
+        </section>
+      )
+    }
+    case 'awards':
+      return <Awards state={state} />
+  }
+}
+
+function Lobby({ state, code }: { state: GameState; code: string }) {
+  const local = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  const origin = local && __LAN_HOST__ ? `${window.location.protocol}//${__LAN_HOST__}:${window.location.port}` : window.location.origin
+  const url = `${origin}/play?g=${encodeURIComponent(code)}`
+  const [qr, setQr] = useState('')
+  useEffect(() => {
+    QRCode.toDataURL(url, { margin: 1, width: 720, color: { dark: '#10241c', light: '#f6f0e1' } })
+      .then(setQr)
+      .catch(() => setQr(''))
+  }, [url])
+  const joined = state.guests.filter((g) => g.claimed)
+  return (
+    <section className="tv-lobby">
+      <div className="tv-lobby-left">
+        <p className="tv-eyebrow">Saturday 5 December</p>
+        <h1 className="display tv-title">
+          Friendsmas <em>Quiz</em>
+        </h1>
+        <p className="tv-sub">Scan to join, then tap your name.</p>
+        <div className="joined">
+          {joined.map((g) => (
+            <span key={g.id} className="pop">
+              {g.name}
+            </span>
+          ))}
+        </div>
+        <p className="tv-sub dim">
+          {joined.length} of {state.guests.length} in
+        </p>
+      </div>
+      <div className="tv-qr">
+        {qr && <img src={qr} alt="QR code to join" />}
+        <small>{url.replace(/^https?:\/\//, '')}</small>
+      </div>
+    </section>
+  )
+}
+
+function Teams({ state }: { state: GameState }) {
+  return (
+    <section className="tv-teams">
+      <p className="tv-eyebrow">Find your team and pick a name on your phone</p>
+      <div className="team-grid" style={{ ['--n' as string]: Math.min(4, state.teams.length) }}>
+        {state.teams.map((t) => (
+          <article key={t.id} className="team-card" style={{ ['--c' as string]: t.colour }}>
+            <h2>{t.name}</h2>
+            <ul>
+              {state.guests
+                .filter((g) => g.team_id === t.id)
+                .map((g) => (
+                  <li key={g.id} className={g.claimed ? '' : 'absent'}>
+                    {g.name}
+                  </li>
+                ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function RoundIntro({ state }: { state: GameState }) {
+  const r = state.round
+  if (!r) return null
+  const jokers = state.teams.filter((t) => r.jokers.includes(t.id))
+  const blurb =
+    r.type === 'spelling_bee'
+      ? 'Stand-up spelling. Phones down. Pick easy, medium or hard.'
+      : r.type === 'final_wager'
+        ? 'One last question. Stake up to half your points on your phone.'
+        : r.type === 'who_in_room'
+          ? 'Vote for one of us. Score by siding with the room.'
+          : r.type === 'closest_wins'
+            ? `Type a number. Closest wins. ${r.mode === 'team' ? 'One guess per team.' : 'Everyone guesses.'}`
+            : r.type === 'picture_reveal'
+              ? `The picture sharpens as time runs out. Answer early for more. ${r.mode === 'team' ? 'One go per team.' : 'One go each.'}`
+              : modeBlurb(r.mode)
+  return (
+    <section className="tv-center">
+      <p className="tv-eyebrow">
+        Round {r.number} of {state.round_count}
+      </p>
+      <h1 className="display tv-title">{r.title}</h1>
+      {r.type === 'final_wager' && r.category && (
+        <p className="tv-sub">
+          Category: <b className="gold">{r.category}</b>
+        </p>
+      )}
+      <p className="tv-sub">{blurb}</p>
+      {r.type === 'final_wager' ? (
+        <div className="tv-results center">
+          {state.teams.map((t) => (
+            <span key={t.id} className={`tv-result${r.wagers_in.includes(t.id) ? '' : ' waiting'}`} style={{ ['--c' as string]: t.colour }}>
+              <i />
+              {t.name} <b>{r.wagers_in.includes(t.id) ? 'staked' : '…'}</b>
+            </span>
+          ))}
+        </div>
+      ) : (
+        <>
+          {r.question_count > 0 && <p className="tv-sub dim">{r.question_count} {r.question_count === 1 ? 'question' : 'questions'}</p>}
+          {jokers.length > 0 && (
+            <div className="tv-results center">
+              {jokers.map((t) => (
+                <span key={t.id} className="tv-result pop" style={{ ['--c' as string]: t.colour }}>
+                  🃏 {t.name} <b>double points</b>
+                </span>
+              ))}
+            </div>
+          )}
+          {jokers.length === 0 && state.teams.some((t) => !t.joker_used) && <p className="tv-sub dim">Jokers can be played now, from your phone.</p>}
+        </>
+      )}
+    </section>
+  )
+}
+
+function hash(s: string): number {
+  let h = 0
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0
+  return h
+}
+
+function QuestionView({ state, now }: { state: GameState; now: () => number }) {
+  const q = state.question
+  const open = state.phase === 'question_open'
+  const revealed = state.phase === 'reveal'
+  const { seconds, fraction } = useRemaining(q, now, open)
+  if (!q) return null
+  const isTeam = state.round?.mode === 'team'
+  const total = Math.max(1, ...(q.spread?.map((s) => s.count) ?? [1]))
+  const listenOnly = q.audio_cue && open
+  const unit = q.unit ? ` ${q.unit}` : ''
+
+  let pictureStyle: React.CSSProperties | undefined
+  if (q.kind === 'picture_reveal') {
+    const f = open ? fraction : 0
+    if (state.round?.effect === 'zoom') {
+      const h = hash(q.id)
+      pictureStyle = { transform: `scale(${1 + f * 7})`, transformOrigin: `${20 + (h % 60)}% ${20 + ((h >> 8) % 60)}%` }
+    } else {
+      pictureStyle = { filter: `blur(${(f * 9).toFixed(2)}vh)`, transform: `scale(${1 + f * 0.15})` }
+    }
+  }
+
+  return (
+    <section className={`tv-question kind-${q.kind}`}>
+      <header className="tv-qhead">
+        <span className="tv-eyebrow">
+          {state.round?.title} · Question {q.number} of {state.round?.question_count}
+          {q.voided && ' · VOIDED'}
+        </span>
+        <span className="tv-count">
+          {open
+            ? `${q.answered} of ${q.expected} ${isTeam ? 'teams' : 'players'} in`
+            : revealed
+              ? 'The answer'
+              : q.kind === 'who_in_room'
+                ? 'The votes are in'
+                : 'Answers are in'}
+        </span>
+      </header>
+
+      <div className="tv-prompt-row">
+        {q.kind === 'picture_reveal' && q.image && (
+          <div className="tv-picture">
+            <img src={q.image} alt="" style={pictureStyle} />
+          </div>
+        )}
+        <h1 className="tv-prompt">
+          {listenOnly && <span className="listen">♪ Listen…</span>}
+          {q.prompt}
+        </h1>
+        {open && (
+          <div className={`tv-clock${seconds <= 5 ? ' urgent' : ''}`} style={{ ['--f' as string]: fraction }}>
+            <span>{seconds}</span>
+          </div>
+        )}
+      </div>
+
+      {isOptionKind(q.kind) && (
+        <div className={`tv-options n${q.options.length}`}>
+          {q.options.map((opt, i) => {
+            const spread = q.spread?.find((s) => s.option === i)
+            const cls = ['tv-option', `o${i}`, revealed ? (q.correct === i ? 'correct' : 'dim') : ''].join(' ')
+            return (
+              <div key={i} className={cls}>
+                <span className="letter">{LETTERS[i]}</span>
+                <span className="text">{opt}</span>
+                {spread && (
+                  <span className="spread">
+                    {isTeam ? (
+                      spread.team_ids.map((id) => <TeamChip key={id} team={state.teams.find((t) => t.id === id)} small />)
+                    ) : (
+                      <>
+                        <i style={{ width: `${(spread.count / total) * 100}%` }} />
+                        <b>{spread.count}</b>
+                      </>
+                    )}
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {q.kind === 'who_in_room' && revealed && q.tally && (
+        <ol className="tv-tally">
+          {q.tally.map((t, i) => (
+            <li key={t.guest_id} className={Array.isArray(q.correct) && q.correct.includes(t.guest_id) ? 'top' : ''} style={{ ['--w' as string]: `${(t.count / Math.max(1, q.tally![0].count)) * 100}%`, animationDelay: `${i * 0.12}s` }}>
+              <span>{t.name}</span>
+              <b>{t.count}</b>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {q.kind === 'closest_wins' && !open && (
+        <div className="tv-closest">
+          {revealed && typeof q.correct === 'number' && (
+            <p className="tv-truth">
+              <b>{q.correct.toLocaleString()}</b>
+              {unit}
+            </p>
+          )}
+          {revealed && q.ranking ? (
+            <ol className="tv-ranking">
+              {q.ranking.map((r, i) => {
+                const t = state.teams.find((x) => x.id === r.team_id)
+                return (
+                  <li key={i} style={{ ['--c' as string]: t?.colour ?? 'var(--line)' }}>
+                    <span>{r.name}</span>
+                    <em>{r.value.toLocaleString()}</em>
+                    <b>+{r.points.toLocaleString()}</b>
+                  </li>
+                )
+              })}
+            </ol>
+          ) : (
+            <div className="tv-guesses">
+              {q.guesses?.map((g, i) => {
+                const t = state.teams.find((x) => x.id === g.team_id)
+                return (
+                  <span key={i} className="pop" style={{ ['--c' as string]: t?.colour ?? 'var(--cream)', animationDelay: `${i * 0.08}s` }}>
+                    {g.value.toLocaleString()}
+                    {t && <small>{t.name}</small>}
+                  </span>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {revealed && q.results && q.kind !== 'closest_wins' && (
+        <footer className="tv-results">
+          {q.results.map((r) => {
+            const t = state.teams.find((x) => x.id === r.team_id)
+            return (
+              <span key={r.team_id} className="tv-result" style={{ ['--c' as string]: t?.colour }}>
+                <i />
+                {t?.name}{' '}
+                <b className={r.points < 0 ? 'neg' : ''}>
+                  {r.points >= 0 ? '+' : '−'}
+                  {Math.abs(r.points).toLocaleString()}
+                </b>
+                {q.kind === 'final_wager' && <small>staked {(r.stake ?? 0).toLocaleString()}</small>}
+              </span>
+            )
+          })}
+          {!isTeam && q.top && q.top.length > 0 && (
+            <span className="tv-result top">Top: {q.top.map((x) => `${x.name} ${x.points}`).join(' · ')}</span>
+          )}
+        </footer>
+      )}
+    </section>
+  )
+}
+
+function BeeView({ state }: { state: GameState }) {
+  const bee = state.bee
+  if (!bee) return null
+  const team = state.teams.find((t) => t.id === bee.team_id)
+  return (
+    <section className="tv-center tv-bee" style={{ ['--c' as string]: team?.colour ?? 'var(--gold)' }}>
+      <p className="tv-eyebrow">
+        Spelling bee · turn {bee.turn} of {bee.total}
+      </p>
+      {bee.stage === 'judged' ? (
+        <>
+          <h1
+            key="word"
+            className={`display tv-word ${bee.correct ? 'right' : 'wrong'}`}
+            style={{ fontSize: `min(20vh, ${(84 / (Math.max(4, (bee.word ?? '').length) * 0.78)).toFixed(1)}vw)` }}
+          >
+            {bee.word}
+          </h1>
+          <p className="tv-sub">
+            {bee.correct ? '✓ Correct' : '✗ Not quite'} · {bee.speller_name}
+          </p>
+          <p className="tv-sub">
+            <TeamChip team={team} /> <b className="gold">+{(bee.team_points ?? 0).toLocaleString()}</b>
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="tv-sub">{bee.stage === 'speller' ? 'Next to spell' : `Spelling a ${bee.difficulty} word`}</p>
+          <h1 key={`${bee.turn}:${bee.speller_id}`} className="display tv-title tv-speller pop">{bee.speller_name ?? '…'}</h1>
+          <p className="tv-sub">
+            <TeamChip team={team} />
+          </p>
+          {bee.stage === 'speller' && <p className="tv-sub dim">Easy 300 · Medium 600 · Hard 1000</p>}
+        </>
+      )}
+    </section>
+  )
+}
+
+function Awards({ state }: { state: GameState }) {
+  const winners = state.leaderboard.teams.filter((t) => t.rank === 1)
+  const champs = state.leaderboard.players.filter((p) => p.rank === 1 && p.score > 0)
+  const cards = [
+    ...(champs.length ? [{ key: 'solo', title: 'Solo champion', name: champs.map((c) => c.name).join(' & '), detail: `${champs[0].score.toLocaleString()} points` }] : []),
+    ...(state.awards ?? []),
+  ]
+  return (
+    <section className="tv-awards">
+      <div className="tv-awards-top">
+        <p className="tv-eyebrow">Friendsmas champions</p>
+        <h1 className="display tv-title gold">{winners.map((w) => w.name).join(' & ') || 'Nobody yet'}</h1>
+        {winners[0] && (
+          <p className="tv-sub">
+            {winners[0].score.toLocaleString()} points ·{' '}
+            {state.guests
+              .filter((g) => winners.some((w) => w.id === g.team_id))
+              .map((g) => g.name)
+              .join(', ')}
+          </p>
+        )}
+      </div>
+      <div className="award-grid">
+        {cards.map((a, i) => (
+          <article key={a.key} className="award pop" style={{ animationDelay: `${0.4 + i * 0.25}s` }}>
+            <small>{a.title}</small>
+            <b>{a.name}</b>
+            <span>{a.detail}</span>
+          </article>
+        ))}
+      </div>
+      <div className="tv-final">
+        <Board entries={state.leaderboard.teams} rowHeight="7vh" animate={false} />
+      </div>
+    </section>
+  )
+}
