@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { gameCode, rpc } from '../lib/api'
 import { getItem, removeItem, setItem } from '../lib/storage'
-import { ROUND_LABEL, type GameState, type HostInfo, type RoundType, type Snapshot } from '../lib/types'
+import { ROUND_LABEL, type Act, type GameState, type HostInfo, type RoundType, type Snapshot } from '../lib/types'
 import { useGame } from '../lib/useGame'
-import { Board, LETTERS, TeamChip, TimerBar } from '../components/common'
+import { Board, Confirm, LETTERS, TeamChip, TimerBar, fmtValue, useWakeLock } from '../components/common'
 import { KoHostCard, koPrimary } from './Knockout'
 
 type Tab = 'play' | 'people' | 'teams' | 'scores' | 'setup'
-type Act = (fn: string, args?: Record<string, unknown>) => Promise<Snapshot | null>
 
 export default function Host() {
   const code = useMemo(gameCode, [])
@@ -17,7 +16,8 @@ export default function Host() {
   const [busy, setBusy] = useState(false)
 
   const fetcher = useCallback(() => rpc<Snapshot>('host_get_state', { p_code: code, p_secret: secret }), [code, secret])
-  const { snap, error, apply, now } = useGame(code, fetcher, secret !== '')
+  const { snap, error, lastOk, apply, now } = useGame(code, fetcher, secret !== '')
+  useWakeLock()
 
   useEffect(() => {
     if (!toast) return
@@ -77,7 +77,8 @@ export default function Host() {
 
   const { state, host } = snap
   return (
-    <main className="phone host">
+    <main className="phone">
+      {error && Date.now() - lastOk > 6000 && <div className="banner">Reconnecting…</div>}
       <nav className="tabs">
         {(['play', 'people', 'teams', 'scores', 'setup'] as Tab[]).map((t) => (
           <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
@@ -122,32 +123,16 @@ interface TabProps {
   busy: boolean
 }
 
-/** A button that needs a second tap within three seconds. */
-function Confirm({ label, sure, onGo, className = 'btn', disabled }: { label: string; sure: string; onGo: () => void; className?: string; disabled?: boolean }) {
-  const [armed, setArmed] = useState(false)
-  useEffect(() => {
-    if (!armed) return
-    const id = window.setTimeout(() => setArmed(false), 3000)
-    return () => window.clearTimeout(id)
-  }, [armed])
-  return (
-    <button
-      className={`${className}${armed ? ' armed' : ''}`}
-      disabled={disabled}
-      onClick={() => {
-        if (armed) {
-          setArmed(false)
-          onGo()
-        } else setArmed(true)
-      }}
-    >
-      {armed ? sure : label}
-    </button>
-  )
-}
-
 function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number }) {
   const step = state.step
+  // The big button changes meaning at every step. Hold it for a moment after
+  // each change so a slow double tap cannot fire the next stage as well.
+  const [settling, setSettling] = useState(false)
+  useEffect(() => {
+    setSettling(true)
+    const id = window.setTimeout(() => setSettling(false), 700)
+    return () => window.clearTimeout(id)
+  }, [step])
   const go = (action: string) => act('host_advance', { p_expected_step: step, p_action: action })
   const bee = (action: string, arg: string | null = null) => act('host_bee', { p_expected_step: step, p_action: action, p_arg: arg })
   const q = state.question
@@ -209,7 +194,7 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
     if (hq.kind === 'closest_wins') {
       return (
         <p className="host-answer">
-          Answer: <b>{typeof hq.correct === 'number' ? hq.correct.toLocaleString() : '?'}</b> {hq.unit ?? ''}
+          Answer: <b>{typeof hq.correct === 'number' ? fmtValue(hq.correct) : '?'}</b> {hq.unit ?? ''}
         </p>
       )
     }
@@ -271,7 +256,7 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
       )}
 
       {state.phase === 'bee' && b && hb && (
-        <div className="card bee-card">
+        <div className="card">
           <div className="row between">
             <span>
               <b className="bee-speller">{b.speller_name ?? 'Nobody'}</b>
@@ -367,13 +352,13 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
       {hint && <p className="muted">{hint}</p>}
 
       {primary && (
-        <button className="btn primary huge" disabled={busy} onClick={() => go(state.phase === 'question_open' ? 'close' : 'next')}>
+        <button className="btn primary huge" disabled={busy || settling} onClick={() => go(state.phase === 'question_open' ? 'close' : 'next')}>
           {primary}
         </button>
       )}
 
       {state.phase === 'reveal' && (
-        <button className="btn" disabled={busy} onClick={() => go('skip')}>
+        <button className="btn" disabled={busy || settling} onClick={() => go('skip')}>
           {nextLabel()} (skip leaderboard)
         </button>
       )}
@@ -611,7 +596,7 @@ function ScoresTab({ state, host, act, busy }: TabProps) {
   const [target, setTarget] = useState('')
   const [points, setPoints] = useState('')
   const [reason, setReason] = useState('')
-  const n = parseInt(points, 10)
+  const n = /^\s*[-+−]?\d+\s*$/.test(points) ? parseInt(points.replace('−', '-'), 10) : NaN
   return (
     <div className="stack">
       <p className="muted small">As last shown on the TV. Updates at each reveal, void or adjustment.</p>
@@ -632,7 +617,7 @@ function ScoresTab({ state, host, act, busy }: TabProps) {
           </optgroup>
         </select>
         <div className="row">
-          <input className="input" inputMode="numeric" placeholder="Points, e.g. 250 or -100" value={points} onChange={(e) => setPoints(e.target.value)} />
+          <input className="input" inputMode="text" autoCapitalize="off" autoCorrect="off" placeholder="Points, e.g. 250 or -100" value={points} onChange={(e) => setPoints(e.target.value)} />
         </div>
         <input className="input" placeholder="Reason" maxLength={80} value={reason} onChange={(e) => setReason(e.target.value)} />
         <button

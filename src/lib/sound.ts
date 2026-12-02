@@ -22,7 +22,6 @@ export function unlock(): boolean {
   }
 }
 
-export const soundReady = () => ctx !== null && ctx.state === 'running'
 export function setMuted(m: boolean) {
   muted = m
 }

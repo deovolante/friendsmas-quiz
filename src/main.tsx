@@ -1,4 +1,4 @@
-import { StrictMode, lazy, Suspense } from 'react'
+import { Component, StrictMode, lazy, Suspense, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { configured, gameCode } from './lib/api'
 import './styles.css'
@@ -31,10 +31,31 @@ function App() {
   )
 }
 
+/** If a screen crashes, offer a reload instead of a blank page. Reloading always lands back in the right place. */
+class Recover extends Component<{ children: ReactNode }, { broken: boolean }> {
+  state = { broken: false }
+  static getDerivedStateFromError() {
+    return { broken: true }
+  }
+  render() {
+    if (!this.state.broken) return this.props.children
+    return (
+      <main className="phone center">
+        <h1 className="display">Something went wrong</h1>
+        <button className="btn primary big" onClick={() => window.location.reload()}>
+          Tap to reload
+        </button>
+      </main>
+    )
+  }
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Suspense fallback={null}>
-      <App />
-    </Suspense>
+    <Recover>
+      <Suspense fallback={null}>
+        <App />
+      </Suspense>
+    </Recover>
   </StrictMode>,
 )

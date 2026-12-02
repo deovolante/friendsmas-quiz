@@ -56,7 +56,7 @@ button:disabled { cursor: default; }
   gap: 0.75rem;
 }
 .phone.center { justify-content: center; text-align: center; align-items: stretch; gap: 1rem; }
-.phone-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.6rem; border-bottom: 2px solid var(--team, var(--gold)); }
+.phone-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--team, var(--gold)); }
 .phone-body { flex: 1; display: flex; flex-direction: column; }
 .stack { display: flex; flex-direction: column; gap: 0.9rem; }
 .stack.tight { gap: 0.5rem; }
@@ -102,7 +102,8 @@ select { appearance: auto; }
   background: var(--cream); color: var(--ink); font-weight: 600; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); z-index: 20;
 }
 
-.name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.name-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.name-btn { overflow-wrap: anywhere; }
 .name-btn {
   min-height: 3.6rem; border-radius: 0.8rem; border: 1.5px solid var(--line); background: var(--panel);
   font-weight: 600; font-size: 1.05rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -239,7 +240,7 @@ select { appearance: auto; }
 .tv-qhead { display: flex; justify-content: space-between; align-items: baseline; }
 .tv-count { font-size: 3vh; font-weight: 700; }
 .tv-prompt-row { display: flex; gap: 3vw; align-items: center; flex: 1; min-height: 0; }
-.tv-prompt { flex: 1; font-family: var(--display); font-weight: 600; font-size: clamp(5vh, 7.5vh, 8vh); line-height: 1.1; }
+.tv-prompt { flex: 1; font-family: var(--display); font-weight: 600; font-size: 7.5vh; line-height: 1.1; }
 .listen { display: block; color: var(--gold); font-size: 0.7em; margin-bottom: 1vh; }
 .tv-clock {
   flex: none; width: 22vh; height: 22vh; border-radius: 50%; display: grid; place-items: center;
@@ -253,6 +254,7 @@ select { appearance: auto; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
 
 .tv-options { display: grid; grid-template-columns: 1fr 1fr; gap: 2vh 2vw; }
+.tv-options.n5, .tv-options.n6 { grid-template-columns: repeat(3, 1fr); }
 .tv-option {
   position: relative; display: flex; align-items: center; gap: 1.5vw; min-height: 14vh; padding: 2vh 2vw;
   border-radius: 2vh; background: var(--oc); color: var(--ot); font-weight: 700; font-size: 4.4vh; line-height: 1.1;
@@ -287,7 +289,6 @@ select { appearance: auto; }
 }
 
 /* ---------- round types, reactions, awards ---------- */
-.btn.grow { flex: 1; }
 .btn.sticky { position: sticky; bottom: 0.5rem; box-shadow: 0 -0.5rem 1.5rem var(--bg); }
 .name-btn.chosen { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .input.number { font-size: 2rem; text-align: center; min-height: 4.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -341,6 +342,11 @@ input[type='range'] { width: 100%; height: 2.5rem; accent-color: var(--gold); }
 .tv-tally li.top { background: var(--gold); color: var(--ink); }
 .tv-tally li > * { position: relative; }
 .tv-tally b { font-family: var(--display); font-size: 5.4vh; }
+/* More than five names: two columns, so a full room of votes still fits. */
+.tv-tally.two { display: grid; grid-auto-flow: column; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--rows), auto); gap: 1.2vh 2vw; }
+.tv-tally.two li { font-size: 3.6vh; padding: 1vh 2vw; }
+.tv-tally.two b { font-size: 4.2vh; }
+.kind-who_in_room .tv-prompt { font-size: 6vh; }
 
 .tv-closest { display: flex; flex-direction: column; gap: 2.5vh; }
 .tv-truth { font-size: 5vh; }
@@ -370,7 +376,7 @@ input[type='range'] { width: 100%; height: 2.5rem; accent-color: var(--gold); }
 .award b { font-family: var(--display); font-size: 4.6vh; line-height: 1.05; }
 .award span { color: var(--muted); font-size: 2.1vh; }
 .tv-awards .tv-final { width: 56vw; margin-top: 0; font-size: 2.8vh; }
-.name-grid.vote { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.name-grid.vote { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
 .name-grid.vote .name-btn { min-height: 2.9rem; font-size: 0.95rem; }
 .btn.sticky:disabled { opacity: 1; background: #7d6a35; border-color: #7d6a35; }
 
@@ -423,3 +429,5 @@ input[type='range'] { width: 100%; height: 2.5rem; accent-color: var(--gold); }
 .ko-keyrow button:active:not(:disabled) { background: var(--gold); color: var(--ink); transform: scale(1.12); }
 .ko-keyrow button:disabled { opacity: 0.5; }
 .ko-phoneword { white-space: nowrap; word-break: normal; }
+.phone-head strong { flex: none; }
+.phone-head .chip { min-width: 0; overflow: hidden; white-space: nowrap; }

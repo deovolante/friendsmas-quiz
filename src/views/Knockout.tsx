@@ -4,8 +4,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { sfx } from '../lib/sound'
-import type { GameState, HostInfo, Ko, KoEntry, Me, Snapshot } from '../lib/types'
+import type { Act, GameState, HostInfo, Ko, KoEntry, Me } from '../lib/types'
 import { useTicker } from '../lib/useGame'
+import { Confirm, wordSize } from '../components/common'
 
 const TIERS = ['Easy', 'Medium', 'Hard', 'Very hard', 'Impossible']
 const tierName = (t: number | null | undefined) => TIERS[(t ?? 1) - 1] ?? ''
@@ -15,9 +16,9 @@ const aliveCount = (ko: Ko) => ko.players.filter((p) => p.lives > 0).length
 function useCountdown(ko: Ko | null | undefined, now: () => number) {
   const active = ko?.stage === 'typing' && !!ko.ends_ms
   const t = useTicker(now, active, 100)
-  if (!ko || !active || !ko.ends_ms || !ko.started_ms) return { seconds: 0, fraction: 0, active: false }
+  if (!ko || !active || !ko.ends_ms || !ko.started_ms) return { seconds: 0, fraction: 0, leftMs: 0, active: false }
   const left = Math.max(0, ko.ends_ms - t)
-  return { seconds: Math.ceil(left / 1000), fraction: Math.min(1, left / Math.max(1, ko.ends_ms - ko.started_ms)), active: true }
+  return { seconds: Math.ceil(left / 1000), fraction: Math.min(1, left / Math.max(1, ko.ends_ms - ko.started_ms)), leftMs: left, active: true }
 }
 
 function Lives({ lives, max }: { lives: number; max: number }) {
@@ -34,10 +35,6 @@ function heading(ko: Ko): string {
   if (ko.mode === 'typeoff') return 'Spelling bee · type-off'
   if (ko.mode === 'final') return `Spelling bee · the final · word ${ko.fn} of ${ko.fmax}`
   return `Spelling bee · word ${ko.n} · ${tierName(ko.tier)}`
-}
-
-function wordSize(word: string, cap = 20): string {
-  return `min(${cap}vh, ${(84 / (Math.max(4, word.length) * 0.78)).toFixed(1)}vw)`
 }
 
 // ---------------------------------------------------------------------------
@@ -305,7 +302,18 @@ export function KoPhone({ state, me, now, busy, token, act }: PhoneProps) {
   const [draft, setDraft] = useState('')
   const wordKey = ko ? `${ko.mode}:${ko.n}` : ''
   useEffect(() => setDraft(''), [wordKey])
-  const { seconds, fraction, active } = useCountdown(ko, now)
+  const { seconds, fraction, leftMs, active } = useCountdown(ko, now)
+
+  // Someone still typing when the clock runs out gets what they have typed
+  // sent for them, just before the server closes the word.
+  const typingNow = active && !!mine?.can_type && mine.entry === null
+  const autoSent = useRef('')
+  useEffect(() => {
+    if (!typingNow || leftMs > 350 || draft === '' || busy || autoSent.current === wordKey) return
+    autoSent.current = wordKey
+    void act('ko_submit', { p_token: token, p_text: draft })
+  }, [typingNow, leftMs, draft, busy, wordKey, act, token])
+
   if (!ko || !mine) return null
   const name = (id: string | null | undefined) => guestName(state, id)
   const r = ko.result
@@ -458,8 +466,6 @@ export function KoPhone({ state, me, now, busy, token, act }: PhoneProps) {
 // Host remote
 // ---------------------------------------------------------------------------
 
-type Act = (fn: string, args?: Record<string, unknown>) => Promise<Snapshot | null>
-
 /** Label for the remote's big button, or '' when the host must judge instead. */
 export function koPrimary(ko: Ko): string {
   switch (ko.stage) {
@@ -487,13 +493,7 @@ export function KoHostCard({ state, host, act, busy, now }: { state: GameState; 
   const ko = state.ko ?? null
   const hk = host.ko ?? null
   const [showLives, setShowLives] = useState(false)
-  const [armed, setArmed] = useState(false)
   const { seconds, active } = useCountdown(ko, now)
-  useEffect(() => {
-    if (!armed) return
-    const id = window.setTimeout(() => setArmed(false), 3000)
-    return () => window.clearTimeout(id)
-  }, [armed])
   if (!ko || !hk) return null
   const send = (action: string, arg: string | null = null) => act('host_ko', { p_expected_step: state.step, p_action: action, p_arg: arg })
   const name = (id: string | null | undefined) => guestName(state, id)
@@ -503,7 +503,7 @@ export function KoHostCard({ state, host, act, busy, now }: { state: GameState; 
   const canFixLives = ko.mode === 'heat' && (ko.stage === 'ready' || ko.stage === 'result')
 
   return (
-    <div className="card bee-card">
+    <div className="card">
       <div className="row between">
         <b className="bee-speller">
           {ko.mode === 'typeoff' ? 'Type-off' : ko.mode === 'final' ? `Final · word ${ko.fn}/${ko.fmax}` : `Word ${ko.n} · ${tierName(ko.tier)}`}
@@ -608,17 +608,7 @@ export function KoHostCard({ state, host, act, busy, now }: { state: GameState; 
           </button>
         )}
         {(ko.stage === 'final' || ko.stage === 'final_result') && (
-          <button
-            className={`btn tiny${armed ? ' armed' : ''}`}
-            disabled={busy}
-            onClick={() => {
-              if (!armed) return setArmed(true)
-              setArmed(false)
-              void send('typeoff')
-            }}
-          >
-            {armed ? 'Tap again: both type one word' : 'Settle it with a type-off'}
-          </button>
+          <Confirm label="Settle it with a type-off" sure="Tap again: both type one word" className="btn tiny" disabled={busy} onGo={() => send('typeoff')} />
         )}
         {canFixLives && (
           <button className="btn tiny" onClick={() => setShowLives((v) => !v)}>

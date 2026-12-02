@@ -6,7 +6,7 @@ import { isMuted, setMuted, sfx, unlock } from '../lib/sound'
 import { getItem, setItem } from '../lib/storage'
 import { isOptionKind, type GameState, type Snapshot } from '../lib/types'
 import { useGame, useTicker } from '../lib/useGame'
-import { Board, LETTERS, Snow, TeamChip, modeBlurb, useRemaining } from '../components/common'
+import { Board, LETTERS, Snow, TeamChip, fmtValue, modeBlurb, useRemaining, useWakeLock, wordSize } from '../components/common'
 import { KoTv } from './Knockout'
 
 interface Floater {
@@ -25,6 +25,7 @@ export default function Tv() {
   const [started, setStarted] = useState(false)
   const [floaters, setFloaters] = useState<Floater[]>([])
   const stepRef = useRef(0)
+  useWakeLock()
   stepRef.current = snap?.state.step ?? 0
 
   const note = useCallback((m: string) => {
@@ -42,7 +43,9 @@ export default function Tv() {
         await rpc('host_advance', { p_code: code, p_secret: secret, p_expected_step: stepRef.current, p_action: action })
         refresh()
       } catch (e) {
-        note(e instanceof Error ? e.message : String(e))
+        const message = e instanceof Error ? e.message : String(e)
+        note(message)
+        if (message === 'Wrong host secret.') setAskSecret(true)
       }
     }
     const onKey = (e: KeyboardEvent) => {
@@ -88,7 +91,7 @@ export default function Tv() {
   const snowy = state.phase === 'lobby' || state.phase === 'awards' || state.ko?.stage === 'champion'
 
   return (
-    <main className={`tv phase-${state.phase}`}>
+    <main className="tv">
       {snowy && <Snow />}
       <TvScreen state={state} code={code} now={now} />
       <div className="floaters" aria-hidden="true">
@@ -305,7 +308,7 @@ function RoundIntro({ state }: { state: GameState }) {
     r.type === 'spelling_bee'
       ? 'Stand-up spelling. Phones down. Pick easy, medium or hard.'
       : r.type === 'spelling_knockout'
-        ? 'Everyone spells on their phone at once. Two lives each. The last two spell it out loud.'
+        ? 'Everyone spells on their phone at once. Get one wrong and you lose a life. The last two spell it out loud.'
       : r.type === 'final_wager'
         ? 'One last question. Stake up to half your points on your phone.'
         : r.type === 'who_in_room'
@@ -446,7 +449,7 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
       )}
 
       {q.kind === 'who_in_room' && revealed && q.tally && (
-        <ol className="tv-tally">
+        <ol className={`tv-tally${q.tally.length > 5 ? ' two' : ''}`} style={{ ['--rows' as string]: Math.ceil(q.tally.length / 2) }}>
           {q.tally.map((t, i) => (
             <li key={t.guest_id} className={Array.isArray(q.correct) && q.correct.includes(t.guest_id) ? 'top' : ''} style={{ ['--w' as string]: `${(t.count / Math.max(1, q.tally![0].count)) * 100}%`, animationDelay: `${i * 0.12}s` }}>
               <span>{t.name}</span>
@@ -460,7 +463,7 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
         <div className="tv-closest">
           {revealed && typeof q.correct === 'number' && (
             <p className="tv-truth">
-              <b>{q.correct.toLocaleString()}</b>
+              <b>{fmtValue(q.correct)}</b>
               {unit}
             </p>
           )}
@@ -471,7 +474,7 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
                 return (
                   <li key={i} style={{ ['--c' as string]: t?.colour ?? 'var(--line)' }}>
                     <span>{r.name}</span>
-                    <em>{r.value.toLocaleString()}</em>
+                    <em>{fmtValue(r.value)}</em>
                     <b>+{r.points.toLocaleString()}</b>
                   </li>
                 )
@@ -483,7 +486,7 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
                 const t = state.teams.find((x) => x.id === g.team_id)
                 return (
                   <span key={i} className="pop" style={{ ['--c' as string]: t?.colour ?? 'var(--cream)', animationDelay: `${i * 0.08}s` }}>
-                    {g.value.toLocaleString()}
+                    {fmtValue(g.value)}
                     {t && <small>{t.name}</small>}
                   </span>
                 )
@@ -532,7 +535,7 @@ function BeeView({ state }: { state: GameState }) {
           <h1
             key="word"
             className={`display tv-word ${bee.correct ? 'right' : 'wrong'}`}
-            style={{ fontSize: `min(20vh, ${(84 / (Math.max(4, (bee.word ?? '').length) * 0.78)).toFixed(1)}vw)` }}
+            style={{ fontSize: wordSize(bee.word ?? '') }}
           >
             {bee.word}
           </h1>

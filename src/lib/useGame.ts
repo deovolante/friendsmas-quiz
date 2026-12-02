@@ -19,12 +19,14 @@ export function useGame(code: string, fetcher: () => Promise<Snapshot>, enabled 
   fetcherRef.current = fetcher
   const issued = useRef(0) // request counter
   const applied = useRef(0) // newest request whose result we have shown
+  const shownStep = useRef(0) // game step of the state on screen
   const offset = useRef(0) // server clock minus local clock
   const bestRtt = useRef(Infinity)
 
   const commit = useCallback((s: Snapshot, ticket: number, rtt?: number, mid?: number) => {
     if (ticket < applied.current) return // an older response arriving late
     applied.current = ticket
+    shownStep.current = s.state.step
     if (rtt !== undefined && mid !== undefined && rtt <= bestRtt.current * 1.5 + 30) {
       // Trust the clock reading from the quickest round trips.
       bestRtt.current = Math.min(bestRtt.current, rtt)
@@ -47,9 +49,14 @@ export function useGame(code: string, fetcher: () => Promise<Snapshot>, enabled 
     }
   }, [commit])
 
-  /** Show the result of an action straight away, ahead of the next poll. */
+  /**
+   * Show the result of an action straight away, ahead of the next poll. An
+   * action that was slow to come back can be behind a poll that has since
+   * landed, so one from an earlier step is dropped.
+   */
   const apply = useCallback(
     (s: Snapshot) => {
+      if (s.state.step < shownStep.current) return
       commit(s, ++issued.current)
     },
     [commit],

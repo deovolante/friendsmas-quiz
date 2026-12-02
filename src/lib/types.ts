@@ -271,7 +271,10 @@ export interface Snapshot {
   imported?: { rounds: number; questions: number; words: number }
 }
 
-export const OPTION_KINDS: RoundType[] = ['multiple_choice', 'music', 'picture_reveal', 'final_wager']
+/** Sends a host action and returns the new snapshot, or null if it failed. */
+export type Act = (fn: string, args?: Record<string, unknown>) => Promise<Snapshot | null>
+
+const OPTION_KINDS: RoundType[] = ['multiple_choice', 'music', 'picture_reveal', 'final_wager']
 export const isOptionKind = (k: RoundType) => OPTION_KINDS.includes(k)
 
 export const ROUND_LABEL: Record<RoundType, string> = {

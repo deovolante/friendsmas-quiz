@@ -4,7 +4,7 @@ import { EMOJIS, useEmojiSender } from '../lib/fx'
 import { deviceToken } from '../lib/storage'
 import { isOptionKind, type GameState, type Me, type Snapshot, type Team } from '../lib/types'
 import { useGame, useTicker } from '../lib/useGame'
-import { Board, LETTERS, TeamChip, TimerBar, modeBlurb, ordinal } from '../components/common'
+import { Board, LETTERS, TeamChip, TimerBar, fmtValue, modeBlurb, ordinal, useArmed, useWakeLock } from '../components/common'
 import { KoPhone } from './Knockout'
 
 function buzz(pattern: number | number[]) {
@@ -19,6 +19,14 @@ function buzz(pattern: number | number[]) {
 // effect each time and can spin React into an update loop.
 const wallClock = () => Date.now()
 
+/** Reads a typed guess. "1,500" is fifteen hundred; "1,5" is one and a half. */
+function parseGuess(raw: string): number {
+  const t = raw.trim()
+  if (t === '') return NaN
+  const thousands = /^-?[0-9]{1,3}(,[0-9]{3})+([.][0-9]+)?$/.test(t)
+  return Number(thousands ? t.replace(/,/g, '') : t.replace(',', '.'))
+}
+
 export default function Play() {
   const code = useMemo(gameCode, [])
   const token = useMemo(() => deviceToken(code), [code])
@@ -27,6 +35,9 @@ export default function Play() {
   const [toast, setToast] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const clock = useTicker(wallClock, true, 1000)
+  // Keep the phone awake while the quiz is running, not in the lobby or after.
+  const phase = snap?.state.phase
+  useWakeLock(phase !== undefined && phase !== 'lobby' && phase !== 'awards')
 
   useEffect(() => {
     if (!toast) return
@@ -267,7 +278,7 @@ function TeamScreen({ state, me, team, busy, act, token }: ScreenProps) {
 
 function RoundIntro({ state, me, team, busy, act, token }: ScreenProps) {
   const round = state.round
-  const [armed, setArmed] = useState(false)
+  const [armed, arm, disarm] = useArmed()
   const [stake, setStake] = useState<number | null>(null)
   if (!round) return null
   const jokerOn = !!team && round.jokers.includes(team.id)
@@ -321,7 +332,7 @@ function RoundIntro({ state, me, team, busy, act, token }: ScreenProps) {
       <p className="muted">{round.type === 'spelling_bee'
           ? 'Phones down for this one. Spellers will be called up.'
           : round.type === 'spelling_knockout'
-            ? 'Keep your phone out. John reads a word, everyone types it. Get one wrong and you lose a life. You have two.'
+            ? 'Keep your phone out. John reads a word, everyone types it. Get one wrong and you lose a life.'
             : modeBlurb(round.mode)}</p>
       {jokerOn && (
         <div className="result good">
@@ -335,8 +346,8 @@ function RoundIntro({ state, me, team, busy, act, token }: ScreenProps) {
             className={`btn big${armed ? ' armed' : ''}`}
             disabled={busy}
             onClick={async () => {
-              if (!armed) return setArmed(true)
-              setArmed(false)
+              if (!armed) return arm()
+              disarm()
               await act('play_joker', { p_token: token })
             }}
           >
@@ -424,7 +435,7 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
     : q.kind === 'who_in_room'
       ? nameOf(locked.payload.guest_id)
       : q.kind === 'closest_wins'
-        ? `${locked.payload.value?.toLocaleString()}${unit}`
+        ? `${fmtValue(locked.payload.value ?? 0)}${unit}`
         : LETTERS[locked.payload.choice ?? 0]
 
   let status: React.ReactNode = null
@@ -434,7 +445,7 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
     const headline = !locked
       ? 'No answer'
       : q.kind === 'closest_wins'
-        ? `The answer was ${typeof q.correct === 'number' ? q.correct.toLocaleString() : '?'}${unit}`
+        ? `The answer was ${typeof q.correct === 'number' ? fmtValue(q.correct) : '?'}${unit}`
         : q.kind === 'who_in_room'
           ? me.result.correct ? 'You read the room' : 'The room disagreed'
           : me.result.correct ? 'Correct' : 'Not this time'
@@ -475,7 +486,7 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
   }
 
   const canTap = open && !locked && me.eligible && !busy
-  const numValue = num.trim() === '' ? NaN : Number(num.replace(',', '.'))
+  const numValue = parseGuess(num)
 
   return (
     <div className="stack grow">
@@ -523,7 +534,7 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
             })}
           </div>
           {isTeam && canTap && (
-            <button className="btn primary big" disabled={picked === null} onClick={() => picked !== null && submit({ choice: picked })}>
+            <button className="btn primary big sticky" disabled={picked === null} onClick={() => picked !== null && submit({ choice: picked })}>
               {picked === null ? 'Pick an answer' : `Lock in ${LETTERS[picked]}${forTeam}`}
             </button>
           )}
@@ -574,7 +585,7 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
             onChange={(e) => setNum(e.target.value.replace(/[^0-9.,-]/g, ''))}
           />
           <button className="btn primary big" disabled={!Number.isFinite(numValue)}>
-            {Number.isFinite(numValue) ? `Lock in ${numValue.toLocaleString()}${unit}${forTeam}` : 'Type a number'}
+            {Number.isFinite(numValue) ? `Lock in ${fmtValue(numValue)}${unit}${forTeam}` : 'Type a number'}
           </button>
           {isTeam && <p className="muted small">One guess for the whole team. Agree first.</p>}
         </form>

@@ -26,11 +26,24 @@ export const supabase = createClient(url ?? 'http://localhost', key ?? 'missing'
   realtime: { params: { eventsPerSecond: 20 } },
 })
 
-/** Calls a Postgres function and throws its message on failure. */
+const RPC_TIMEOUT_MS = 10_000
+
+/**
+ * Calls a Postgres function and throws its message on failure. A call that
+ * hangs (phone between wifi and mobile data) is given up on, so a button
+ * never stays disabled waiting for it.
+ */
 export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
-  const { data, error } = await supabase.rpc(fn, args)
-  if (error) throw new Error(error.message || 'Something went wrong')
-  return data as T
+  const abort = new AbortController()
+  const timer = window.setTimeout(() => abort.abort(), RPC_TIMEOUT_MS)
+  try {
+    const { data, error } = await supabase.rpc(fn, args).abortSignal(abort.signal)
+    if (abort.signal.aborted) throw new Error('No reply from the game. Check the connection and try again.')
+    if (error) throw new Error(error.message || 'Something went wrong')
+    return data as T
+  } finally {
+    window.clearTimeout(timer)
+  }
 }
 
 /** Join code from ?g=, else the build-time default. */

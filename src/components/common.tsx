@@ -4,6 +4,72 @@ import { useTicker } from '../lib/useGame'
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
+/** A guessed or correct value (not a score). Four digits stay plain so a year reads 1992, not 1,992. */
+export function fmtValue(n: number): string {
+  return n.toLocaleString(undefined, { useGrouping: Math.abs(n) >= 10000 })
+}
+
+/** Font size that keeps a spelling word on one line of the TV. */
+export function wordSize(word: string, cap = 20): string {
+  return `min(${cap}vh, ${(84 / (Math.max(4, word.length) * 0.78)).toFixed(1)}vw)`
+}
+
+/** Stops the screen dimming or locking while this screen is showing. */
+export function useWakeLock(active = true) {
+  useEffect(() => {
+    if (!active || !('wakeLock' in navigator)) return
+    let lock: WakeLockSentinel | null = null
+    let stopped = false
+    const request = async () => {
+      if (stopped || document.visibilityState !== 'visible') return
+      try {
+        lock = await navigator.wakeLock.request('screen')
+        if (stopped) void lock.release()
+      } catch {
+        /* low battery or not allowed: the screen just behaves as normal */
+      }
+    }
+    // The browser drops the lock whenever the page is hidden.
+    document.addEventListener('visibilitychange', request)
+    void request()
+    return () => {
+      stopped = true
+      document.removeEventListener('visibilitychange', request)
+      void lock?.release().catch(() => {})
+    }
+  }, [active])
+}
+
+/** True for three seconds after arm(), for buttons that need a second tap. */
+export function useArmed(): [boolean, () => void, () => void] {
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    if (!armed) return
+    const id = window.setTimeout(() => setArmed(false), 3000)
+    return () => window.clearTimeout(id)
+  }, [armed])
+  return [armed, () => setArmed(true), () => setArmed(false)]
+}
+
+/** A button that needs a second tap within three seconds. */
+export function Confirm({ label, sure, onGo, className = 'btn', disabled }: { label: string; sure: string; onGo: () => void; className?: string; disabled?: boolean }) {
+  const [armed, arm, disarm] = useArmed()
+  return (
+    <button
+      className={`${className}${armed ? ' armed' : ''}`}
+      disabled={disabled}
+      onClick={() => {
+        if (armed) {
+          disarm()
+          onGo()
+        } else arm()
+      }}
+    >
+      {armed ? sure : label}
+    </button>
+  )
+}
+
 /** Seconds left and the fraction of the timer remaining, on the server clock. */
 export function useRemaining(q: Question | null, now: () => number, active: boolean) {
   const t = useTicker(now, active && !!q, 100)
