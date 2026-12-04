@@ -47,12 +47,27 @@ Everything loads from one JSON file: **Setup → Load questions.json** on the ho
 | `spelling_bee` | n/a | No questions. `words: { easy: [], medium: [], hard: [] }`, each `{ word, pronunciation, definition, sentence }`. `config.spellers_per_team` defaults to 2. |
 | `spelling_knockout` | n/a | No questions. `words: [{ tier, word, accept, pronunciation, definition, sentence }]`, where `tier` runs 1 (easy) to 5 (impossible) and `accept` lists other spellings to mark right. See below. |
 | `final_wager` | always team | `category` on the round, and exactly one multiple-choice question |
+| `team_names` | n/a | No questions. Optional `prompt` and `time_limit` (default 60). See below. |
 
 Optional on any question: `time_limit` in seconds (default 20, closest wins 30) and `host_notes` (shown only on the remote).
 
 Pictures go in `public/images/` and are referenced as `/images/your-file.jpg`. They are part of the site, so adding one means deploying again.
 
 Words needed for the bee: teams × spellers per team turns in total, and any difficulty can be picked every turn, so keep a few spare per tier. A swapped word is used up.
+
+## Team names round
+
+Put `{ "title": "Name your team", "type": "team_names" }` first in the questions file.
+
+- **Naming.** Teams can name themselves on the Teams screen and again while this round is introduced. Two teams can't have the same name. Names lock when you open the vote.
+- **Voting.** Everyone ranks the other teams' names on their phone, best first. Their own team isn't on the list.
+- **Reveal.** The TV shows the standings from last place up, with first-place votes. Points go to teams only.
+
+## Other behaviour
+
+- After a shuffle, the TV deals the names into the teams one by one, with sound. Moving one person by hand just pops their name in.
+- A choice that hasn't been locked in is sent automatically just before the timer ends (team answers, "who in this room" votes, closest-wins numbers and team names rankings). In a team round, the first teammate's answer to arrive counts.
+- Picture reveal: the blur clears faster at the start and slows towards the end.
 
 ## Knockout spelling bee
 
@@ -80,7 +95,8 @@ All values live in one config object per game (`games.config`, defaults in `priv
 - Knockout spelling bee: 200, 300, 400, 500 or 600 per word typed right while still in, by tier. 500 per word spelled aloud in the final. 1000 to the champion and 500 to the runner-up. Each team gets the average of what its players earned.
 - Final wager: stake 0 to 50% of the team's score. Right wins the stake, wrong or no answer loses it.
 - Team rounds score for the team. Solo rounds score for the player, and the team gets the average of its present members (a non-answer counts as zero).
-- Joker: one per team per game, played from a phone on a round intro. Doubles that team's points for the round. Not allowed on the final wager.
+- Joker: one per team per game, played from a phone on a round intro. Doubles that team's points for the round. Team rounds only: not on solo rounds (including the knockout bee and the team names round) or the final wager.
+- Team names: 1000 for the best-ranked name down to 0 for the last, by rank. Ties share the better score. A team's place is its average placing across everyone's ballots, so team size doesn't matter. Change the top score with `games.config.team_names.max`.
 
 ## Development
 

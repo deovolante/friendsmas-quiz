@@ -1,6 +1,6 @@
 # Ideas to build later
 
-Noted 5 Dec 2026 during the live test. Not started.
+Noted 5 Dec 2026 during the live test. Ideas 1 to 5 were built and deployed on 5 Dec 2026; see the README for how they work.
 
 ## 1. Visual team shuffle on the TV
 
