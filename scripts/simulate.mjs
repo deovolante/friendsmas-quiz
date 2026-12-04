@@ -242,6 +242,7 @@ async function partTwo(players) {
   // --- Who in this room --------------------------------------------------
   hs = await advance()
   check('jokers can only be played on a round intro... and this is one', hs.state.phase === 'round_intro' && hs.state.round.type === 'who_in_room')
+  check('no jokers on a solo round', (await fails(rpc('play_joker', { p_code: CODE, p_token: members[2][0].token }))) !== null)
   hs = await advance()
   q = hs.state.question
   check('nobody can vote for someone who is not here',
@@ -409,6 +410,82 @@ async function partTwo(players) {
   check('final leaderboard matches the audit totals', hs.state.leaderboard.teams.every((t) => t.score === fin.team_totals[t.id]))
   console.log('\nAwards:')
   for (const a of hs.state.awards) console.log(`  ${a.title}: ${a.name} (${a.detail})`)
+}
+
+async function partThree(players) {
+  section('Part three: the team names round, and jokers on team rounds only')
+  await host('host_reset_game')
+  check('import rejects a team names round marked solo',
+    (await fails(host('host_import_questions', { p_data: { rounds: [{ title: 'Names', type: 'team_names', mode: 'solo' }] } }))) !== null)
+  let hs = await host('host_import_questions', { p_data: { rounds: [
+    { title: 'Name your team', type: 'team_names', time_limit: 30 },
+    { title: 'Solo after', type: 'multiple_choice', mode: 'solo', questions: [mc('X', 0)] },
+  ] } })
+  check('import loads the team names round as one question',
+    hs.imported.rounds === 2 && hs.imported.questions === 2 && hs.host.rounds[0].type === 'team_names', JSON.stringify(hs.imported))
+
+  hs = await advance() // lobby -> teams
+  hs = await advance() // teams -> round intro
+  check('team names round intro', hs.state.phase === 'round_intro' && hs.state.round.type === 'team_names')
+  const present = players.slice(0, 19)
+  const teamIds = hs.state.teams.map((t) => t.id)
+  const teamOf = (p) => hs.state.guests.find((g) => g.id === p.id).team_id
+  const members = teamIds.map((id) => present.filter((p) => teamOf(p) === id))
+  check('no jokers on the team names round', (await fails(rpc('play_joker', { p_code: CODE, p_token: members[0][0].token }))) !== null)
+
+  const setName = (p, name) => rpc('set_team_name', { p_code: CODE, p_token: p.token, p_name: name })
+  for (let i = 0; i < teamIds.length; i++) await setName(members[i][0], `Sim Name ${i + 1}`)
+  check('two teams cannot take the same name', (await fails(setName(members[1][0], 'sim name 1'))) !== null)
+  let st = (await player(present[0])).state
+  check('teams rename themselves on the round intro', teamIds.every((id, i) => st.teams.find((t) => t.id === id).name === `Sim Name ${i + 1}`))
+
+  hs = await advance() // open the vote
+  const q = hs.state.question
+  check('the vote opens with the round time limit', hs.state.phase === 'question_open' && q.kind === 'team_names' && q.time_limit === 30)
+  const vote = (p, order) => rpc('submit_answer', { p_code: CODE, p_token: p.token, p_question: q.id, p_payload: { order } })
+  const others = (p) => teamIds.filter((t) => t !== teamOf(p))
+  check('a ballot may not include your own team', (await fails(vote(present[0], teamIds))) !== null)
+  check('a ballot must rank every other team', (await fails(vote(present[0], others(present[0]).slice(1)))) !== null)
+  check('a ballot may not name a team twice', (await fails(vote(present[0], [...others(present[0]).slice(1), others(present[0])[1]]))) !== null)
+
+  // Everyone ranks the other teams in team order, except team 1's members, who
+  // put the last team first.
+  const ballots = present.map((p) => {
+    const o = others(p)
+    return teamOf(p) === teamIds[0] ? [o[o.length - 1], ...o.slice(0, -1)] : o
+  })
+  for (let i = 0; i < present.length; i++) await vote(present[i], ballots[i])
+  st = (await player(present[0])).state
+  check('all ballots in closes the vote', st.phase === 'question_closed')
+
+  // Independent scoring: average placing (1 for first, 0 for last), then
+  // points by rank from 1000 down to 0, ties sharing the better rank.
+  const avg = Object.fromEntries(teamIds.map((t) => {
+    const s = ballots.filter((b) => b.includes(t)).map((b) => (b.length - 1 - b.indexOf(t)) / (b.length - 1))
+    return [t, s.reduce((a, b) => a + b, 0) / s.length]
+  }))
+  const n = teamIds.length
+  const want = Object.fromEntries(teamIds.map((t) => {
+    const pos = 1 + teamIds.filter((u) => avg[u] > avg[t] + 1e-9).length
+    return [t, Math.round(1000 * (n - pos) / (n - 1))]
+  }))
+  hs = await advance() // reveal
+  const standings = hs.state.question.correct
+  check('reveal lists every team with its points',
+    Array.isArray(standings) && standings.length === n && standings.every((x) => x.points === want[x.team_id]),
+    JSON.stringify(standings) + ' want ' + JSON.stringify(want))
+  check('the results line matches', hs.state.question.results.every((r) => r.points === want[r.team_id]))
+  const exp = await host('host_export')
+  check('team totals are the round points', teamIds.every((t) => (exp.team_totals[t] ?? 0) === want[t]), JSON.stringify(exp.team_totals))
+  check('nobody scores as a player', Object.values(exp.player_totals).every((v) => v === 0))
+  const me0 = await player(present[0])
+  check('a phone sees its own ballot after the reveal', me0.me.answer.payload.order.length === n - 1)
+
+  await advance() // leaderboard
+  hs = await advance() // next round intro
+  check('next round is the solo round', hs.state.phase === 'round_intro' && hs.state.round.title === 'Solo after')
+  check('no jokers on a solo round', (await fails(rpc('play_joker', { p_code: CODE, p_token: members[0][0].token }))) !== null)
+  check('team names are locked after the naming round', (await fails(setName(members[0][0], 'Too late'))) !== null)
 }
 
 async function main() {
@@ -689,6 +766,7 @@ async function main() {
   for (const p of hs.state.leaderboard.players.slice(0, 5)) console.log(`  ${p.rank}. ${p.name.padEnd(16)} ${p.score}`)
 
   await partTwo(players)
+  await partThree(players)
 
   console.log(`\n${passed} passed, ${failures.length} failed`)
   if (failures.length) {

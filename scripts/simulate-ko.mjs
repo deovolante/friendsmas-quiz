@@ -110,7 +110,8 @@ async function main() {
   const teamOf = Object.fromEntries(hs.state.guests.map((g) => [g.id, g.team_id]))
   const teamIds = hs.state.teams.map((t) => t.id)
   const jokerTeam = teamIds[1]
-  await rpc('play_joker', { p_code: CODE, p_token: players.find((p) => teamOf[p.id] === jokerTeam).token })
+  check('no jokers on the knockout bee (a solo round)',
+    (await fails(rpc('play_joker', { p_code: CODE, p_token: players.find((p) => teamOf[p.id] === jokerTeam).token }))) !== null)
 
   const pts = Object.fromEntries(players.map((p) => [p.id, 0]))
 
@@ -292,7 +293,7 @@ async function main() {
     const wantTeam = (t) => {
       const members = players.filter((p) => teamOf[p.id] === t)
       const avg = Math.round(members.reduce((n, p) => n + pts[p.id], 0) / members.length)
-      return t === jokerTeam ? avg * 2 : avg
+      return avg
     }
     const wrongTeams = teamIds.filter((t) => lb.teams.find((x) => x.id === t).score !== wantTeam(t))
     check('each team gets its players\' average, doubled by a joker', wrongTeams.length === 0, wrongTeams.map((t) => `${lb.teams.find((x) => x.id === t).score} vs ${wantTeam(t)}`).join('; '))
@@ -407,10 +408,13 @@ async function main() {
   await advance()
   hs = await advance() // round intro
   const skipTeam = hs.state.teams[0].id
-  await rpc('play_joker', { p_code: CODE, p_token: players.find((p) => hs.state.guests.find((g) => g.id === p.id).team_id === skipTeam).token })
+  const skipToken = players.find((p) => hs.state.guests.find((g) => g.id === p.id).team_id === skipTeam).token
+  hs = await advance('skip')
+  check('skipping the bee moves on to the team round', hs.state.phase === 'round_intro' && hs.state.round.title === 'After')
+  await rpc('play_joker', { p_code: CODE, p_token: skipToken })
   hs = await advance('skip')
   check('skipping a round hands back a joker played on it',
-    hs.state.round.title === 'After' && hs.state.teams.find((t) => t.id === skipTeam).joker_used === false && hs.state.round.jokers.length === 0)
+    hs.state.phase === 'awards' && hs.state.teams.find((t) => t.id === skipTeam).joker_used === false)
 
   console.log(`\n${passed} passed, ${failures.length} failed`)
   if (failures.length) {
