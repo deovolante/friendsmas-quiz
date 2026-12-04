@@ -68,6 +68,26 @@ Words needed for the bee: teams × spellers per team turns in total, and any dif
 
 Round `config` can change `lives` (2), `time_limit` (25), `tier_words` (`[1,2,2,2]`), `max_words` (10), `final_tiers` (`[3,4,4,5,5]`) and the points below. The defaults are in `private.ko_cfg()` in the knockout migration.
 
+## Backup deck (if the app fails)
+
+A plain slideshow of the whole quiz that runs from one HTML file, with no internet, server or database. Build it from the same file you load into the app:
+
+```
+npm run backup -- content/your-questions.json
+```
+
+That writes `dist-backup/quiz-backup.html` (git-ignored) with every picture from `public/images` embedded, and lists anything to fix (a missing picture, a `correct` that points nowhere). Rebuild it whenever the questions change, copy it onto the laptop (and a USB stick), and open it once before the night to check.
+
+If the app goes down: open the file in any browser on the laptop, press **F** for full screen, **S** to set up teams and type in each team's score from the app, then **G** to jump to the round you were on. Teams answer on paper.
+
+- **Space** or **→** (or a presentation clicker): question with a countdown, then the answer, then the next slide. **←** goes back. **T** pauses the timer.
+- **S** scoreboard: one tap awards the usual points for the round (correct 1000, closest 1000 and runner-up 500, spelling by difficulty), or type any amount, including a wager stake as + or −. Jokers double a team's points for the round. **U** undoes.
+- Spelling rounds: **1** to **5** draws the next word of that difficulty, in the order the host sheet lists them. Read it out, **Space** shows the spelling, **N** ends the round.
+- **H** opens the host sheet (every answer, note and spelling word) in a new tab. Print it or keep it on your phone: it must stay off the TV.
+- Scores, teams and position survive a refresh or a closed tab. **Reset everything** on the scoreboard clears them.
+
+Scoring is deliberately simpler than the app (no speed bonus, everything played as teams, who-in-this-room just for fun), so the totals carry on sensibly from wherever the app stopped.
+
 ## Scoring
 
 All values live in one config object per game (`games.config`, defaults in `private.default_config()` in the functions migration).

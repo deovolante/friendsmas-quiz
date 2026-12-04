@@ -6,3 +6,4 @@ dist
 !.env.localdb.example
 .vercel
 *.local
+dist-backup
