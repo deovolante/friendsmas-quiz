@@ -26,3 +26,18 @@ Questions to settle:
 - Does each team rank all the names, or just pick a favourite? (Asked for: rank.)
 - Is there a time limit for coming up with names, or does the host move on when ready?
 - Should it be a round type in `questions.json` (so it can be moved or left out), or always on?
+
+## 3. Lock in a selection when the timer runs out
+
+If someone has picked an answer but not pressed **Lock in** when time ends, their pick is sent automatically, as the spelling bee already does with a half-typed word.
+
+Where this matters today (from `src/views/Play.tsx`):
+- **Team multiple choice, music and picture reveal**: tapping an option only selects it, and a separate Lock in button sends it. A pick that wasn't locked in is lost.
+- **Who in this room**: same: a name is selected, then Vote sends it.
+- **Closest wins**: a number typed but not sent.
+- Solo multiple choice already sends on the tap, so it's unaffected.
+
+Things to decide:
+- For a team question, whose pick counts if two teammates have different selections? Options: the most recent pick on the team, or the most common one.
+- The phone has to send it just before the clock ends (or the database has to allow it a second or two late), so a slow connection doesn't lose it.
+- The phone should show "Locked in automatically" so people know it counted.
