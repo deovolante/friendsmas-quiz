@@ -42,7 +42,9 @@ Things to decide:
 - The phone has to send it just before the clock ends (or the database has to allow it a second or two late), so a slow connection doesn't lose it.
 - The phone should show "Locked in automatically" so people know it counted.
 
-## 4. Jokers on team rounds only (to discuss first)
+## 4. Jokers on team rounds only
+
+**Decided 5 Dec 2026: team rounds only.** No joker on any solo round or the final wager.
 
 Today a joker can be played on any round except the final wager. On a solo round it doubles only the team's score (the average of its players); individual scores are not doubled. Anyone on the team can play it from their phone during the round intro.
 
@@ -56,4 +58,6 @@ Points against:
 - Only three rounds are left to choose from.
 - On solo rounds a weaker team can bank on its one strong player, which some may enjoy.
 
-Middle option: block only Who in this room (and maybe the Spelling Bee) instead of every solo round.
+Middle option (not chosen): block only Who in this room (and maybe the Spelling Bee).
+
+To build: `play_joker` refuses when the round's mode is solo; the phone hides the joker button and the TV hides "Jokers can be played now" on solo round intros; update the joker line in the README.
