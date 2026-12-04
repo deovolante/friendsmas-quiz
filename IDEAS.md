@@ -41,3 +41,19 @@ Things to decide:
 - For a team question, whose pick counts if two teammates have different selections? Options: the most recent pick on the team, or the most common one.
 - The phone has to send it just before the clock ends (or the database has to allow it a second or two late), so a slow connection doesn't lose it.
 - The phone should show "Locked in automatically" so people know it counted.
+
+## 4. Jokers on team rounds only (to discuss first)
+
+Today a joker can be played on any round except the final wager. On a solo round it doubles only the team's score (the average of its players); individual scores are not doubled. Anyone on the team can play it from their phone during the round intro.
+
+In the party game that leaves these rounds open to a joker: Christmas classics, Picture this and Closest wins (team), and Quick fire, Who in this room, Name that tune and the Spelling Bee (solo).
+
+Points for limiting it to team rounds:
+- The team decides together on a team question, rather than betting on how each person does alone.
+- Who in this room hands 500 to everyone who picks the most-voted guest, so a joker there is close to free points.
+
+Points against:
+- Only three rounds are left to choose from.
+- On solo rounds a weaker team can bank on its one strong player, which some may enjoy.
+
+Middle option: block only Who in this room (and maybe the Spelling Bee) instead of every solo round.
