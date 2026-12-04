@@ -9,7 +9,8 @@
     "preview": "vite preview --host",
     "db": "node scripts/local-db.mjs",
     "simulate": "node scripts/simulate.mjs",
-    "simulate:ko": "node scripts/simulate-ko.mjs"
+    "simulate:ko": "node scripts/simulate-ko.mjs",
+    "backup": "node scripts/backup-deck.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

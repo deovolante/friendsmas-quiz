@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friendsmas Quiz · backup deck</title>
+<style>
+:root {
+  --bg: #0a2a1f; --bg-deep: #061a13; --panel: #113a2b; --panel-2: #174a37;
+  --line: rgba(246, 240, 225, 0.14); --cream: #f6f0e1; --muted: #a5c0b2;
+  --red: #d93a4a; --gold: #f2c14e; --ink: #10241c; --good: #58c48a;
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: radial-gradient(ellipse at top, var(--panel) 0%, var(--bg) 45%, var(--bg-deep) 100%); color: var(--cream); font-family: var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* ---------- stage ---------- */
+#stage { position: fixed; inset: 0; display: flex; flex-direction: column; padding: 4vh 5vw 5.5vh; }
+.slide { flex: 1; display: flex; flex-direction: column; min-height: 0; animation: in 0.35s ease-out; }
+@keyframes in { from { opacity: 0; transform: translateY(1.5vh); } to { opacity: 1; transform: none; } }
+.center { justify-content: center; align-items: center; text-align: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--gold); font-size: 2.1vh; }
+.display { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; line-height: 1.05; }
+.display em { font-style: italic; color: var(--gold); }
+.muted { color: var(--muted); }
+.mega { font-size: 13vh; }
+.big { font-size: 8vh; }
+.prompt { font-size: 6.2vh; max-width: 80vw; }
+.sub { font-size: 3vh; margin-top: 2.5vh; max-width: 70vw; line-height: 1.35; }
+.tag { display: inline-block; margin-top: 3vh; padding: 0.8vh 1.6vh; border: 1px solid var(--line); border-radius: 99px; font-size: 2.2vh; color: var(--muted); }
+
+.qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 2vw; }
+.qbody { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4vh; min-height: 0; }
+.qbody.with-pic { flex-direction: row; align-items: center; gap: 4vw; }
+.qbody.with-pic > .col { flex: 1; display: flex; flex-direction: column; gap: 4vh; min-width: 0; }
+.pic { flex: 1; height: 62vh; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 2vh; background: var(--bg-deep); border: 1px solid var(--line); }
+.pic img { max-width: 100%; max-height: 100%; object-fit: contain; transition: filter 0.4s linear, transform 0.4s linear; }
+
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 2vh 2vw; }
+.option { display: flex; align-items: center; gap: 2vh; padding: 2.4vh 2.4vh; border-radius: 1.8vh; background: var(--panel); border: 2px solid var(--line); font-size: 3.6vh; font-weight: 600; transition: opacity 0.3s, background 0.3s, border-color 0.3s; }
+.option .letter { flex: none; width: 6vh; height: 6vh; border-radius: 50%; display: grid; place-items: center; background: var(--panel-2); color: var(--gold); font-family: var(--display); font-size: 3.4vh; }
+.revealed .option { opacity: 0.35; }
+.revealed .option.correct { opacity: 1; background: var(--good); border-color: var(--good); color: var(--ink); }
+.revealed .option.correct .letter { background: var(--ink); color: var(--good); }
+
+.answer { align-self: center; text-align: center; padding: 3vh 5vw; border-radius: 2.4vh; background: var(--gold); color: var(--ink); animation: pop 0.4s cubic-bezier(.3,1.6,.6,1); }
+.answer .display { font-size: 9vh; }
+.answer .unit { font-size: 3.4vh; font-weight: 700; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.listen { align-self: center; font-size: 7vh; color: var(--gold); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+
+/* timer */
+.timer { display: flex; align-items: center; gap: 2vw; margin-top: 2vh; }
+.timer .bar { flex: 1; height: 1.2vh; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+.timer .fill { height: 100%; background: var(--gold); width: 100%; }
+.timer .secs { font-family: var(--display); font-size: 5vh; min-width: 8vh; text-align: right; font-variant-numeric: tabular-nums; }
+.slide.center .timer { width: 60vw; margin-top: 5vh; }
+.timer.low .fill { background: var(--red); }
+.timer.low .secs { color: var(--red); }
+.timer.done .secs { color: var(--red); }
+.timer.paused .secs::after { content: ' ❚❚'; font-size: 2.4vh; color: var(--muted); }
+
+/* spelling */
+.tiers { display: flex; gap: 1.6vw; justify-content: center; flex-wrap: wrap; margin-top: 5vh; }
+.tierbtn { padding: 2vh 2.4vw; border-radius: 1.8vh; background: var(--panel); border: 2px solid var(--line); text-align: center; min-width: 14vw; }
+.tierbtn b { display: block; font-size: 3.4vh; }
+.tierbtn span { font-size: 2vh; color: var(--muted); }
+.tierbtn:disabled { opacity: 0.35; cursor: default; }
+.tierbtn kbd { display: inline-block; margin-bottom: 0.8vh; }
+.word { font-family: var(--display); font-size: 14vh; color: var(--gold); letter-spacing: 0.02em; animation: pop 0.4s cubic-bezier(.3,1.6,.6,1); word-break: break-word; }
+.defn { font-size: 3.2vh; margin-top: 2vh; max-width: 70vw; }
+
+/* leaderboard */
+.board { width: min(80vw, 120vh); display: flex; flex-direction: column; gap: 1.4vh; margin-top: 4vh; }
+.brow { display: grid; grid-template-columns: 5vh 1fr auto; align-items: center; gap: 2vw; padding: 1.6vh 2vw; border-radius: 1.6vh; background: var(--panel); border: 1px solid var(--line); font-size: 3.6vh; position: relative; overflow: hidden; }
+.brow .barbg { position: absolute; inset: 0; background: var(--panel-2); transform-origin: left; z-index: 0; }
+.brow > *:not(.barbg) { position: relative; z-index: 1; }
+.brow .rank { font-family: var(--display); color: var(--gold); }
+.brow .pts { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.brow.first { border-color: var(--gold); }
+.brow .joker { font-size: 2vh; color: var(--gold); margin-left: 1vw; }
+
+/* footer */
+#foot { position: fixed; left: 5vw; right: 5vw; bottom: 1.2vh; z-index: 5; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 1.7vh; opacity: 0.55; transition: opacity 0.3s; padding-top: 1.5vh; }
+#foot:hover { opacity: 1; }
+kbd { font-family: ui-monospace, Consolas, monospace; padding: 0.1em 0.45em; border-radius: 0.3em; border: 1px solid var(--line); background: var(--panel); font-size: 0.9em; }
+
+/* ---------- overlays ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(6, 26, 19, 0.92); backdrop-filter: blur(6px); display: none; z-index: 10; overflow: auto; padding: 4vh 5vw; }
+.overlay.open { display: block; }
+.ovhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3vh; gap: 2vw; }
+.ovhead h2 { font-family: var(--display); font-size: 5vh; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; padding: 0.55em 1em; border-radius: 0.7em; border: 1.5px solid var(--line); background: var(--panel); font-weight: 600; font-size: 16px; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.btn.red { border-color: var(--red); color: #ffb3bb; }
+.btn.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn.sm { padding: 0.3em 0.7em; font-size: 14px; }
+.teams { display: flex; flex-direction: column; gap: 10px; }
+.trow { display: grid; grid-template-columns: minmax(10rem, 1.3fr) 7rem auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.trow input.name { background: transparent; border: none; border-bottom: 1px dashed var(--line); font-weight: 700; font-size: 20px; padding: 4px 0; width: 100%; }
+.trow input.score { background: var(--bg-deep); border: 1px solid var(--line); border-radius: 8px; font-size: 22px; font-weight: 700; padding: 4px 8px; width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.trow .acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.trow input.custom { width: 5.5rem; background: var(--bg-deep); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 15px; }
+.ovfoot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
+.hist { margin-top: 18px; font-size: 14px; color: var(--muted); max-height: 10rem; overflow: auto; }
+.hist li { padding: 2px 0; }
+.context { margin-bottom: 14px; color: var(--gold); font-weight: 600; }
+.rounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 12px; }
+.rounds button { text-align: left; padding: 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.rounds button.here { border-color: var(--gold); }
+.rounds button b { display: block; font-size: 19px; margin-bottom: 4px; }
+.rounds button span { color: var(--muted); font-size: 14px; }
+.help { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 18px; max-width: 46rem; }
+.toast { position: fixed; left: 50%; bottom: 5vh; transform: translateX(-50%); background: var(--cream); color: var(--ink); padding: 10px 18px; border-radius: 10px; font-weight: 600; z-index: 20; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; }
+
+/* ---------- host sheet (#host) ---------- */
+body.sheet { overflow: auto; background: #fff; color: #111; font-size: 15px; }
+body.sheet #stage, body.sheet #foot, body.sheet .overlay { display: none !important; }
+#sheet { display: none; max-width: 52rem; margin: 0 auto; padding: 24px; line-height: 1.45; }
+body.sheet #sheet { display: block; }
+#sheet h1 { font-family: var(--display); font-size: 30px; }
+#sheet h2 { font-family: var(--display); font-size: 22px; margin: 28px 0 8px; padding-top: 12px; border-top: 2px solid #111; break-after: avoid; }
+#sheet h3 { font-size: 15px; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+#sheet .q { padding: 8px 0; border-bottom: 1px solid #ddd; break-inside: avoid; }
+#sheet .q .n { font-weight: 700; margin-right: 6px; }
+#sheet .ans { font-weight: 700; color: #0a6b3a; }
+#sheet .note { color: #7a5200; font-style: italic; }
+#sheet .meta { color: #666; font-size: 13px; }
+#sheet table { border-collapse: collapse; width: 100%; font-size: 14px; }
+#sheet td, #sheet th { border-bottom: 1px solid #ddd; padding: 5px 6px; text-align: left; vertical-align: top; }
+#sheet .keys { background: #f4f4f0; padding: 12px 16px; border-radius: 8px; margin: 14px 0; font-size: 14px; }
+#sheet .warnbox { background: #fff1d6; padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+@media print { #sheet .noprint { display: none; } #sheet { padding: 0; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="foot"></div>
+
+<div class="overlay" id="ov-scores">
+  <div class="ovhead"><h2>Scoreboard</h2><div><button class="btn" data-close>Close <kbd>Esc</kbd></button></div></div>
+  <div class="context" id="sc-context"></div>
+  <div class="teams" id="sc-teams"></div>
+  <div class="ovfoot">
+    <button class="btn" id="sc-add">+ Add team</button>
+    <button class="btn" id="sc-undo">Undo last <kbd>U</kbd></button>
+    <span class="muted" style="flex:1"></span>
+    <button class="btn red" id="sc-zero">Zero all scores</button>
+    <button class="btn red" id="sc-reset">Reset everything</button>
+  </div>
+  <ol class="hist" id="sc-hist"></ol>
+</div>
+
+<div class="overlay" id="ov-go">
+  <div class="ovhead"><h2>Jump to a round</h2><button class="btn" data-close>Close <kbd>Esc</kbd></button></div>
+  <div class="rounds" id="go-list"></div>
+</div>
+
+<div class="overlay" id="ov-help">
+  <div class="ovhead"><h2>Keys</h2><button class="btn" data-close>Close <kbd>Esc</kbd></button></div>
+  <div class="help">
+    <kbd>→</kbd><span>or <kbd>Space</kbd> / <kbd>Page Down</kbd> / clicker: next step (question, then answer, then next slide)</span>
+    <kbd>←</kbd><span>or <kbd>Page Up</kbd>: back one slide</span>
+    <kbd>T</kbd><span>pause or restart the timer</span>
+    <kbd>S</kbd><span>scoreboard: set up teams, award points, play jokers, fix scores</span>
+    <kbd>U</kbd><span>undo the last points awarded</span>
+    <kbd>G</kbd><span>jump to any round (use this to pick up where the app failed)</span>
+    <kbd>L</kbd><span>show the leaderboard now</span>
+    <kbd>1–5</kbd><span>spelling rounds: draw the next word of that difficulty</span>
+    <kbd>N</kbd><span>spelling rounds: finish the round and move on</span>
+    <kbd>H</kbd><span>open the host sheet (answers, words, notes) in a new tab to print or keep on a phone</span>
+    <kbd>F</kbd><span>full screen</span>
+    <kbd>?</kbd><span>this help</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="sheet"></div>
+
+<script id="quiz-data" type="application/json">/*__QUIZ_DATA__*/</script>
+<script>
+'use strict'
+const DATA = JSON.parse(document.getElementById('quiz-data').textContent)
+const ROUNDS = DATA.rounds
+const KEY = 'friendsmas-backup:' + DATA.id
+
+// ---------- scoring for the backup (flat, team-based, easy to award by hand) ----------
+const BEE_TIERS = [
+  { key: 'easy', label: 'Easy', pts: 300 },
+  { key: 'medium', label: 'Medium', pts: 600 },
+  { key: 'hard', label: 'Hard', pts: 1000 },
+]
+const KO_TIERS = [
+  { key: 1, label: 'Easy', pts: 200 },
+  { key: 2, label: 'Medium', pts: 300 },
+  { key: 3, label: 'Hard', pts: 400 },
+  { key: 4, label: 'Very hard', pts: 500 },
+  { key: 5, label: 'Impossible', pts: 600 },
+]
+const TYPE_LABEL = {
+  multiple_choice: 'Multiple choice', music: 'Name that tune', picture_reveal: 'Picture reveal',
+  who_in_room: 'Who in this room', closest_wins: 'Closest wins', spelling_bee: 'Spelling bee',
+  spelling_knockout: 'Knockout spelling bee', final_wager: 'Final wager',
+}
+const BLURB = {
+  multiple_choice: 'Teams write their letter down. 1000 points for a correct answer.',
+  music: 'Listen to the clip, then write down your letter. 1000 points for a correct answer.',
+  picture_reveal: 'The picture clears as the clock runs down. 1000 points for a correct answer.',
+  who_in_room: 'On the count of three, everyone points. Just for fun, no points.',
+  closest_wins: 'Write down a number. 1000 points for the closest team, 500 for the runner-up.',
+  spelling_bee: 'Spellers take turns and pick a difficulty: easy 300, medium 600, hard 1000.',
+  spelling_knockout: 'Everyone still in writes the word down. Two lives each. 200 to 600 points per word by difficulty, to the speller\'s team.',
+  final_wager: 'Each team writes down a stake, up to half its score. Right wins it, wrong loses it.',
+}
+function suggestions(ctx) {
+  if (!ctx) return []
+  const r = ROUNDS[ctx.ri]
+  switch (r.type) {
+    case 'multiple_choice': case 'music': case 'picture_reveal': return [{ label: 'Correct', pts: 1000 }]
+    case 'closest_wins': return [{ label: 'Closest', pts: 1000 }, { label: 'Runner-up', pts: 500 }]
+    case 'spelling_bee': case 'spelling_knockout': {
+      const tiers = r.type === 'spelling_bee' ? BEE_TIERS : KO_TIERS
+      const cur = spellState(ctx.ri).current
+      const list = cur ? tiers.filter((t) => String(t.key) === String(cur.tier)) : tiers
+      const out = list.map((t) => ({ label: t.label + ' word', pts: t.pts }))
+      if (r.type === 'spelling_knockout') out.push({ label: 'Champion', pts: 1000 }, { label: 'Runner-up', pts: 500 })
+      return out
+    }
+    default: return []
+  }
+}
+const timeLimit = (r, q) => q.time_limit || (r.config && r.config.time_limit) || (r.type === 'closest_wins' ? 30 : r.type === 'final_wager' ? 30 : 20)
+
+// ---------- slides ----------
+const SLIDES = [{ kind: 'title' }]
+ROUNDS.forEach((r, ri) => {
+  SLIDES.push({ kind: 'round', ri })
+  if (r.type === 'spelling_bee' || r.type === 'spelling_knockout') SLIDES.push({ kind: 'spell', ri })
+  else {
+    if (r.type === 'final_wager') SLIDES.push({ kind: 'stakes', ri })
+    ;(r.questions || []).forEach((q, qi) => SLIDES.push({ kind: 'q', ri, qi }))
+  }
+  if (ri < ROUNDS.length - 1) SLIDES.push({ kind: 'board', ri })
+})
+SLIDES.push({ kind: 'final' })
+
+// ---------- persisted state ----------
+const fresh = () => ({ slide: 0, stage: 0, teams: [], hist: [], spell: {} })
+let S
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}) } catch { S = fresh() }
+if (S.slide >= SLIDES.length) S.slide = 0
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} }
+function spellState(ri) { return (S.spell[ri] ||= { used: {}, current: null }) }
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const fmt = (n) => Number(n || 0).toLocaleString('en-GB')
+const LETTERS = 'ABCDEF'
+const img = (src) => (DATA.images && DATA.images[src]) || src
+let toastT
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800) }
+
+// ---------- timer ----------
+const T = { total: 0, left: 0, running: false, last: 0, raf: 0, onTick: null, beeped: false }
+function startTimer(secs) { T.total = secs; T.left = secs; T.running = true; T.beeped = false; T.last = performance.now(); loop() }
+function stopTimer() { T.running = false; T.total = 0; cancelAnimationFrame(T.raf) }
+function toggleTimer() {
+  if (!T.total) return
+  if (T.left <= 0) { startTimer(T.total); return }
+  T.running = !T.running; T.last = performance.now(); if (T.running) loop(); else drawTimer()
+}
+function loop() {
+  cancelAnimationFrame(T.raf)
+  const step = (now) => {
+    if (!T.running) return
+    T.left = Math.max(0, T.left - (now - T.last) / 1000); T.last = now
+    drawTimer()
+    if (T.left <= 0) { T.running = false; if (!T.beeped) { T.beeped = true; beep() } return }
+    T.raf = requestAnimationFrame(step)
+  }
+  T.raf = requestAnimationFrame(step)
+}
+function drawTimer() {
+  const el = document.querySelector('.timer'); if (!el) return
+  const f = T.total ? T.left / T.total : 0
+  el.querySelector('.fill').style.width = (f * 100) + '%'
+  el.querySelector('.secs').textContent = T.left <= 0 ? "Time's up" : Math.ceil(T.left)
+  el.classList.toggle('low', T.left > 0 && T.left <= 5)
+  el.classList.toggle('done', T.left <= 0)
+  el.classList.toggle('paused', !T.running && T.left > 0)
+  if (T.onTick) T.onTick(f)
+}
+const timerHtml = () => '<div class="timer"><div class="bar"><div class="fill"></div></div><div class="secs"></div></div>'
+let audio
+function beep() {
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)()
+    ;[0, 0.18, 0.36].forEach((d, i) => {
+      const o = audio.createOscillator(), g = audio.createGain()
+      o.frequency.value = i === 2 ? 523 : 784; o.type = 'triangle'
+      g.gain.setValueAtTime(0.0001, audio.currentTime + d)
+      g.gain.exponentialRampToValueAtTime(0.25, audio.currentTime + d + 0.02)
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + d + (i === 2 ? 0.6 : 0.15))
+      o.connect(g).connect(audio.destination); o.start(audio.currentTime + d); o.stop(audio.currentTime + d + 0.7)
+    })
+  } catch {}
+}
+
+// ---------- rendering ----------
+function stages(sl) {
+  if (sl.kind === 'q') return 2
+  return 1
+}
+function roundCount(r) {
+  if (r.type === 'spelling_bee') return BEE_TIERS.reduce((n, t) => n + ((r.words || {})[t.key] || []).length, 0) + ' words'
+  if (r.type === 'spelling_knockout') return (r.words || []).length + ' words'
+  const n = (r.questions || []).length
+  return n + (n === 1 ? ' question' : ' questions')
+}
+
+function render() {
+  stopTimer(); T.onTick = null
+  const sl = SLIDES[S.slide]
+  const st = $('stage')
+  let html = ''
+  if (sl.kind === 'title') {
+    const teams = S.teams.length ? S.teams.map((t) => esc(t.name)).join(' · ') : 'Press <kbd>S</kbd> to set up the teams'
+    html = `<div class="slide center">
+      <div class="eyebrow">${esc(DATA.subtitle || 'The quiz')}</div>
+      <h1 class="display mega">${esc(DATA.title || 'Friendsmas Quiz')}</h1>
+      <p class="sub muted">${ROUNDS.length} rounds · ${teams}</p>
+      <span class="tag">Grab a pen and paper per team</span>
+    </div>`
+  } else if (sl.kind === 'round') {
+    const r = ROUNDS[sl.ri]
+    const solo = r.mode === 'solo' || r.type === 'who_in_room' ? '<span class="tag">Played as teams tonight</span>' : ''
+    const joker = r.type !== 'final_wager' && r.type !== 'who_in_room' && S.teams.length ? '<p class="sub muted">Playing your joker? Tell the host now: it doubles your points this round.</p>' : ''
+    html = `<div class="slide center">
+      <div class="eyebrow">Round ${sl.ri + 1} of ${ROUNDS.length} · ${esc(TYPE_LABEL[r.type] || r.type)}</div>
+      <h1 class="display mega">${esc(r.title)}</h1>
+      ${r.type === 'final_wager' && r.category ? `<p class="sub">Category: <b class="display" style="color:var(--gold)">${esc(r.category)}</b></p>` : ''}
+      <p class="sub">${esc(BLURB[r.type] || '')}</p>
+      ${joker}
+      <span class="tag">${roundCount(r)}</span> ${solo}
+    </div>`
+  } else if (sl.kind === 'stakes') {
+    const r = ROUNDS[sl.ri]
+    html = `<div class="slide center">
+      <div class="eyebrow">${esc(r.title)}</div>
+      <h1 class="display big">Place your <em>stakes</em></h1>
+      <p class="sub">Category: <b>${esc(r.category || 'Mystery')}</b>. Write down how much you'll risk, from nothing up to half your score, and hand it to the host.</p>
+      ${S.teams.length ? `<div class="board">${S.teams.map((t) => `<div class="brow"><span></span><span>${esc(t.name)}</span><span class="pts">max ${fmt(Math.floor(Math.max(0, t.score) / 2))}</span></div>`).join('')}</div>` : ''}
+    </div>`
+  } else if (sl.kind === 'q') {
+    html = questionHtml(sl)
+  } else if (sl.kind === 'spell') {
+    html = spellHtml(sl)
+  } else if (sl.kind === 'board' || sl.kind === 'final') {
+    html = boardHtml(sl)
+  }
+  st.innerHTML = html
+  if (sl.kind === 'q' && S.stage === 0) {
+    const r = ROUNDS[sl.ri], q = r.questions[sl.qi]
+    if (r.type === 'picture_reveal') {
+      const im = st.querySelector('.pic img'), zoom = (r.config || {}).effect === 'zoom'
+      T.onTick = (f) => { im.style.filter = zoom ? '' : `blur(${(f * 9).toFixed(2)}vh)`; im.style.transform = zoom ? `scale(${1 + f * 7})` : `scale(${1 + f * 0.15})` }
+    }
+    startTimer(timeLimit(r, q)); drawTimer()
+  }
+  if (sl.kind === 'spell' && st.querySelector('.timer')) { T.total = timeLimit(ROUNDS[sl.ri], {}); T.left = T.total; drawTimer() }
+  renderFoot()
+  if ($('ov-scores').classList.contains('open')) renderScores()
+  save()
+}
+
+function questionHtml(sl) {
+  const r = ROUNDS[sl.ri], q = r.questions[sl.qi], rev = S.stage >= 1
+  const n = r.questions.length
+  const head = `<div class="qhead"><span class="eyebrow">${esc(r.title)} · ${r.type === 'final_wager' ? 'The final question' : `Question ${sl.qi + 1} of ${n}`}</span>${S.teams.some((t) => t.joker === sl.ri) ? '<span class="eyebrow">Jokers: ' + S.teams.filter((t) => t.joker === sl.ri).map((t) => esc(t.name)).join(', ') + '</span>' : ''}</div>`
+  let body = ''
+  const prompt = `<h1 class="display prompt">${esc(q.prompt)}</h1>`
+  const opts = Array.isArray(q.options) ? `<div class="options">${q.options.map((o, i) => `<div class="option${i === q.correct ? ' correct' : ''}"><span class="letter">${LETTERS[i]}</span><span>${esc(o)}</span></div>`).join('')}</div>` : ''
+  if (r.type === 'picture_reveal' && q.image) {
+    const style = rev ? '' : ((r.config || {}).effect === 'zoom' ? 'transform:scale(8)' : 'filter:blur(9vh);transform:scale(1.15)')
+    body = `<div class="qbody with-pic ${rev ? 'revealed' : ''}"><div class="col">${prompt}${opts}</div><div class="pic"><img src="${esc(img(q.image))}" alt="" style="${style}"></div></div>`
+  } else if (r.type === 'closest_wins') {
+    body = `<div class="qbody">${prompt}${rev ? `<div class="answer"><div class="display">${esc(fmt(q.answer))}</div>${q.unit ? `<div class="unit">${esc(q.unit)}</div>` : ''}</div>` : '<p class="sub muted">Write down a number. Closest wins.</p>'}</div>`
+  } else if (r.type === 'who_in_room') {
+    body = `<div class="qbody" style="align-items:center;text-align:center">${prompt}<p class="sub ${rev ? '' : 'muted'}" style="font-size:4vh">${rev ? 'Three, two, one… <b style="color:var(--gold)">point!</b>' : 'Have a think. Don\'t say it out loud.'}</p></div>`
+  } else {
+    const listen = r.type === 'music' && !rev ? '<div class="listen">♫ Listen</div>' : ''
+    body = `<div class="qbody ${rev ? 'revealed' : ''}">${prompt}${listen}${opts}</div>`
+  }
+  return `<div class="slide">${head}${body}${rev ? '' : timerHtml()}</div>`
+}
+
+function spellHtml(sl) {
+  const r = ROUNDS[sl.ri], sp = spellState(sl.ri)
+  const tiers = r.type === 'spelling_bee' ? BEE_TIERS : KO_TIERS
+  const pool = (t) => r.type === 'spelling_bee' ? ((r.words || {})[t.key] || []) : (r.words || []).filter((w) => String(w.tier) === String(t.key))
+  const cur = sp.current
+  const ko = r.type === 'spelling_knockout'
+  if (cur) {
+    const t = tiers.find((x) => String(x.key) === String(cur.tier))
+    const w = pool(t)[cur.idx]
+    return `<div class="slide center">
+      <div class="eyebrow">${esc(r.title)} · ${esc(t.label)} word ${cur.idx + 1} · ${t.pts} points</div>
+      ${cur.revealed
+        ? `<div class="word">${esc(w.word)}</div>${w.accept && w.accept.length ? `<p class="sub muted">Also accepted: ${w.accept.map(esc).join(', ')}</p>` : ''}${w.definition ? `<p class="defn muted">${esc(w.definition)}</p>` : ''}`
+        : `<h1 class="display big">Listen to the host…</h1><p class="sub muted">${ko ? 'Everyone still in: write it down. No conferring.' : 'Speller, over to you.'}</p>${timerHtml()}`}
+    </div>`
+  }
+  const btns = tiers.map((t, i) => {
+    const left = pool(t).length - (sp.used[t.key] || 0)
+    return `<button class="tierbtn" data-tier="${i}" ${left > 0 ? '' : 'disabled'}><kbd>${i + 1}</kbd><b>${esc(t.label)}</b><span>${t.pts} pts · ${left} left</span></button>`
+  }).join('')
+  return `<div class="slide center">
+    <div class="eyebrow">${esc(r.title)}</div>
+    <h1 class="display big">${ko ? 'Next word' : 'Pick your difficulty'}</h1>
+    <p class="sub muted">${ko ? 'Words get harder as we go. Wrong or blank costs a life.' : 'Easy, medium or hard?'}</p>
+    <div class="tiers">${btns}</div>
+  </div>`
+}
+
+function boardHtml(sl) {
+  const teams = S.teams.map((t, i) => ({ ...t, i })).sort((a, b) => b.score - a.score)
+  const top = Math.max(1, ...teams.map((t) => t.score))
+  const final = sl.kind === 'final'
+  const winner = teams[0]
+  const head = final
+    ? `<div class="eyebrow">Final scores</div><h1 class="display ${teams.length ? 'big' : 'mega'}">${teams.length ? `<em>${esc(winner.name)}</em> win${/s$/i.test(winner.name) ? '' : 's'}!` : 'Thank you for playing!'}</h1>`
+    : `<div class="eyebrow">After round ${sl.ri + 1}: ${esc(ROUNDS[sl.ri].title)}</div><h1 class="display big">Leaderboard</h1>`
+  const rows = teams.length
+    ? `<div class="board">${teams.map((t, k) => `<div class="brow ${k === 0 ? 'first' : ''}"><div class="barbg" style="transform:scaleX(${Math.max(0, t.score) / top})"></div><span class="rank">${k + 1}</span><span>${esc(t.name)}${t.joker == null ? '' : '<span class="joker">joker used</span>'}</span><span class="pts">${fmt(t.score)}</span></div>`).join('')}</div>`
+    : '<p class="sub muted">No teams yet. Press <kbd>S</kbd> to add them.</p>'
+  return `<div class="slide center">${head}${rows}</div>`
+}
+
+function renderFoot() {
+  const sl = SLIDES[S.slide]
+  const where = sl.ri == null ? '' : `Round ${sl.ri + 1}: ${esc(ROUNDS[sl.ri].title)} · `
+  const hint = sl.kind === 'spell' ? '<kbd>1</kbd>–<kbd>' + (ROUNDS[sl.ri].type === 'spelling_bee' ? 3 : 5) + '</kbd> draw · <kbd>Space</kbd> reveal / next · <kbd>T</kbd> timer · <kbd>N</kbd> end round' : '<kbd>Space</kbd> next · <kbd>T</kbd> timer'
+  $('foot').innerHTML = `<span>${where}Slide ${S.slide + 1} of ${SLIDES.length}</span><span>${hint} · <kbd>S</kbd> scores · <kbd>G</kbd> jump · <kbd>?</kbd> help</span>`
+}
+
+// ---------- navigation ----------
+function go(i) { S.slide = Math.max(0, Math.min(SLIDES.length - 1, i)); S.stage = 0; render() }
+function next() {
+  const sl = SLIDES[S.slide]
+  if (sl.kind === 'spell') {
+    const sp = spellState(sl.ri)
+    if (sp.current && !sp.current.revealed) { sp.current.revealed = true; render(); return }
+    if (sp.current) { sp.current = null; render(); return }
+    toast('Draw a word with 1–' + (ROUNDS[sl.ri].type === 'spelling_bee' ? 3 : 5) + ', or press N to end the round')
+    return
+  }
+  if (S.stage < stages(sl) - 1) { S.stage++; render(); return }
+  go(S.slide + 1)
+}
+function prev() {
+  const sl = SLIDES[S.slide]
+  if (sl.kind === 'q' && S.stage > 0) { S.stage = 0; render(); return }
+  go(S.slide - 1)
+}
+function drawWord(ti) {
+  const sl = SLIDES[S.slide]; if (sl.kind !== 'spell') return
+  const r = ROUNDS[sl.ri], sp = spellState(sl.ri)
+  const tiers = r.type === 'spelling_bee' ? BEE_TIERS : KO_TIERS
+  const t = tiers[ti]; if (!t) return
+  if (sp.current && !sp.current.revealed) { toast('Reveal the current word first (Space)'); return }
+  const pool = r.type === 'spelling_bee' ? ((r.words || {})[t.key] || []) : (r.words || []).filter((w) => String(w.tier) === String(t.key))
+  const used = sp.used[t.key] || 0
+  if (used >= pool.length) { toast('No ' + t.label.toLowerCase() + ' words left'); return }
+  sp.used[t.key] = used + 1
+  sp.current = { tier: t.key, idx: used, revealed: false }
+  render()
+}
+
+// ---------- scoreboard ----------
+function ctxRound() { const sl = SLIDES[S.slide]; return sl.ri == null ? null : { ri: sl.ri } }
+function award(ti, pts, label) {
+  const t = S.teams[ti]; if (!t || !pts) return
+  const ctx = ctxRound()
+  const doubled = ctx && t.joker === ctx.ri && pts > 0
+  const delta = doubled ? pts * 2 : pts
+  t.score += delta
+  S.hist.unshift({ ti, delta, label: `${t.name} ${delta > 0 ? '+' : ''}${fmt(delta)}${label ? ' · ' + label : ''}${doubled ? ' (joker ×2)' : ''}` })
+  S.hist = S.hist.slice(0, 200)
+  save(); renderScores(); toast(S.hist[0].label)
+  const sl = SLIDES[S.slide]; if (sl.kind === 'board' || sl.kind === 'final' || sl.kind === 'stakes') render()
+}
+function undo() {
+  const h = S.hist.shift(); if (!h) { toast('Nothing to undo'); return }
+  const t = h.ti != null && S.teams[h.ti]
+  if (t) { t.score -= h.delta; if (h.joker) t.joker = h.joker.was }
+  save(); renderScores(); toast('Undone: ' + h.label); render()
+}
+function renderScores() {
+  const ctx = ctxRound(), r = ctx && ROUNDS[ctx.ri]
+  const sug = suggestions(ctx)
+  const canJoker = r && r.type !== 'final_wager' && r.type !== 'who_in_room'
+  $('sc-context').textContent = r ? `Now: round ${ctx.ri + 1}, ${r.title} (${TYPE_LABEL[r.type] || r.type})${r.type === 'final_wager' ? '. Type each team\'s stake into the box: + if right, − if wrong.' : ''}` : 'Set up your teams. Names and scores can be edited at any time; if the app failed mid-quiz, type each team\'s score from the app.'
+  $('sc-teams').innerHTML = S.teams.length ? S.teams.map((t, i) => `<div class="trow" data-i="${i}">
+      <input class="name" value="${esc(t.name)}" data-f="name" aria-label="Team name">
+      <input class="score" value="${t.score}" data-f="score" inputmode="numeric" aria-label="Score">
+      <div class="acts">
+        ${sug.map((s) => `<button class="btn gold sm" data-pts="${s.pts}" data-label="${esc(s.label)}">+${fmt(s.pts)} ${esc(s.label)}</button>`).join('')}
+        <button class="btn sm" data-pts="100">+100</button>
+        <button class="btn sm" data-pts="-100">−100</button>
+        <input class="custom" placeholder="±pts" data-f="custom" inputmode="numeric" aria-label="Custom points">
+        <button class="btn sm" data-act="plus">+</button><button class="btn sm" data-act="minus">−</button>
+        ${canJoker ? `<button class="btn sm ${t.joker === ctx.ri ? 'on' : ''}" data-act="joker" ${t.joker != null && t.joker !== ctx.ri ? 'disabled title="Joker already used"' : ''}>Joker${t.joker === ctx.ri ? ' ×2 on' : t.joker != null ? ' used' : ''}</button>` : ''}
+        <button class="btn sm red" data-act="del" title="Remove team">✕</button>
+      </div></div>`).join('') : '<p class="muted">No teams yet. Add one per table, name them, and you are ready.</p>'
+  $('sc-hist').innerHTML = S.hist.slice(0, 30).map((h) => `<li>${esc(h.label)}</li>`).join('')
+}
+$('sc-teams').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  const row = b.closest('.trow'), i = +row.dataset.i, t = S.teams[i]
+  if (b.dataset.pts) return award(i, +b.dataset.pts, b.dataset.label || '')
+  const custom = row.querySelector('.custom'), n = Math.abs(parseInt(custom.value, 10) || 0)
+  if (b.dataset.act === 'plus' || b.dataset.act === 'minus') { if (!n) return toast('Type a number first'); custom.value = ''; return award(i, b.dataset.act === 'plus' ? n : -n, 'custom') }
+  if (b.dataset.act === 'joker') {
+    const ri = ctxRound().ri
+    const was = t.joker
+    t.joker = t.joker === ri ? null : ri
+    S.hist.unshift({ ti: i, delta: 0, joker: { was }, label: `${t.name} ${t.joker == null ? 'cancelled their joker' : 'played their joker on ' + ROUNDS[ri].title}` })
+    save(); renderScores(); render(); return
+  }
+  if (b.dataset.act === 'del') { if (confirm(`Remove ${t.name}?`)) { S.teams.splice(i, 1); S.hist = S.hist.filter((h) => h.ti !== i).map((h) => h.ti != null && h.ti > i ? { ...h, ti: h.ti - 1 } : h); save(); renderScores(); render() } }
+})
+$('sc-teams').addEventListener('change', (e) => {
+  const inp = e.target, row = inp.closest('.trow'); if (!row) return
+  const t = S.teams[+row.dataset.i]
+  if (inp.dataset.f === 'name') { t.name = inp.value.trim() || t.name; save(); render() }
+  if (inp.dataset.f === 'score') {
+    const v = parseInt(String(inp.value).replace(/[^\d-]/g, ''), 10)
+    if (Number.isNaN(v)) { inp.value = t.score; return }
+    S.hist.unshift({ ti: +row.dataset.i, delta: v - t.score, label: `${t.name} set to ${fmt(v)}` }); t.score = v; save(); renderScores(); render()
+  }
+})
+$('sc-teams').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.dataset.f === 'custom') { const row = e.target.closest('.trow'); row.querySelector('[data-act="plus"]').click() }
+  else if (e.key === 'Enter') e.target.blur()
+})
+$('sc-add').onclick = () => { S.teams.push({ name: 'Team ' + (S.teams.length + 1), score: 0, joker: null }); save(); renderScores(); render(); const ins = $('sc-teams').querySelectorAll('input.name'); ins[ins.length - 1]?.select() }
+$('sc-undo').onclick = undo
+$('sc-zero').onclick = () => { if (confirm('Set every team back to 0 and clear jokers?')) { S.teams.forEach((t) => { t.score = 0; t.joker = null }); S.hist = []; save(); renderScores(); render() } }
+$('sc-reset').onclick = () => { if (confirm('Wipe teams, scores and spelling progress, and go back to the start?')) { S = fresh(); save(); renderScores(); render() } }
+
+// ---------- jump ----------
+function renderGo() {
+  const cur = SLIDES[S.slide].ri
+  $('go-list').innerHTML = `<button data-go="0"><b>Title</b><span>Start</span></button>` + ROUNDS.map((r, ri) => `<button data-go="${SLIDES.findIndex((s) => s.kind === 'round' && s.ri === ri)}" class="${cur === ri ? 'here' : ''}"><b>${ri + 1}. ${esc(r.title)}</b><span>${esc(TYPE_LABEL[r.type] || r.type)} · ${roundCount(r)}</span></button>`).join('') + `<button data-go="${SLIDES.length - 1}"><b>Final scores</b><span>The winner</span></button>`
+}
+$('go-list').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { closeAll(); go(+b.dataset.go) } })
+
+// ---------- overlays & keys ----------
+function openOv(id) { closeAll(); if (id === 'ov-scores') renderScores(); if (id === 'ov-go') renderGo(); $(id).classList.add('open') }
+function closeAll() { document.querySelectorAll('.overlay.open').forEach((o) => o.classList.remove('open')); document.activeElement?.blur?.() }
+const anyOpen = () => !!document.querySelector('.overlay.open')
+document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = closeAll))
+$('stage').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (b) drawWord(+b.dataset.tier) })
+
+document.addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('sheet')) return
+  const typing = /INPUT|TEXTAREA/.test(e.target.tagName)
+  if (e.key === 'Escape') { closeAll(); return }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key
+  if (k === 's') { $('ov-scores').classList.contains('open') ? closeAll() : openOv('ov-scores'); e.preventDefault(); return }
+  if (k === 'g') { $('ov-go').classList.contains('open') ? closeAll() : openOv('ov-go'); return }
+  if (k === '?' || k === '/') { $('ov-help').classList.contains('open') ? closeAll() : openOv('ov-help'); return }
+  if (k === 'u') { undo(); return }
+  if (k === 'h') { window.open(location.href.split('#')[0] + '#host', '_blank'); return }
+  if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); return }
+  if (anyOpen()) return
+  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next() }
+  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev() }
+  else if (k === 'Home') go(0)
+  else if (k === 'End') go(SLIDES.length - 1)
+  else if (k === 't') {
+    const sl = SLIDES[S.slide]
+    if (sl.kind === 'spell' && !T.total && document.querySelector('.timer')) { startTimer(timeLimit(ROUNDS[sl.ri], {})); return }
+    toggleTimer()
+  }
+  else if (k === 'n') { const sl = SLIDES[S.slide]; if (sl.kind === 'spell') { spellState(sl.ri).current = null; go(S.slide + 1) } }
+  else if (k === 'l') { const ri = SLIDES[S.slide].ri; const b = SLIDES.findIndex((s) => s.kind === 'board' && s.ri === ri); go(b >= 0 ? b : SLIDES.length - 1) }
+  else if (/^[1-5]$/.test(k)) drawWord(+k - 1)
+})
+
+// ---------- host sheet ----------
+function renderSheet() {
+  const parts = [`<h1>${esc(DATA.title || 'Friendsmas Quiz')}: host sheet</h1>
+    <p class="meta">Backup deck built ${esc(DATA.built)} from <b>${esc(DATA.source)}</b>. Keep this on your phone or print it (Ctrl+P). It shows every answer, so keep it off the TV.</p>
+    <div class="keys"><b>Running the backup:</b> open the deck on the laptop, press <b>F</b> for full screen, then <b>S</b> to set up teams (type in the app's scores if you're picking up mid-quiz) and <b>G</b> to jump to the right round. <b>Space</b> moves on: question, then answer, then next. <b>T</b> pauses the timer. Award points from <b>S</b> after each answer; <b>U</b> undoes. Spelling rounds: press <b>1</b>–<b>5</b> to draw the next word of that difficulty (in the order listed below), read it out, <b>Space</b> to show the spelling, <b>N</b> to end the round. Scores survive a refresh.</div>`]
+  if (DATA.warnings && DATA.warnings.length) parts.push(`<div class="warnbox"><b>Check before the night:</b><ul>${DATA.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>`)
+  ROUNDS.forEach((r, ri) => {
+    parts.push(`<h2>Round ${ri + 1}: ${esc(r.title)} <span class="meta">${esc(TYPE_LABEL[r.type] || r.type)}${r.mode ? ' · ' + esc(r.mode) + ' in the app' : ''}</span></h2>`)
+    if (r.category) parts.push(`<p>Category: <b>${esc(r.category)}</b></p>`)
+    if (r.type === 'spelling_bee' || r.type === 'spelling_knockout') {
+      const tiers = r.type === 'spelling_bee' ? BEE_TIERS : KO_TIERS
+      tiers.forEach((t) => {
+        const pool = r.type === 'spelling_bee' ? ((r.words || {})[t.key] || []) : (r.words || []).filter((w) => String(w.tier) === String(t.key))
+        if (!pool.length) return
+        parts.push(`<h3>${esc(t.label)} · ${t.pts} pts · key ${tiers.indexOf(t) + 1}</h3><table><tr><th>#</th><th>Word</th><th>Say it</th><th>Meaning and sentence</th></tr>${pool.map((w, i) => `<tr><td>${i + 1}</td><td><b>${esc(w.word)}</b>${w.accept && w.accept.length ? `<br><span class="meta">also: ${w.accept.map(esc).join(', ')}</span>` : ''}</td><td>${esc(w.pronunciation || '')}</td><td>${esc(w.definition || '')}${w.sentence ? `<br><i>${esc(w.sentence)}</i>` : ''}</td></tr>`).join('')}</table>`)
+      })
+      return
+    }
+    ;(r.questions || []).forEach((q, qi) => {
+      let ans = ''
+      if (Array.isArray(q.options)) ans = `<div>${q.options.map((o, i) => i === q.correct ? `<span class="ans">${LETTERS[i]}. ${esc(o)} ✓</span>` : `${LETTERS[i]}. ${esc(o)}`).join(' &nbsp;·&nbsp; ')}</div>`
+      else if (q.answer != null) ans = `<div class="ans">Answer: ${esc(fmt(q.answer))}${q.unit ? ' ' + esc(q.unit) : ''}</div>`
+      parts.push(`<div class="q"><span class="n">${qi + 1}.</span>${esc(q.prompt)} <span class="meta">(${timeLimit(r, q)}s${r.type === 'music' ? ', play the clip' : ''})</span>${ans}${q.host_notes ? `<div class="note">${esc(q.host_notes)}</div>` : ''}</div>`)
+    })
+  })
+  $('sheet').innerHTML = parts.join('')
+}
+function route() {
+  const sheet = location.hash === '#host'
+  document.body.classList.toggle('sheet', sheet)
+  document.title = (DATA.title || 'Friendsmas Quiz') + (sheet ? ' · host sheet' : ' · backup deck')
+  if (sheet) { stopTimer(); renderSheet() } else render()
+}
+window.addEventListener('hashchange', route)
+route()
+</script>
+</body>
+</html>
