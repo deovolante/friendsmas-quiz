@@ -478,14 +478,15 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
     <section className={`tv-question kind-${q.kind}`}>
       <header className="tv-qhead">
         <span className="tv-eyebrow">
-          {state.round?.title} · Question {q.number} of {state.round?.question_count}
+          {state.round?.title}
+          {q.kind !== 'team_names' && ` · Question ${q.number} of ${state.round?.question_count}`}
           {q.voided && ' · VOIDED'}
         </span>
         <span className="tv-count">
           {open
             ? `${q.answered} of ${q.expected} ${isTeam ? 'teams' : 'players'} in`
             : revealed
-              ? 'The answer'
+              ? q.kind === 'team_names' ? 'The results' : 'The answer'
               : q.kind === 'who_in_room' || q.kind === 'team_names'
                 ? 'The votes are in'
                 : 'Answers are in'}
