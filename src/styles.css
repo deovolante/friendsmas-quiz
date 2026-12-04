@@ -431,3 +431,24 @@ input[type='range'] { width: 100%; height: 2.5rem; accent-color: var(--gold); }
 .ko-phoneword { white-space: nowrap; word-break: normal; }
 .phone-head strong { flex: none; }
 .phone-head .chip { min-width: 0; overflow: hidden; white-space: nowrap; }
+
+/* Team shuffle on the TV: names tumble, then are dealt into the teams. */
+.shuffle-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2vh 1.6vw; min-height: 7vh; }
+.shuffle-pool span { font-size: 3.4vh; font-weight: 700; background: var(--panel); border-radius: 5vh; padding: 0.8vh 2vh; }
+.shuffle-pool.spinning span { animation: jumble 0.5s ease-in-out infinite alternate; }
+@keyframes jumble {
+  0% { transform: translate(-1.2vw, -1vh) rotate(-8deg); }
+  50% { transform: translate(1vw, 1.4vh) rotate(6deg) scale(1.08); }
+  100% { transform: translate(-0.4vw, -1.6vh) rotate(-3deg); }
+}
+
+/* Team names round */
+.name-cards { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2vw; width: 100%; }
+.name-card { font-family: var(--display); font-size: 5vh; line-height: 1.1; color: var(--c); background: var(--panel); border-top: 1.2vh solid var(--c); border-radius: 2vh; padding: 3vh 2vw; text-align: center; overflow-wrap: anywhere; }
+.tv-ranking.names { grid-template-columns: 1fr; max-width: 70vw; margin: 0 auto; width: 100%; }
+.tv-ranking.names li { font-size: 4.2vh; }
+.rank-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.rank-btn { flex-direction: row; justify-content: flex-start; gap: 0.8rem; padding: 0 1rem; text-align: left; border-left: 0.5rem solid var(--c); }
+.rank-btn b { min-width: 2.2rem; height: 2.2rem; border-radius: 50%; display: inline-grid; place-items: center; background: var(--line); color: var(--cream); }
+.rank-btn.ranked b { background: var(--gold); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .shuffle-pool.spinning span { animation: none; } }

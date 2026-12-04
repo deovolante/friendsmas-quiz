@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { gameCode, rpc } from '../lib/api'
 import { getItem, removeItem, setItem } from '../lib/storage'
-import { ROUND_LABEL, type Act, type GameState, type HostInfo, type RoundType, type Snapshot } from '../lib/types'
+import { ROUND_LABEL, type Act, type GameState, type HostInfo, type NameStanding, type RoundType, type Snapshot } from '../lib/types'
 import { useGame } from '../lib/useGame'
 import { Board, Confirm, LETTERS, TeamChip, TimerBar, fmtValue, useWakeLock } from '../components/common'
 import { KoHostCard, koPrimary } from './Knockout'
@@ -162,15 +162,15 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
       hint = 'Teams are on the TV. Give people a minute to pick names.'
       break
     case 'round_intro':
-      primary = next?.kind === 'question' ? (state.round?.type === 'final_wager' ? 'Close stakes, open question' : 'Open first question') : nextLabel()
-      hint = `Round ${state.round?.number}: ${state.round?.title} (${state.round ? ROUND_LABEL[state.round.type] : ''}, ${state.round?.mode})`
+      primary = next?.kind === 'question' ? (state.round?.type === 'final_wager' ? 'Close stakes, open question' : state.round?.type === 'team_names' ? 'Lock names, open the vote' : 'Open first question') : nextLabel()
+      hint = state.round?.type === 'team_names' ? 'Teams are naming themselves on their phones. Open the vote when they are ready.' : `Round ${state.round?.number}: ${state.round?.title} (${state.round ? ROUND_LABEL[state.round.type] : ''}, ${state.round?.mode})`
       break
     case 'question_open':
       primary = 'Close question now'
       break
     case 'question_closed':
       primary = 'Reveal the answer'
-      hint = q?.kind === 'who_in_room' ? 'TV says the votes are in.' : 'TV is showing how the answers were spread.'
+      hint = q?.kind === 'who_in_room' || q?.kind === 'team_names' ? 'TV says the votes are in.' : 'TV is showing how the answers were spread.'
       break
     case 'reveal':
       primary = 'Show leaderboard'
@@ -198,12 +198,27 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
         </p>
       )
     }
+    if (hq.kind === 'team_names') {
+      const st = Array.isArray(hq.correct) ? (hq.correct as unknown as NameStanding[]) : []
+      const teamName = (id: string) => state.teams.find((t) => t.id === id)?.name ?? '?'
+      return st.length ? (
+        <ol className="host-options">
+          {st.map((x) => (
+            <li key={x.team_id}>
+              <b>{x.rank}.</b> {teamName(x.team_id)} <em>+{x.points.toLocaleString()} · {x.firsts} first</em>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="host-answer">Everyone ranks the other teams' names. Points go to teams by rank.</p>
+      )
+    }
     if (hq.kind === 'who_in_room') {
       return (
         <p className="host-answer">
           {Array.isArray(hq.correct) && hq.correct.length ? (
             <>
-              Most votes: <b>{hq.correct.map(nameOf).join(' & ')}</b>
+              Most votes: <b>{(hq.correct as string[]).map(nameOf).join(' & ')}</b>
             </>
           ) : (
             'No right answer: the room decides.'

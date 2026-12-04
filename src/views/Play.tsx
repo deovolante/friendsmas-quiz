@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gameCode, rpc } from '../lib/api'
 import { EMOJIS, useEmojiSender } from '../lib/fx'
 import { deviceToken } from '../lib/storage'
-import { isOptionKind, type GameState, type Me, type Snapshot, type Team } from '../lib/types'
+import { isOptionKind, jokerAllowed, nameStandings, type GameState, type Me, type Snapshot, type Team } from '../lib/types'
 import { useGame, useTicker } from '../lib/useGame'
 import { Board, LETTERS, TeamChip, TimerBar, fmtValue, modeBlurb, ordinal, useArmed, useWakeLock } from '../components/common'
 import { KoPhone } from './Knockout'
@@ -234,8 +234,28 @@ function Screen(p: ScreenProps) {
   }
 }
 
-function TeamScreen({ state, me, team, busy, act, token }: ScreenProps) {
+function TeamNameForm({ busy, act, token, label }: Pick<ScreenProps, 'busy' | 'act' | 'token'> & { label: string }) {
   const [name, setName] = useState('')
+  return (
+    <form
+      className="stack tight"
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (await act('set_team_name', { p_token: token, p_name: name })) setName('')
+      }}
+    >
+      <label className="muted" htmlFor="tn">
+        {label}
+      </label>
+      <input id="tn" className="input" maxLength={24} placeholder="New team name" value={name} onChange={(e) => setName(e.target.value)} />
+      <button className="btn primary" disabled={busy || name.trim().length < 2}>
+        Set team name
+      </button>
+    </form>
+  )
+}
+
+function TeamScreen({ state, me, team, busy, act, token }: ScreenProps) {
   if (!team) {
     return (
       <div className="stack center grow">
@@ -257,21 +277,7 @@ function TeamScreen({ state, me, team, busy, act, token }: ScreenProps) {
           </li>
         ))}
       </ul>
-      <form
-        className="stack tight"
-        onSubmit={async (e) => {
-          e.preventDefault()
-          if (await act('set_team_name', { p_token: token, p_name: name })) setName('')
-        }}
-      >
-        <label className="muted" htmlFor="tn">
-          Find your teammates and pick a team name. Anyone on the team can set it.
-        </label>
-        <input id="tn" className="input" maxLength={24} placeholder="New team name" value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="btn primary" disabled={busy || name.trim().length < 2}>
-          Set team name
-        </button>
-      </form>
+      <TeamNameForm busy={busy} act={act} token={token} label="Find your teammates and pick a team name. Anyone on the team can set it." />
     </div>
   )
 }
@@ -325,6 +331,25 @@ function RoundIntro({ state, me, team, busy, act, token }: ScreenProps) {
     )
   }
 
+  if (round.type === 'team_names') {
+    return (
+      <div className="stack grow">
+        <p className="eyebrow">Round {round.number}</p>
+        <h1 className="display">{round.title}</h1>
+        <p className="muted">Come up with the best team name you can. Then everyone ranks the other teams' names, and the best name scores most.</p>
+        {team ? (
+          <>
+            <p className="eyebrow">Your team is called</p>
+            <h2 className="display team-title">{team.name}</h2>
+            <TeamNameForm busy={busy} act={act} token={token} label="Anyone on the team can change it until the vote opens." />
+          </>
+        ) : (
+          <p className="muted">You'll be put on a team in a moment.</p>
+        )}
+      </div>
+    )
+  }
+
   return (
     <div className="stack center grow">
       <p className="eyebrow">Round {round.number}</p>
@@ -340,7 +365,7 @@ function RoundIntro({ state, me, team, busy, act, token }: ScreenProps) {
           <span>{team?.name} scores double this round.</span>
         </div>
       )}
-      {!jokerOn && me.joker_available && team && (
+      {!jokerOn && me.joker_available && team && jokerAllowed(round) && (
         <>
           <button
             className={`btn big${armed ? ' armed' : ''}`}
@@ -404,15 +429,41 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
   const [picked, setPicked] = useState<number | null>(null)
   const [vote, setVote] = useState<string | null>(null)
   const [num, setNum] = useState('')
+  const [ranking, setRanking] = useState<string[]>([])
+  const [autoLocked, setAutoLocked] = useState(false)
+  const autoSent = useRef<string | null>(null)
   const qid = q?.id
   useEffect(() => {
     setPicked(null)
     setVote(null)
     setNum('')
+    setRanking([])
+    setAutoLocked(false)
   }, [qid])
 
   const open = state.phase === 'question_open'
   const locked = me.answer
+  const otherTeams = state.teams.filter((t) => t.id !== me.team_id)
+
+  // Auto lock-in: a choice made but not sent is sent just before time runs
+  // out, so it still counts. (Solo multiple choice already sends on the tap.)
+  const t = useTicker(now, open && !locked, 200)
+  const msLeft = q ? q.ends_ms - t : Infinity
+  useEffect(() => {
+    if (!q || !open || locked || !me.eligible || autoSent.current === q.id || msLeft > 900) return
+    const guess = parseGuess(num)
+    let payload: Record<string, unknown> | null = null
+    if (isOptionKind(q.kind) && isTeam && picked !== null) payload = { choice: picked }
+    else if (q.kind === 'who_in_room' && vote) payload = { guest_id: vote }
+    else if (q.kind === 'closest_wins' && Number.isFinite(guess)) payload = { value: guess }
+    else if (q.kind === 'team_names' && ranking.length > 0)
+      payload = { order: [...ranking, ...otherTeams.map((x) => x.id).filter((id) => !ranking.includes(id))] }
+    if (!payload) return
+    autoSent.current = q.id
+    setAutoLocked(true)
+    void act('submit_answer', { p_token: token, p_question: q.id, p_payload: payload })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [msLeft <= 900, open, locked])
   const lockedKey = locked ? JSON.stringify(locked.payload) : null
   useEffect(() => {
     if (lockedKey) buzz(60)
@@ -430,16 +481,27 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
   const nameOf = (id: string | undefined) => state.guests.find((g) => g.id === id)?.name ?? '?'
   const unit = q.unit ? ` ${q.unit}` : ''
 
+  const teamName = (id: string) => state.teams.find((x) => x.id === id)?.name ?? '?'
   const lockedLabel = !locked
     ? ''
-    : q.kind === 'who_in_room'
+    : q.kind === 'team_names'
+      ? (locked.payload.order ?? []).map((id, i) => `${i + 1}. ${teamName(id)}`).join('  ')
+      : q.kind === 'who_in_room'
       ? nameOf(locked.payload.guest_id)
       : q.kind === 'closest_wins'
         ? `${fmtValue(locked.payload.value ?? 0)}${unit}`
         : LETTERS[locked.payload.choice ?? 0]
 
   let status: React.ReactNode = null
-  if (state.phase === 'reveal' && me.result) {
+  const mine = nameStandings(q).find((x) => x.team_id === me.team_id)
+  if (state.phase === 'reveal' && q.kind === 'team_names') {
+    status = (
+      <div className={`result ${mine && mine.points > 0 ? 'good' : 'locked'}`}>
+        <b>{mine ? `${team?.name ?? 'Your team'} came ${ordinal(mine.rank)}` : 'The votes are in'}</b>
+        <span>{mine ? `+${mine.points.toLocaleString()} for the team · ${mine.firsts} first-place ${mine.firsts === 1 ? 'vote' : 'votes'}` : ''}</span>
+      </div>
+    )
+  } else if (state.phase === 'reveal' && me.result) {
     const pts = me.result.points
     const good = pts > 0
     const headline = !locked
@@ -464,9 +526,15 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
     status = (
       <div className="result locked">
         <b>
-          {q.kind === 'who_in_room' ? 'Voted' : 'Locked in'}: {lockedLabel}
+          {autoLocked && locked.by_me ? 'Locked in automatically' : q.kind === 'who_in_room' || q.kind === 'team_names' ? 'Voted' : 'Locked in'}: {lockedLabel}
         </b>
-        <span>{isTeam ? (locked.by_me ? 'You locked it in for the team' : `${locked.by_name} locked it in`) : 'Waiting for the reveal'}</span>
+        <span>
+          {autoLocked && locked.by_me
+            ? 'Time ran out, so your choice was sent for you.'
+            : isTeam
+              ? locked.by_me ? 'You locked it in for the team' : `${locked.by_name} locked it in`
+              : 'Waiting for the reveal'}
+        </span>
       </div>
     )
   } else if (!me.eligible) {
@@ -560,12 +628,41 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
       {q.kind === 'who_in_room' && state.phase === 'reveal' && q.tally && (
         <ol className="tally">
           {q.tally.map((t) => (
-            <li key={t.guest_id} className={Array.isArray(q.correct) && q.correct.includes(t.guest_id) ? 'top' : ''}>
+            <li key={t.guest_id} className={Array.isArray(q.correct) && (q.correct as string[]).includes(t.guest_id) ? 'top' : ''}>
               <span>{t.name}</span>
               <b>{t.count}</b>
             </li>
           ))}
         </ol>
+      )}
+
+      {q.kind === 'team_names' && canTap && (
+        <>
+          <p className="muted small">Tap the names from best to worst. Your own team isn't on the list. Tap again to undo.</p>
+          <div className="rank-list">
+            {otherTeams.map((x) => {
+              const at = ranking.indexOf(x.id)
+              return (
+                <button
+                  key={x.id}
+                  className={`name-btn rank-btn${at >= 0 ? ' ranked' : ''}`}
+                  style={{ ['--c' as string]: x.colour }}
+                  onClick={() => setRanking((r) => (at >= 0 ? r.slice(0, at) : [...r, x.id]))}
+                >
+                  <b>{at >= 0 ? at + 1 : ''}</b>
+                  {x.name}
+                </button>
+              )
+            })}
+          </div>
+          <button
+            className="btn primary big sticky"
+            disabled={ranking.length < otherTeams.length}
+            onClick={() => submit({ order: ranking })}
+          >
+            {ranking.length < otherTeams.length ? `Rank ${otherTeams.length - ranking.length} more` : 'Lock in my ranking'}
+          </button>
+        </>
       )}
 
       {q.kind === 'closest_wins' && canTap && (

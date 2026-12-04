@@ -4,7 +4,7 @@ import { gameCode, rpc } from '../lib/api'
 import { useEmojiFeed } from '../lib/fx'
 import { isMuted, setMuted, sfx, unlock } from '../lib/sound'
 import { getItem, setItem } from '../lib/storage'
-import { isOptionKind, type GameState, type Snapshot } from '../lib/types'
+import { isOptionKind, jokerAllowed, nameStandings, type GameState, type Snapshot } from '../lib/types'
 import { useGame, useTicker } from '../lib/useGame'
 import { Board, LETTERS, Snow, TeamChip, fmtValue, modeBlurb, useRemaining, useWakeLock, wordSize } from '../components/common'
 import { KoTv } from './Knockout'
@@ -174,7 +174,6 @@ function useTvSounds(state: GameState | null, now: () => number) {
     lastKey.current = key
     if (first || !changed) return // no sound for the state we loaded into
     switch (phase) {
-      case 'teams':
       case 'round_intro':
         sfx.fanfare()
         break
@@ -276,19 +275,87 @@ function Lobby({ state, code }: { state: GameState; code: string }) {
   )
 }
 
+const SPIN_MS = 1600
+const DEAL_MS = 280
+
+/**
+ * The team sheet. A shuffle (or arriving on this screen) plays out: every name
+ * tumbles in the middle, then they are dealt one at a time into their teams,
+ * team by team in turn. Moving one or two people by hand just pops them in.
+ */
 function Teams({ state }: { state: GameState }) {
+  const sig = state.teams.map((t) => t.id).join() + '|' + state.guests.map((g) => `${g.id}:${g.team_id ?? ''}`).join()
+  const prev = useRef<Map<string, string | null> | null>(null)
+  const [deal, setDeal] = useState<{ order: string[]; shown: number; spinning: boolean } | null>(null)
+  const [moved, setMoved] = useState<string[]>([])
+
+  useEffect(() => {
+    const cur = new Map(state.guests.map((g) => [g.id, g.team_id]))
+    const old = prev.current
+    prev.current = cur
+    const changed = state.guests.filter((g) => !old || old.get(g.id) !== g.team_id).map((g) => g.id)
+    if (changed.length === 0) return
+    if (old && changed.length <= 2) {
+      setMoved(changed)
+      sfx.pop()
+      return
+    }
+    // Deal round-robin across the teams so each fills up in turn.
+    const byTeam = state.teams.map((t) => state.guests.filter((g) => g.team_id === t.id).map((g) => g.id))
+    const order: string[] = []
+    for (let i = 0; byTeam.some((l) => i < l.length); i++) for (const l of byTeam) if (i < l.length) order.push(l[i])
+    if (order.length === 0) return
+    setMoved([])
+    setDeal({ order, shown: 0, spinning: true })
+    const timers: number[] = []
+    for (let i = 0; i < SPIN_MS / 130; i++) timers.push(window.setTimeout(() => sfx.tick(false), i * 130))
+    timers.push(window.setTimeout(() => setDeal((d) => d && { ...d, spinning: false }), SPIN_MS))
+    order.forEach((_, i) => {
+      timers.push(window.setTimeout(() => {
+        sfx.pop()
+        setDeal((d) => d && { ...d, shown: i + 1 })
+      }, SPIN_MS + (i + 1) * DEAL_MS))
+    })
+    timers.push(window.setTimeout(() => {
+      sfx.fanfare()
+      setDeal(null)
+    }, SPIN_MS + (order.length + 1) * DEAL_MS + 300))
+    return () => {
+      // Interrupted (or run twice in development): forget this run so the
+      // next one deals from the same starting point, and never leave the
+      // sheet half dealt.
+      timers.forEach((id) => window.clearTimeout(id))
+      prev.current = old
+      setDeal(null)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sig])
+
+  const dealt = deal ? new Set(deal.order.slice(0, deal.shown)) : null
+  const pool = deal ? deal.order.slice(deal.shown) : []
+  const nameOf = (id: string) => state.guests.find((g) => g.id === id)?.name ?? ''
+
   return (
     <section className="tv-teams">
-      <p className="tv-eyebrow">Find your team and pick a name on your phone</p>
+      <p className="tv-eyebrow">{deal ? 'Shuffling the teams…' : 'Find your team and pick a name on your phone'}</p>
+      {deal && pool.length > 0 && (
+        <div className={`shuffle-pool${deal.spinning ? ' spinning' : ''}`} aria-hidden="true">
+          {pool.map((id, i) => (
+            <span key={id} style={{ animationDelay: `${(i % 7) * -0.13}s` }}>
+              {nameOf(id)}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="team-grid" style={{ ['--n' as string]: Math.min(4, state.teams.length) }}>
         {state.teams.map((t) => (
           <article key={t.id} className="team-card" style={{ ['--c' as string]: t.colour }}>
             <h2>{t.name}</h2>
             <ul>
               {state.guests
-                .filter((g) => g.team_id === t.id)
+                .filter((g) => g.team_id === t.id && (!dealt || dealt.has(g.id)))
                 .map((g) => (
-                  <li key={g.id} className={g.claimed ? '' : 'absent'}>
+                  <li key={g.id} className={[g.claimed ? '' : 'absent', dealt || moved.includes(g.id) ? 'pop' : ''].join(' ')}>
                     {g.name}
                   </li>
                 ))}
@@ -305,7 +372,9 @@ function RoundIntro({ state }: { state: GameState }) {
   if (!r) return null
   const jokers = state.teams.filter((t) => r.jokers.includes(t.id))
   const blurb =
-    r.type === 'spelling_bee'
+    r.type === 'team_names'
+      ? 'Name your team on your phone. Then everyone ranks the other teams\' names. Best name scores most.'
+      : r.type === 'spelling_bee'
       ? 'Stand-up spelling. Phones down. Pick easy, medium or hard.'
       : r.type === 'spelling_knockout'
         ? 'Everyone spells on their phone at once. Get one wrong and you lose a life. The last two spell it out loud.'
@@ -330,7 +399,9 @@ function RoundIntro({ state }: { state: GameState }) {
         </p>
       )}
       <p className="tv-sub">{blurb}</p>
-      {r.type === 'final_wager' ? (
+      {r.type === 'team_names' ? (
+        <TeamNameCards state={state} />
+      ) : r.type === 'final_wager' ? (
         <div className="tv-results center">
           {state.teams.map((t) => (
             <span key={t.id} className={`tv-result${r.wagers_in.includes(t.id) ? '' : ' waiting'}`} style={{ ['--c' as string]: t.colour }}>
@@ -351,10 +422,25 @@ function RoundIntro({ state }: { state: GameState }) {
               ))}
             </div>
           )}
-          {jokers.length === 0 && state.teams.some((t) => !t.joker_used) && <p className="tv-sub dim">Jokers can be played now, from your phone.</p>}
+          {jokerAllowed(r) && jokers.length === 0 && state.teams.some((t) => !t.joker_used) && (
+            <p className="tv-sub dim">Jokers can be played now, from your phone.</p>
+          )}
         </>
       )}
     </section>
+  )
+}
+
+/** The teams' current names, big, for the team names round. */
+function TeamNameCards({ state }: { state: GameState }) {
+  return (
+    <div className="name-cards" style={{ ['--n' as string]: Math.min(4, state.teams.length) }}>
+      {state.teams.map((t) => (
+        <span key={`${t.id}:${t.name}`} className="name-card pop" style={{ ['--c' as string]: t.colour }}>
+          {t.name}
+        </span>
+      ))}
+    </div>
   )
 }
 
@@ -382,7 +468,9 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
       const h = hash(q.id)
       pictureStyle = { transform: `scale(${1 + f * 7})`, transformOrigin: `${20 + (h % 60)}% ${20 + ((h >> 8) % 60)}%` }
     } else {
-      pictureStyle = { filter: `blur(${(f * 9).toFixed(2)}vh)`, transform: `scale(${1 + f * 0.15})` }
+      // Heavy blur all looks alike, so clear most of it early: the blur falls
+      // with the square of the time left rather than in a straight line.
+      pictureStyle = { filter: `blur(${(7 * f * f).toFixed(2)}vh)`, transform: `scale(${1 + f * 0.12})` }
     }
   }
 
@@ -398,7 +486,7 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
             ? `${q.answered} of ${q.expected} ${isTeam ? 'teams' : 'players'} in`
             : revealed
               ? 'The answer'
-              : q.kind === 'who_in_room'
+              : q.kind === 'who_in_room' || q.kind === 'team_names'
                 ? 'The votes are in'
                 : 'Answers are in'}
         </span>
@@ -451,11 +539,32 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
       {q.kind === 'who_in_room' && revealed && q.tally && (
         <ol className={`tv-tally${q.tally.length > 5 ? ' two' : ''}`} style={{ ['--rows' as string]: Math.ceil(q.tally.length / 2) }}>
           {q.tally.map((t, i) => (
-            <li key={t.guest_id} className={Array.isArray(q.correct) && q.correct.includes(t.guest_id) ? 'top' : ''} style={{ ['--w' as string]: `${(t.count / Math.max(1, q.tally![0].count)) * 100}%`, animationDelay: `${i * 0.12}s` }}>
+            <li key={t.guest_id} className={Array.isArray(q.correct) && (q.correct as string[]).includes(t.guest_id) ? 'top' : ''} style={{ ['--w' as string]: `${(t.count / Math.max(1, q.tally![0].count)) * 100}%`, animationDelay: `${i * 0.12}s` }}>
               <span>{t.name}</span>
               <b>{t.count}</b>
             </li>
           ))}
+        </ol>
+      )}
+
+      {q.kind === 'team_names' && !revealed && <TeamNameCards state={state} />}
+
+      {q.kind === 'team_names' && revealed && (
+        <ol className="tv-ranking names">
+          {nameStandings(q).map((x, i, all) => {
+            const t = state.teams.find((y) => y.id === x.team_id)
+            return (
+              <li key={x.team_id} className="pop" style={{ ['--c' as string]: t?.colour ?? 'var(--line)', animationDelay: `${(all.length - 1 - i) * 0.9}s` }}>
+                <span>
+                  {x.rank}. {t?.name}
+                </span>
+                <em>
+                  {x.firsts} first-place {x.firsts === 1 ? 'vote' : 'votes'}
+                </em>
+                <b>+{x.points.toLocaleString()}</b>
+              </li>
+            )
+          })}
         </ol>
       )}
 
@@ -496,7 +605,7 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
         </div>
       )}
 
-      {revealed && q.results && q.kind !== 'closest_wins' && (
+      {revealed && q.results && q.kind !== 'closest_wins' && q.kind !== 'team_names' && (
         <footer className="tv-results">
           {q.results.map((r) => {
             const t = state.teams.find((x) => x.id === r.team_id)

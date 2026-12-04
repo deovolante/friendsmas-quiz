@@ -19,6 +19,7 @@ export type RoundType =
   | 'spelling_bee'
   | 'spelling_knockout'
   | 'final_wager'
+  | 'team_names'
 
 export type Difficulty = 'easy' | 'medium' | 'hard'
 
@@ -80,13 +81,25 @@ export interface Question {
   spread?: { option: number; count: number; team_ids: string[] }[]
   guesses?: { value: number; team_id: string | null }[]
   // from reveal onwards. A number for option and closest-wins questions,
-  // a list of guest ids for "who in this room".
-  correct?: number | string[] | null
+  // a list of guest ids for "who in this room", the standings for team names.
+  correct?: number | string[] | NameStanding[] | null
   results?: { team_id: string; points: number; correct?: boolean; answered?: boolean; by_name?: string | null; stake?: number | null }[]
   top?: { guest_id: string; name: string; points: number }[]
   ranking?: { name: string; team_id: string | null; value: number; points: number }[]
   tally?: { guest_id: string; name: string; count: number }[]
 }
+
+/** One team's result in the team names round, best first. */
+export interface NameStanding {
+  team_id: string
+  rank: number
+  firsts: number
+  votes: number
+  points: number
+}
+
+export const nameStandings = (q: { kind: RoundType; correct?: unknown }): NameStanding[] =>
+  q.kind === 'team_names' && Array.isArray(q.correct) ? (q.correct as NameStanding[]) : []
 
 export interface Bee {
   turn: number
@@ -207,6 +220,7 @@ export interface AnswerPayload {
   choice?: number
   guest_id?: string
   value?: number
+  order?: string[]
 }
 
 export interface Me {
@@ -237,7 +251,7 @@ export interface HostInfo {
     kind: RoundType
     prompt: string
     options: string[]
-    correct: number | string[] | null
+    correct: number | string[] | NameStanding[] | null
     unit: string | null
     host_notes: string | null
     voided: boolean
@@ -274,6 +288,9 @@ export interface Snapshot {
 /** Sends a host action and returns the new snapshot, or null if it failed. */
 export type Act = (fn: string, args?: Record<string, unknown>) => Promise<Snapshot | null>
 
+/** Jokers can be played on team rounds only, and never on the final wager. */
+export const jokerAllowed = (r: { mode: string; type: RoundType }) => r.mode === 'team' && r.type !== 'final_wager'
+
 const OPTION_KINDS: RoundType[] = ['multiple_choice', 'music', 'picture_reveal', 'final_wager']
 export const isOptionKind = (k: RoundType) => OPTION_KINDS.includes(k)
 
@@ -286,4 +303,5 @@ export const ROUND_LABEL: Record<RoundType, string> = {
   spelling_bee: 'Spelling bee',
   spelling_knockout: 'Knockout spelling bee',
   final_wager: 'Final wager',
+  team_names: 'Team names',
 }
