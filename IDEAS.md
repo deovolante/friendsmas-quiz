@@ -61,3 +61,17 @@ Points against:
 Middle option (not chosen): block only Who in this room (and maybe the Spelling Bee).
 
 To build: `play_joker` refuses when the round's mode is solo; the phone hides the joker button and the TV hides "Jokers can be played now" on solo round intros; update the joker line in the README.
+
+## 5. Picture this: the blur clears too slowly
+
+Feedback from the test: the photo stays blurred too long and feels odd.
+
+How it works now (`src/views/Tv.tsx`, around line 385): the blur starts at 9vh and falls in a straight line to zero over the timer (20 seconds unless the question sets its own). Heavy blur looks much the same whether it's 9vh or 5vh, so for most of the timer the picture is an unreadable smudge, and it only becomes recognisable in the last few seconds.
+
+Options:
+- **Ease the curve** so most of the clearing happens early, e.g. blur = 9vh × (time left)², or a curve that drops quickly then slows near the end.
+- **Start less blurred** (say 5–6vh instead of 9vh).
+- **Reveal in steps** (e.g. 5 jumps), so each step is a clear "it got sharper" moment the room notices.
+- **Shorter timer** for this round, via `time_limit` on the questions.
+
+Points also fall over the timer (1000 to 300), so a faster reveal makes early answers easier. Check that still feels fair. Test on the real TV, since blur in vh depends on screen size.
