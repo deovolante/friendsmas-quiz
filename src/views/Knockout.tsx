@@ -206,13 +206,16 @@ export function KoTv({ state, now }: { state: GameState; now: () => number }) {
           {wrong.length === 0 ? 'Everybody got it.' : `${right} got it right`}
           {right > 0 && r.points ? ` · +${r.points} each` : ''}
         </p>
-        {wrong.length > 0 && (
-          <ul className={`ko-attempts${wrong.length > 6 ? ' many' : ''}`}>
-            {wrong.map((e: KoEntry, i) => (
-              <li key={e.guest_id} className="pop" style={{ animationDelay: `${0.3 + i * 0.18}s` }}>
+        {/* Everyone's spelling is shown: the misses first, then the ones who got it. */}
+        {entries.length > 0 && (
+          <ul className={`ko-attempts${entries.length > 6 ? ' many' : ''}`}>
+            {[...wrong, ...entries.filter((e) => e.correct)].map((e: KoEntry, i) => (
+              <li key={e.guest_id} className={`pop${e.correct ? ' best' : ''}`} style={{ animationDelay: `${0.3 + i * 0.18}s` }}>
                 <b className="ko-caps">{e.entry ?? 'no answer'}</b>
                 <span>{name(e.guest_id)}</span>
-                <small className={r.out?.includes(e.guest_id) ? 'gone' : ''}>{r.out?.includes(e.guest_id) ? 'OUT' : '−1 life'}</small>
+                {e.correct
+                  ? <small>✓</small>
+                  : <small className={r.out?.includes(e.guest_id) ? 'gone' : ''}>{r.out?.includes(e.guest_id) ? 'OUT' : '−1 life'}</small>}
               </li>
             ))}
           </ul>
