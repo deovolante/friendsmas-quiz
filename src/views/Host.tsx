@@ -256,7 +256,15 @@ function PlayTab({ state, host, act, busy, now }: TabProps & { now: () => number
           {q.audio_cue && state.phase === 'question_open' && <p className="warn">♪ Play the clip now</p>}
           <p className="q-prompt small">{hq.prompt}</p>
           {answerLine()}
-          {hq.host_notes && <p className="notes">{hq.host_notes}</p>}
+          {hq.host_notes && (
+            <p className="notes">
+              {/* Web addresses in a note become a tappable button that opens in a new tab. */}
+              {hq.host_notes.split(/(https?:\/\/\S+)/).map((part: string, i: number) =>
+                /^https?:\/\//.test(part)
+                  ? <a key={i} className="note-link" href={part} target="_blank" rel="noopener noreferrer">Open link</a>
+                  : part)}
+            </p>
+          )}
           {hq.voided && <p className="warn">This question has been voided.</p>}
           {state.phase === 'question_open' && (
             <>

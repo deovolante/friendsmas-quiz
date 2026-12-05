@@ -191,6 +191,7 @@ select { appearance: auto; }
 .host-options li { padding: 0.35rem 0.6rem; border-radius: 0.5rem; }
 .host-options li.right { background: #17603f; font-weight: 700; }
 .notes { font-style: italic; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 0.6rem; }
+.note-link { display: inline-block; margin: 0.35rem 0.4rem 0 0; padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--gold); color: #1a1a1a; font-style: normal; font-weight: 700; text-decoration: none; }
 .people li, .members li, .pairs li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
 .people .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
 .people small { color: var(--muted); }

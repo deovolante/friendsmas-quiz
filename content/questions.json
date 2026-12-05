@@ -1,0 +1,1076 @@
+{
+  "rounds": [
+    {
+      "title": "Wait, what?",
+      "type": "multiple_choice",
+      "mode": "team",
+      "questions": [
+        {
+          "prompt": "In 1932 Australia went to war against which animal, and lost?",
+          "options": [
+            "Rabbits",
+            "Emus",
+            "Camels",
+            "Cane toads"
+          ],
+          "correct": 1,
+          "host_notes": "The Great Emu War, Western Australia. Soldiers with machine guns. The emus won."
+        },
+        {
+          "prompt": "What shape is wombat poo?",
+          "options": [
+            "Spheres",
+            "Pyramids",
+            "Cubes",
+            "Spirals"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "What is Scotland's national animal?",
+          "options": [
+            "The unicorn",
+            "The stag",
+            "The Highland cow",
+            "The golden eagle"
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Nintendo was founded in 1889. What did it sell?",
+          "options": [
+            "Toy soldiers",
+            "Fireworks",
+            "Sake",
+            "Playing cards"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "PM Harold Holt drowned in 1967. What did Melbourne name after him?",
+          "options": [
+            "A beach",
+            "A swimming pool",
+            "A lifeboat",
+            "A pier"
+          ],
+          "correct": 1,
+          "time_limit": 25,
+          "host_notes": "The Harold Holt Memorial Swimming Centre. Really."
+        },
+        {
+          "prompt": "Which of these was invented in Australia?",
+          "options": [
+            "The zipper",
+            "The microwave",
+            "The goon bag",
+            "The ballpoint pen"
+          ],
+          "correct": 2,
+          "host_notes": "Cask wine, Thomas Angove, South Australia, 1965."
+        }
+      ]
+    },
+    {
+      "title": "Who in this room",
+      "type": "who_in_room",
+      "questions": [
+        {
+          "prompt": "Who will be late to their own wedding?",
+          "time_limit": 25
+        },
+        {
+          "prompt": "Who is taking this quiz far too seriously?",
+          "time_limit": 25
+        },
+        {
+          "prompt": "Who is the worst housemate in this room?",
+          "time_limit": 25,
+          "host_notes": "Four share houses in the room. Ask Ben and Damo to comment."
+        },
+        {
+          "prompt": "Who is most likely to be asleep on the couch by 10pm?",
+          "time_limit": 25
+        },
+        {
+          "prompt": "Who would die first in a zombie apocalypse?",
+          "time_limit": 25
+        }
+      ]
+    },
+    {
+      "title": "Blurry memes",
+      "type": "picture_reveal",
+      "mode": "team",
+      "config": {
+        "effect": "blur"
+      },
+      "questions": [
+        {
+          "prompt": "Name this meme.",
+          "options": [
+            "Bad Luck Brian",
+            "Distracted Boyfriend",
+            "Overly Attached Girlfriend",
+            "Disaster Girl"
+          ],
+          "correct": 1,
+          "image": "/images/meme-boyfriend.jpg"
+        },
+        {
+          "prompt": "What breed is this dog?",
+          "options": [
+            "Akita",
+            "Corgi",
+            "Shiba Inu",
+            "Dingo"
+          ],
+          "correct": 2,
+          "image": "/images/meme-doge.jpg",
+          "host_notes": "Doge. Her name was Kabosu."
+        },
+        {
+          "prompt": "What is the cat's name?",
+          "options": [
+            "Tardar Sauce",
+            "Smudge",
+            "Kabosu",
+            "Lil Bub"
+          ],
+          "correct": 1,
+          "image": "/images/meme-cat.jpg",
+          "host_notes": "Tardar Sauce is Grumpy Cat and Kabosu is Doge."
+        },
+        {
+          "prompt": "What is this dog saying?",
+          "options": [
+            "\"Send help\"",
+            "\"Not my problem\"",
+            "\"I should go\"",
+            "\"This is fine\""
+          ],
+          "correct": 3,
+          "image": "/images/meme-fine.jpg"
+        },
+        {
+          "prompt": "Name this meme.",
+          "options": [
+            "Scumbag Steve",
+            "Good Guy Greg",
+            "Hide the Pain Harold",
+            "Bad Luck Brian"
+          ],
+          "correct": 2,
+          "image": "/images/meme-harold.jpg"
+        },
+        {
+          "prompt": "What is this kid holding in his fist?",
+          "options": [
+            "Sand",
+            "Nothing",
+            "A chip",
+            "A crayon"
+          ],
+          "correct": 0,
+          "image": "/images/meme-success.jpg",
+          "host_notes": "Success Kid. He was at the beach and about to eat it."
+        }
+      ]
+    },
+    {
+      "title": "Closest wins",
+      "type": "closest_wins",
+      "mode": "team",
+      "questions": [
+        {
+          "prompt": "What is 17 × 23?",
+          "answer": 391,
+          "time_limit": 40
+        },
+        {
+          "prompt": "At 70 beats a minute, how many times does a heart beat in a day?",
+          "answer": 100800,
+          "unit": "beats",
+          "time_limit": 45,
+          "host_notes": "70 × 60 × 24. Or, if Kim's counting, about 25,000."
+        },
+        {
+          "prompt": "By how many points did the Seahawks win the last Super Bowl?",
+          "answer": 16,
+          "unit": "points",
+          "time_limit": 40,
+          "host_notes": "Seahawks 29, Patriots 13. February 2026."
+        },
+        {
+          "prompt": "How tall is the Burj Khalifa, in metres?",
+          "answer": 828,
+          "unit": "m",
+          "time_limit": 40
+        },
+        {
+          "prompt": "How many bones does a shark have?",
+          "answer": 0,
+          "unit": "bones",
+          "time_limit": 30,
+          "host_notes": "None. The whole skeleton is cartilage."
+        }
+      ]
+    },
+    {
+      "title": "Name that tune",
+      "type": "music",
+      "mode": "team",
+      "questions": [
+        {
+          "prompt": "Name this track.",
+          "options": [
+            "Sandstorm",
+            "Kernkraft 400",
+            "Better Off Alone",
+            "Blue (Da Ba Dee)"
+          ],
+          "correct": 0,
+          "time_limit": 25,
+          "host_notes": "PLAY: Sandstorm by Darude. Start at the main riff, about 15 seconds. https://www.youtube.com/results?search_query=Darude+Sandstorm+official"
+        },
+        {
+          "prompt": "Who is this?",
+          "options": [
+            "T-Pain",
+            "Flo Rida",
+            "Soulja Boy",
+            "Chamillionaire"
+          ],
+          "correct": 2,
+          "time_limit": 25,
+          "host_notes": "PLAY: Crank That (Soulja Boy) by Soulja Boy Tell 'Em. Intro, first 15 seconds. https://www.youtube.com/results?search_query=Soulja+Boy+Crank+That+official"
+        },
+        {
+          "prompt": "Who is the letter in this song written to?",
+          "options": [
+            "Joe",
+            "Dan",
+            "Roger",
+            "Stella"
+          ],
+          "correct": 1,
+          "time_limit": 30,
+          "host_notes": "PLAY: How to Make Gravy by Paul Kelly. Opening 20 seconds. Joe is the one writing, from prison. https://www.youtube.com/results?search_query=Paul+Kelly+How+to+Make+Gravy"
+        },
+        {
+          "prompt": "Name this Veronicas song.",
+          "options": [
+            "4ever",
+            "Hook Me Up",
+            "Untouched",
+            "Everything I'm Not"
+          ],
+          "correct": 2,
+          "time_limit": 25,
+          "host_notes": "PLAY: Untouched by The Veronicas. String intro, first 15 seconds. https://www.youtube.com/results?search_query=The+Veronicas+Untouched+official"
+        },
+        {
+          "prompt": "Who sings the female verse on this track?",
+          "options": [
+            "Sia",
+            "Lorde",
+            "Missy Higgins",
+            "Kimbra"
+          ],
+          "correct": 3,
+          "time_limit": 25,
+          "host_notes": "PLAY: Somebody That I Used to Know by Gotye. First verse only. Stop before she comes in. https://www.youtube.com/results?search_query=Gotye+Somebody+That+I+Used+to+Know+official"
+        },
+        {
+          "prompt": "Which kids' show is this the theme from?",
+          "options": [
+            "Lift Off",
+            "Ship to Shore",
+            "Blinky Bill",
+            "Round the Twist"
+          ],
+          "correct": 3,
+          "time_limit": 25,
+          "host_notes": "PLAY: Round the Twist theme. First 15 seconds. https://www.youtube.com/results?search_query=Round+the+Twist+theme+song"
+        },
+        {
+          "prompt": "This singer came second on Australian Idol. Who beat him?",
+          "options": [
+            "Anthony Callea",
+            "Guy Sebastian",
+            "Cosima De Vito",
+            "Casey Donovan"
+          ],
+          "correct": 1,
+          "time_limit": 30,
+          "host_notes": "PLAY: What About Me by Shannon Noll. Chorus, about 15 seconds. First season, 2003. https://www.youtube.com/results?search_query=Shannon+Noll+What+About+Me"
+        }
+      ]
+    },
+    {
+      "title": "Spelling Bee",
+      "type": "spelling_knockout",
+      "config": {
+        "lives": 2,
+        "time_limit": 25
+      },
+      "words": [
+        {
+          "tier": 1,
+          "word": "definitely",
+          "sentence": "I am definitely not going back for a third plate."
+        },
+        {
+          "tier": 1,
+          "word": "separate",
+          "sentence": "We asked for separate bills and the waiter visibly aged."
+        },
+        {
+          "tier": 1,
+          "word": "weird",
+          "sentence": "It gets weird when Dad starts the karaoke."
+        },
+        {
+          "tier": 1,
+          "word": "grateful",
+          "sentence": "I am grateful that someone else is hosting next year."
+        },
+        {
+          "tier": 1,
+          "word": "friend",
+          "sentence": "A true friend tells you about the gravy on your shirt."
+        },
+        {
+          "tier": 1,
+          "word": "believe",
+          "sentence": "I cannot believe you regifted the candle I gave you."
+        },
+        {
+          "tier": 1,
+          "word": "tomorrow",
+          "sentence": "Tomorrow I start eating vegetables again."
+        },
+        {
+          "tier": 1,
+          "word": "surprise",
+          "sentence": "The only surprise in Secret Santa was how little effort went in."
+        },
+        {
+          "tier": 1,
+          "word": "forty",
+          "sentence": "There are forty prawns on the table and thirteen people."
+        },
+        {
+          "tier": 1,
+          "word": "truly",
+          "sentence": "That was truly the worst cracker joke I have ever heard."
+        },
+        {
+          "tier": 1,
+          "word": "February",
+          "sentence": "I will still be finding tinsel in February."
+        },
+        {
+          "tier": 1,
+          "word": "Wednesday",
+          "sentence": "Nobody knows whether it is Wednesday between Christmas and New Year."
+        },
+        {
+          "tier": 1,
+          "word": "calendar",
+          "sentence": "The advent calendar was empty by the fourth of December."
+        },
+        {
+          "tier": 1,
+          "word": "business",
+          "sentence": "What I do with the leftover pavlova is my own business."
+        },
+        {
+          "tier": 1,
+          "word": "sleigh",
+          "sentence": "Santa parked the sleigh across two spaces."
+        },
+        {
+          "tier": 2,
+          "word": "accommodate",
+          "sentence": "The couch can accommodate two sleepers, or one who had too much ham."
+        },
+        {
+          "tier": 2,
+          "word": "embarrass",
+          "sentence": "Please do not embarrass me in front of my friends."
+        },
+        {
+          "tier": 2,
+          "word": "committee",
+          "sentence": "The Secret Santa committee has met three times and decided nothing."
+        },
+        {
+          "tier": 2,
+          "word": "environment",
+          "sentence": "Thirteen people in one kitchen is a hostile environment."
+        },
+        {
+          "tier": 2,
+          "word": "maintenance",
+          "sentence": "The pool needs maintenance after the bomb-dive contest."
+        },
+        {
+          "tier": 2,
+          "word": "necessary",
+          "sentence": "Was a fourth dessert really necessary?"
+        },
+        {
+          "tier": 2,
+          "word": "restaurant",
+          "sentence": "We could have just gone to a restaurant."
+        },
+        {
+          "tier": 2,
+          "word": "occasion",
+          "sentence": "This is a special occasion, so the good glasses are out."
+        },
+        {
+          "tier": 2,
+          "word": "receive",
+          "sentence": "It is better to give than to receive socks."
+        },
+        {
+          "tier": 2,
+          "word": "argument",
+          "sentence": "The Monopoly argument is now in its third year."
+        },
+        {
+          "tier": 2,
+          "word": "colleague",
+          "sentence": "I got a colleague in the office Secret Santa whom I have never met."
+        },
+        {
+          "tier": 2,
+          "word": "rhythm",
+          "sentence": "He claps along to carols with no rhythm at all."
+        },
+        {
+          "tier": 2,
+          "word": "mistletoe",
+          "sentence": "Somebody hung the mistletoe over the bin."
+        },
+        {
+          "tier": 2,
+          "word": "misspell",
+          "sentence": "If you misspell this word, you will never hear the end of it."
+        },
+        {
+          "tier": 2,
+          "word": "government",
+          "sentence": "The government should make Boxing Day last a week."
+        },
+        {
+          "tier": 2,
+          "word": "recommend",
+          "sentence": "I do not recommend swimming straight after lunch."
+        },
+        {
+          "tier": 2,
+          "word": "beginning",
+          "sentence": "It is beginning to look a lot like nobody is doing the dishes."
+        },
+        {
+          "tier": 2,
+          "word": "immediately",
+          "sentence": "The trifle disappeared immediately."
+        },
+        {
+          "tier": 3,
+          "word": "broccoli",
+          "pronunciation": "BROK-uh-lee",
+          "sentence": "Nobody has touched the broccoli."
+        },
+        {
+          "tier": 3,
+          "word": "mischievous",
+          "pronunciation": "MIS-chi-vus",
+          "sentence": "A mischievous guest swapped the salt and the sugar."
+        },
+        {
+          "tier": 3,
+          "word": "questionnaire",
+          "pronunciation": "kwes-chuh-NAIR",
+          "sentence": "The host sent a questionnaire about dietary needs and ignored it."
+        },
+        {
+          "tier": 3,
+          "word": "exaggerate",
+          "pronunciation": "ig-ZAJ-uh-rayt",
+          "sentence": "I do not exaggerate when I say I ate nine roast potatoes."
+        },
+        {
+          "tier": 3,
+          "word": "conscience",
+          "pronunciation": "KON-shuns",
+          "sentence": "My conscience says no to more pudding, and I am ignoring it."
+        },
+        {
+          "tier": 3,
+          "word": "acquaintance",
+          "pronunciation": "uh-KWAYN-tuns",
+          "sentence": "He brought an acquaintance from the gym whom nobody else knows."
+        },
+        {
+          "tier": 3,
+          "word": "pronunciation",
+          "pronunciation": "pruh-nun-see-AY-shun",
+          "sentence": "Her pronunciation of \"prosciutto\" started a fight."
+        },
+        {
+          "tier": 3,
+          "word": "millennium",
+          "pronunciation": "mi-LEN-ee-um",
+          "sentence": "It feels like a millennium since lunch was served."
+        },
+        {
+          "tier": 3,
+          "word": "privilege",
+          "pronunciation": "PRIV-uh-lij",
+          "sentence": "It is a privilege to carve the ham."
+        },
+        {
+          "tier": 3,
+          "word": "vacuum",
+          "pronunciation": "VAK-yoom",
+          "sentence": "Someone has to vacuum up the glitter."
+        },
+        {
+          "tier": 3,
+          "word": "liaison",
+          "pronunciation": "lee-AY-zon",
+          "sentence": "She is the official liaison between the kitchen and the barbecue."
+        },
+        {
+          "tier": 3,
+          "word": "harass",
+          "pronunciation": "HA-rus",
+          "sentence": "Do not harass the cook while the gravy is on."
+        },
+        {
+          "tier": 3,
+          "word": "consensus",
+          "pronunciation": "kun-SEN-sus",
+          "sentence": "The consensus is that the pudding was on fire for too long."
+        },
+        {
+          "tier": 3,
+          "word": "frankincense",
+          "pronunciation": "FRANK-in-sens",
+          "sentence": "The wise men brought gold, frankincense and no gift receipt."
+        },
+        {
+          "tier": 3,
+          "word": "playwright",
+          "pronunciation": "PLAY-rite",
+          "sentence": "The playwright based the villain on his mother-in-law."
+        },
+        {
+          "tier": 3,
+          "word": "threshold",
+          "pronunciation": "THRESH-hohld",
+          "sentence": "He tripped over the threshold carrying the pavlova."
+        },
+        {
+          "tier": 3,
+          "word": "cemetery",
+          "pronunciation": "SEM-uh-tree",
+          "sentence": "The esky is a cemetery for melted ice and one lonely beer."
+        },
+        {
+          "tier": 4,
+          "word": "daiquiri",
+          "pronunciation": "DAK-uh-ree",
+          "sentence": "One more mango daiquiri and she will start the conga line."
+        },
+        {
+          "tier": 4,
+          "word": "manoeuvre",
+          "accept": [
+            "maneuver"
+          ],
+          "pronunciation": "muh-NOO-vuh",
+          "sentence": "Getting the last parking spot took a nine-point manoeuvre."
+        },
+        {
+          "tier": 4,
+          "word": "conscientious",
+          "pronunciation": "kon-shee-EN-shus",
+          "sentence": "The conscientious guest washed up while everyone else napped."
+        },
+        {
+          "tier": 4,
+          "word": "idiosyncrasy",
+          "pronunciation": "id-ee-oh-SING-kruh-see",
+          "sentence": "Eating pavlova with a knife and fork is his strangest idiosyncrasy."
+        },
+        {
+          "tier": 4,
+          "word": "diarrhoea",
+          "accept": [
+            "diarrhea"
+          ],
+          "pronunciation": "dy-uh-REE-uh",
+          "sentence": "The prawns sat in the sun for four hours and gave everyone diarrhoea."
+        },
+        {
+          "tier": 4,
+          "word": "bureaucracy",
+          "pronunciation": "byoo-ROK-ruh-see",
+          "sentence": "Secret Santa now has more bureaucracy than the tax office."
+        },
+        {
+          "tier": 4,
+          "word": "entrepreneur",
+          "pronunciation": "on-truh-pruh-NUR",
+          "sentence": "The entrepreneur pitched his app to everyone at the table."
+        },
+        {
+          "tier": 4,
+          "word": "connoisseur",
+          "pronunciation": "kon-uh-SUR",
+          "sentence": "He calls himself a connoisseur of boxed wine."
+        },
+        {
+          "tier": 4,
+          "word": "fuchsia",
+          "pronunciation": "FYOO-shuh",
+          "sentence": "Her fuchsia paper crown stayed on all night."
+        },
+        {
+          "tier": 4,
+          "word": "poinsettia",
+          "pronunciation": "poyn-SET-ee-uh",
+          "sentence": "The poinsettia was dead by Boxing Day."
+        },
+        {
+          "tier": 4,
+          "word": "myrrh",
+          "pronunciation": "mur",
+          "sentence": "Nobody at the table could explain what myrrh is."
+        },
+        {
+          "tier": 4,
+          "word": "restaurateur",
+          "pronunciation": "res-tuh-ruh-TUR",
+          "sentence": "The restaurateur refused to split the bill thirteen ways."
+        },
+        {
+          "tier": 4,
+          "word": "minuscule",
+          "pronunciation": "MIN-uh-skyool",
+          "sentence": "He cut himself a minuscule slice, then went back four times."
+        },
+        {
+          "tier": 4,
+          "word": "haemorrhage",
+          "accept": [
+            "hemorrhage"
+          ],
+          "pronunciation": "HEM-uh-rij",
+          "sentence": "The group chat began to haemorrhage members after the fortieth meme."
+        },
+        {
+          "tier": 4,
+          "word": "chrysanthemum",
+          "pronunciation": "kri-SAN-thuh-mum",
+          "sentence": "She brought a chrysanthemum because the shop was out of wine."
+        },
+        {
+          "tier": 5,
+          "word": "sacrilegious",
+          "pronunciation": "sak-ruh-LIJ-us",
+          "definition": "Disrespectful of something sacred.",
+          "sentence": "Putting tomato sauce on the Christmas ham is sacrilegious."
+        },
+        {
+          "tier": 5,
+          "word": "paraphernalia",
+          "pronunciation": "pa-ruh-fuh-NAY-lee-uh",
+          "definition": "Assorted equipment or belongings.",
+          "sentence": "He arrived with enough barbecue paraphernalia to open a shop."
+        },
+        {
+          "tier": 5,
+          "word": "desiccate",
+          "pronunciation": "DES-i-kayt",
+          "definition": "To dry out completely.",
+          "sentence": "Two hours in that oven will desiccate any turkey."
+        },
+        {
+          "tier": 5,
+          "word": "onomatopoeia",
+          "pronunciation": "on-uh-mat-uh-PEE-uh",
+          "definition": "A word that sounds like what it describes.",
+          "sentence": "\"Pop\" is the onomatopoeia of a cracker and of his knee."
+        },
+        {
+          "tier": 5,
+          "word": "synecdoche",
+          "pronunciation": "si-NEK-duh-kee",
+          "definition": "A part used to stand for the whole.",
+          "sentence": "Saying \"nice wheels\" about a car is synecdoche."
+        },
+        {
+          "tier": 5,
+          "word": "appoggiatura",
+          "pronunciation": "uh-poj-uh-TOOR-uh",
+          "definition": "A musical grace note.",
+          "sentence": "The carol singer added an appoggiatura nobody asked for."
+        },
+        {
+          "tier": 5,
+          "word": "cymotrichous",
+          "pronunciation": "sy-MOT-ri-kus",
+          "definition": "Having wavy hair.",
+          "sentence": "After a day at the beach, the whole family was cymotrichous."
+        },
+        {
+          "tier": 5,
+          "word": "scherenschnitte",
+          "pronunciation": "SHAIR-en-shnit-uh",
+          "definition": "The art of cutting paper into decorative designs.",
+          "sentence": "Her paper snowflakes were closer to vandalism than scherenschnitte."
+        }
+      ]
+    },
+    {
+      "title": "Day jobs",
+      "type": "multiple_choice",
+      "mode": "solo",
+      "questions": [
+        {
+          "prompt": "L3Harris is headquartered in Melbourne. In which country?",
+          "options": [
+            "Australia",
+            "USA",
+            "UK",
+            "Canada"
+          ],
+          "correct": 1,
+          "host_notes": "Melbourne, Florida. Emma and Bec should know this."
+        },
+        {
+          "prompt": "What did the three L's in \"L3\" originally stand for?",
+          "options": [
+            "Land, Launch, Logistics",
+            "Level 3 clearance",
+            "Lanza, LaPenta, Lehman",
+            "Lockheed's third division"
+          ],
+          "correct": 2,
+          "time_limit": 25,
+          "host_notes": "Founders Frank Lanza and Robert LaPenta, plus their backer Lehman Brothers. Merged with Harris in 2019."
+        },
+        {
+          "prompt": "Who founded BYD?",
+          "options": [
+            "Li Shufu",
+            "William Li",
+            "He Xiaopeng",
+            "Wang Chuanfu"
+          ],
+          "correct": 3,
+          "host_notes": "Nick and Ben. He started it in 1995 making phone batteries. The others founded Geely, NIO and XPeng."
+        },
+        {
+          "prompt": "On a film set, what is the \"Abby Singer\"?",
+          "options": [
+            "First shot of the day",
+            "Second-last shot of the day",
+            "A reshoot",
+            "The last shot of the day"
+          ],
+          "correct": 1,
+          "time_limit": 25,
+          "host_notes": "Alex. The last shot is the \"martini\", because the next shot is out of a glass."
+        },
+        {
+          "prompt": "Which Australian architect's motto is \"touch the earth lightly\"?",
+          "options": [
+            "Glenn Murcutt",
+            "Harry Seidler",
+            "Robin Gibson",
+            "Peter Stutchbury"
+          ],
+          "correct": 0,
+          "host_notes": "Damo. Pritzker Prize 2002, still the only Australian winner. Works alone and draws by hand."
+        },
+        {
+          "prompt": "Which bridge famously shook itself apart in the wind in 1940?",
+          "options": [
+            "Tay Bridge",
+            "West Gate Bridge",
+            "Tacoma Narrows",
+            "Silver Bridge"
+          ],
+          "correct": 2,
+          "host_notes": "Conor. Brisbane's Story Bridge opened the same year and is still standing."
+        },
+        {
+          "prompt": "Which US law tightened auditing rules after the Enron collapse?",
+          "options": [
+            "Dodd-Frank",
+            "Sarbanes-Oxley",
+            "Glass-Steagall",
+            "Basel III"
+          ],
+          "correct": 1,
+          "host_notes": "Sheela."
+        },
+        {
+          "prompt": "In insurance, what is subrogation?",
+          "options": [
+            "Insuring another insurer",
+            "Cancelling a policy early",
+            "Splitting a claim between insurers",
+            "Recovering costs from the at-fault party"
+          ],
+          "correct": 3,
+          "time_limit": 25,
+          "host_notes": "Faraaz."
+        },
+        {
+          "prompt": "On a medication chart, what does \"PRN\" mean?",
+          "options": [
+            "Before meals",
+            "Every night",
+            "As needed",
+            "By mouth"
+          ],
+          "correct": 2,
+          "host_notes": "Kim and Rachel. Latin: pro re nata."
+        }
+      ]
+    },
+    {
+      "title": "Hobbies",
+      "type": "multiple_choice",
+      "mode": "solo",
+      "questions": [
+        {
+          "prompt": "At the 2021 Abu Dhabi GP, where Lewis was robbed, who finished third?",
+          "options": [
+            "Valtteri Bottas",
+            "Sergio Pérez",
+            "Carlos Sainz",
+            "Lando Norris"
+          ],
+          "correct": 2,
+          "time_limit": 25,
+          "host_notes": "Bottas was third in the championship but sixth in the race. Pérez retired. Norris was seventh."
+        },
+        {
+          "prompt": "Who won the Super Bowl in February 2026?",
+          "options": [
+            "Patriots",
+            "Chiefs",
+            "Eagles",
+            "Seahawks"
+          ],
+          "correct": 3,
+          "host_notes": "Seahawks 29, Patriots 13."
+        },
+        {
+          "prompt": "In Catan, how many cards can you hold when a 7 is rolled without discarding?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correct": 2,
+          "host_notes": "More than seven and you discard half, rounded down."
+        },
+        {
+          "prompt": "In Catan, can a development card ever be used on the turn you buy it?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": 0,
+          "host_notes": "One exception: a victory point card that takes you to 10 points is revealed straight away to win."
+        },
+        {
+          "prompt": "In ACOTAR, Rhysand is High Lord of which court?",
+          "options": [
+            "Spring",
+            "Autumn",
+            "Dawn",
+            "Night"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "What do ACOTAR fans call Rhysand, Cassian and Azriel?",
+          "options": [
+            "The Night Boys",
+            "The Bat Boys",
+            "The Wing Men",
+            "The Shadow Lords"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Fifty Shades of Grey began as fan fiction of what?",
+          "options": [
+            "Harry Potter",
+            "The Vampire Diaries",
+            "Twilight",
+            "The Hunger Games"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "title": "Smarter than a Year 7?",
+      "type": "multiple_choice",
+      "mode": "solo",
+      "questions": [
+        {
+          "prompt": "A bat and ball cost $1.10. The bat costs $1 more. What does the ball cost?",
+          "options": [
+            "10c",
+            "5c",
+            "1c",
+            "15c"
+          ],
+          "correct": 1,
+          "time_limit": 30,
+          "host_notes": "Ball 5c, bat $1.05."
+        },
+        {
+          "prompt": "How many months have 28 days?",
+          "options": [
+            "1",
+            "2",
+            "11",
+            "12"
+          ],
+          "correct": 3,
+          "host_notes": "All of them."
+        },
+        {
+          "prompt": "You overtake second place in a race. What position are you in?",
+          "options": [
+            "First",
+            "Third",
+            "Second",
+            "Depends"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "What is 30 divided by ½, plus 10?",
+          "options": [
+            "25",
+            "70",
+            "40",
+            "20"
+          ],
+          "correct": 1,
+          "time_limit": 30,
+          "host_notes": "Dividing by a half doubles it: 60, plus 10."
+        },
+        {
+          "prompt": "How many of each animal did Moses take on the ark?",
+          "options": [
+            "None",
+            "1",
+            "2",
+            "7"
+          ],
+          "correct": 0,
+          "host_notes": "It was Noah."
+        },
+        {
+          "prompt": "A nurse counts 18 beats in 15 seconds. What's the heart rate?",
+          "options": [
+            "54",
+            "64",
+            "90",
+            "72"
+          ],
+          "correct": 3,
+          "time_limit": 30,
+          "host_notes": "Kim, this is the only maths you do at work. 18 × 4."
+        },
+        {
+          "prompt": "What is ½ + ⅓?",
+          "options": [
+            "⅖",
+            "⅙",
+            "⅚",
+            "⅔"
+          ],
+          "correct": 2,
+          "time_limit": 30
+        },
+        {
+          "prompt": "A lily pad patch doubles daily and fills the pond on day 48. When was it half full?",
+          "options": [
+            "Day 24",
+            "Day 47",
+            "Day 12",
+            "Day 46"
+          ],
+          "correct": 1,
+          "time_limit": 30
+        }
+      ]
+    },
+    {
+      "title": "Who in this room, part 2",
+      "type": "who_in_room",
+      "questions": [
+        {
+          "prompt": "Who will be the last one standing tonight?",
+          "time_limit": 25
+        },
+        {
+          "prompt": "Who sends the most \"just circling back\" emails?",
+          "time_limit": 25
+        },
+        {
+          "prompt": "Who would move back to Biloela tomorrow if they could?",
+          "time_limit": 25
+        },
+        {
+          "prompt": "Who has dropped a needle on their own shoe five times?",
+          "time_limit": 25,
+          "host_notes": "It's Kim. Rachel, you're cleared."
+        },
+        {
+          "prompt": "Who kept emptying Ben's water bottle at Nick and Kim's wedding?",
+          "time_limit": 25,
+          "host_notes": "Confession time: it was us."
+        }
+      ]
+    },
+    {
+      "title": "Final wager",
+      "type": "final_wager",
+      "category": "Biloela",
+      "questions": [
+        {
+          "prompt": "Which Sydney Harbour island was once officially renamed Biloela?",
+          "options": [
+            "Goat Island",
+            "Shark Island",
+            "Cockatoo Island",
+            "Fort Denison"
+          ],
+          "correct": 2,
+          "time_limit": 30,
+          "host_notes": "Renamed in 1871 to shake off its convict past. Biloela means cockatoo."
+        }
+      ]
+    }
+  ]
+}
