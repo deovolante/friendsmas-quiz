@@ -212,7 +212,7 @@
           "answer": 0,
           "unit": "bones",
           "time_limit": 30,
-          "host_notes": "None. The whole skeleton is cartilage."
+          "host_notes": "None. The whole skeleton is cartilage. ••• MUSIC ROUND IS NEXT. First clip: Sandstorm by Darude, from the main riff https://www.youtube.com/results?search_query=Darude+Sandstorm+official"
         }
       ]
     },
@@ -231,7 +231,7 @@
           ],
           "correct": 0,
           "time_limit": 25,
-          "host_notes": "PLAY: Sandstorm by Darude. Start at the main riff, about 15 seconds. https://www.youtube.com/results?search_query=Darude+Sandstorm+official"
+          "host_notes": "PLAY NOW: Sandstorm by Darude. Start at the main riff, about 15 seconds. https://www.youtube.com/results?search_query=Darude+Sandstorm+official ••• NEXT UP: Crank That by Soulja Boy, intro https://www.youtube.com/results?search_query=Soulja+Boy+Crank+That+official"
         },
         {
           "prompt": "Who is this?",
@@ -243,7 +243,7 @@
           ],
           "correct": 2,
           "time_limit": 25,
-          "host_notes": "PLAY: Crank That (Soulja Boy) by Soulja Boy Tell 'Em. Intro, first 15 seconds. https://www.youtube.com/results?search_query=Soulja+Boy+Crank+That+official"
+          "host_notes": "PLAY NOW: Crank That (Soulja Boy) by Soulja Boy Tell 'Em. Intro, first 15 seconds. https://www.youtube.com/results?search_query=Soulja+Boy+Crank+That+official ••• NEXT UP: How to Make Gravy by Paul Kelly, opening https://www.youtube.com/results?search_query=Paul+Kelly+How+to+Make+Gravy"
         },
         {
           "prompt": "Who is the letter in this song written to?",
@@ -255,7 +255,7 @@
           ],
           "correct": 1,
           "time_limit": 30,
-          "host_notes": "PLAY: How to Make Gravy by Paul Kelly. Opening 20 seconds. Joe is the one writing, from prison. https://www.youtube.com/results?search_query=Paul+Kelly+How+to+Make+Gravy"
+          "host_notes": "PLAY NOW: How to Make Gravy by Paul Kelly. Opening 20 seconds. Joe is the one writing, from prison. https://www.youtube.com/results?search_query=Paul+Kelly+How+to+Make+Gravy ••• NEXT UP: Untouched by The Veronicas, string intro https://www.youtube.com/results?search_query=The+Veronicas+Untouched+official"
         },
         {
           "prompt": "Name this Veronicas song.",
@@ -267,7 +267,7 @@
           ],
           "correct": 2,
           "time_limit": 25,
-          "host_notes": "PLAY: Untouched by The Veronicas. String intro, first 15 seconds. https://www.youtube.com/results?search_query=The+Veronicas+Untouched+official"
+          "host_notes": "PLAY NOW: Untouched by The Veronicas. String intro, first 15 seconds. https://www.youtube.com/results?search_query=The+Veronicas+Untouched+official ••• NEXT UP: Somebody That I Used to Know by Gotye, first verse only https://www.youtube.com/results?search_query=Gotye+Somebody+That+I+Used+to+Know+official"
         },
         {
           "prompt": "Who sings the female verse on this track?",
@@ -279,7 +279,7 @@
           ],
           "correct": 3,
           "time_limit": 25,
-          "host_notes": "PLAY: Somebody That I Used to Know by Gotye. First verse only. Stop before she comes in. https://www.youtube.com/results?search_query=Gotye+Somebody+That+I+Used+to+Know+official"
+          "host_notes": "PLAY NOW: Somebody That I Used to Know by Gotye. First verse only. Stop before she comes in. https://www.youtube.com/results?search_query=Gotye+Somebody+That+I+Used+to+Know+official ••• NEXT UP: Round the Twist theme, first 15 seconds https://www.youtube.com/results?search_query=Round+the+Twist+theme+song"
         },
         {
           "prompt": "Which kids' show is this the theme from?",
@@ -291,7 +291,7 @@
           ],
           "correct": 3,
           "time_limit": 25,
-          "host_notes": "PLAY: Round the Twist theme. First 15 seconds. https://www.youtube.com/results?search_query=Round+the+Twist+theme+song"
+          "host_notes": "PLAY NOW: Round the Twist theme. First 15 seconds. https://www.youtube.com/results?search_query=Round+the+Twist+theme+song ••• NEXT UP: What About Me by Shannon Noll, chorus https://www.youtube.com/results?search_query=Shannon+Noll+What+About+Me"
         },
         {
           "prompt": "This singer came second on Australian Idol. Who beat him?",
@@ -303,7 +303,7 @@
           ],
           "correct": 1,
           "time_limit": 30,
-          "host_notes": "PLAY: What About Me by Shannon Noll. Chorus, about 15 seconds. First season, 2003. https://www.youtube.com/results?search_query=Shannon+Noll+What+About+Me"
+          "host_notes": "PLAY NOW: What About Me by Shannon Noll. Chorus, about 15 seconds. First season, 2003. https://www.youtube.com/results?search_query=Shannon+Noll+What+About+Me ••• Last clip. Spelling bee is next."
         }
       ]
     },
