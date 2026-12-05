@@ -897,24 +897,28 @@
           "host_notes": "One exception: a victory point card that takes you to 10 points is revealed straight away to win."
         },
         {
-          "prompt": "In ACOTAR, Rhysand is High Lord of which court?",
+          "prompt": "What is the answer to Amarantha's riddle in ACOTAR?",
           "options": [
-            "Spring",
-            "Autumn",
-            "Dawn",
-            "Night"
+            "Death",
+            "Love",
+            "Time",
+            "Fear"
           ],
-          "correct": 3
+          "correct": 1,
+          "host_notes": "Feyre works it out just in time Under the Mountain. Getting it wrong would have meant death.",
+          "time_limit": 25
         },
         {
-          "prompt": "What do ACOTAR fans call Rhysand, Cassian and Azriel?",
+          "prompt": "Which of these is NOT a Sarah J. Maas book?",
           "options": [
-            "The Night Boys",
-            "The Bat Boys",
-            "The Wing Men",
-            "The Shadow Lords"
+            "A Court of Mist and Fury",
+            "A Court of Silver Flames",
+            "A Court of Blood and Ash",
+            "A Court of Wings and Ruin"
           ],
-          "correct": 1
+          "correct": 2,
+          "host_notes": "From Blood and Ash is Jennifer L. Armentrout. The other three are ACOTAR books 2, 5 and 3.",
+          "time_limit": 25
         },
         {
           "prompt": "Fifty Shades of Grey began as fan fiction of what?",
