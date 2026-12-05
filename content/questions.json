@@ -866,15 +866,15 @@
           "host_notes": "Bottas was third in the championship but sixth in the race. Pérez retired. Norris was seventh."
         },
         {
-          "prompt": "Who won the Super Bowl in February 2026?",
+          "prompt": "Who won the Super Bowl in February 2024?",
           "options": [
-            "Patriots",
-            "Chiefs",
+            "49ers",
             "Eagles",
-            "Seahawks"
+            "Chiefs",
+            "Ravens"
           ],
-          "correct": 3,
-          "host_notes": "Seahawks 29, Patriots 13."
+          "correct": 2,
+          "host_notes": "Chiefs 25, 49ers 22 in overtime, in Las Vegas. The Eagles won the year after."
         },
         {
           "prompt": "In Catan, how many cards can you hold when a 7 is rolled without discarding?",
