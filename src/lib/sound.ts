@@ -43,7 +43,55 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType = '
   osc.stop(t + dur + 0.05)
 }
 
+/** A burst of filtered noise, for whooshes, thuds and drum rolls. */
+function noise(start: number, dur: number, vol: number, from: number, to: number, q = 1) {
+  if (!ctx || !master || muted || ctx.state !== 'running') return
+  const t = ctx.currentTime + start
+  const len = Math.max(1, Math.ceil(ctx.sampleRate * dur))
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+  const data = buf.getChannelData(0)
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.Q.value = q
+  filter.frequency.setValueAtTime(from, t)
+  filter.frequency.exponentialRampToValueAtTime(to, t + dur)
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.0001, t)
+  gain.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3)
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+  src.connect(filter).connect(gain).connect(master)
+  src.start(t)
+  src.stop(t + dur + 0.05)
+}
+
 export const sfx = {
+  /** The wipe between scenes. */
+  whoosh() {
+    noise(0, 0.5, 0.4, 250, 3200, 0.8)
+  },
+  /** A title or stamp landing. */
+  slam() {
+    tone(150, 0, 0.28, 'sine', 0.7, 40)
+    noise(0, 0.14, 0.35, 2200, 300, 0.7)
+  },
+  /** Suspense before a reveal; gets louder. */
+  drumroll(dur = 1.2) {
+    const n = Math.floor(dur / 0.045)
+    for (let i = 0; i < n; i++) noise(i * 0.045, 0.05, 0.1 + 0.25 * (i / n), 1900, 800, 1.4)
+    tone(90, 0, dur, 'triangle', 0.18, 140)
+  },
+  /** Under the last five seconds of a question. */
+  heartbeat() {
+    tone(75, 0, 0.16, 'sine', 0.8, 42)
+    tone(75, 0.22, 0.2, 'sine', 0.55, 42)
+  },
+  /** Scores counting up on the leaderboard. */
+  countUp(dur = 1) {
+    for (let i = 0; i < 14; i++) tone(520 + i * 70, (i * dur) / 14, 0.06, 'square', 0.09)
+  },
   /** Countdown tick; the last five seconds are higher and doubled. */
   tick(urgent: boolean) {
     if (urgent) {

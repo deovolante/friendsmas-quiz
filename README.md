@@ -68,6 +68,8 @@ Put `{ "title": "Name your team", "type": "team_names" }` first in the questions
 - After a shuffle, the TV deals the names into the teams one by one, with sound. Moving one person by hand just pops their name in.
 - A choice that hasn't been locked in is sent automatically just before the timer ends (team answers, "who in this room" votes, closest-wins numbers and team names rankings). In a team round, the first teammate's answer to arrive counts.
 - Picture reveal: the blur clears faster at the start and slows towards the end.
+- The TV puts on a show around the game (all of it is screen-only, in `src/components/show.tsx` and the end of `src/styles.css`): a colour wipe between scenes, round title cards, a red pulse and heartbeat for the last five seconds, a "Time's up!" stamp, a drum roll before a multiple-choice answer lands, confetti, a leaderboard that fills from last place up and counts the scores, and a staged finale. Every sound follows the TV's mute (**M**).
+- Phones hold a multiple-choice result back for about a second so they don't beat the TV's drum roll, then flash the points across the screen.
 
 ## Knockout spelling bee
 

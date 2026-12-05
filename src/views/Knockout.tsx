@@ -7,6 +7,7 @@ import { sfx } from '../lib/sound'
 import type { Act, GameState, HostInfo, Ko, KoEntry, Me } from '../lib/types'
 import { useTicker } from '../lib/useGame'
 import { Confirm, wordSize } from '../components/common'
+import { Confetti } from '../components/show'
 
 const TIERS = ['Easy', 'Medium', 'Hard', 'Very hard', 'Impossible']
 const tierName = (t: number | null | undefined) => TIERS[(t ?? 1) - 1] ?? ''
@@ -119,6 +120,7 @@ export function KoTv({ state, now }: { state: GameState; now: () => number }) {
   if (ko.stage === 'champion') {
     return (
       <section className="tv-center ko-tv">
+        <Confetti mode="rain" count={90} />
         <p className="tv-eyebrow">Spelling bee champion</p>
         <h1 className="display tv-title gold pop">{name(ko.champion_id)}</h1>
         {r?.word && ko.how !== 'last_standing' && (

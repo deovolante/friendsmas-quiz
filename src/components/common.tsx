@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { LbEntry, Question, Team } from '../lib/types'
 import { useTicker } from '../lib/useGame'
+import { sfx } from '../lib/sound'
+import { CountUp } from './show'
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
@@ -105,6 +107,8 @@ export function TeamChip({ team, small }: { team: Team | undefined | null; small
 /**
  * Leaderboard whose rows slide from their previous rank to the new one.
  * Rows are absolutely positioned so a change of place is a transform.
+ * With `show` (the TV) the rows arrive from last place up before they move,
+ * the scores count up, and the leader gets a crown.
  */
 export function Board({
   entries,
@@ -112,22 +116,38 @@ export function Board({
   limit,
   animate = true,
   rowHeight,
+  show = false,
+  sound = false,
 }: {
   entries: LbEntry[]
   highlightId?: string | null
   limit?: number
   animate?: boolean
   rowHeight: string
+  show?: boolean
+  sound?: boolean
 }) {
   const shown = limit ? entries.slice(0, limit) : entries
   const [settled, setSettled] = useState(!animate)
   const key = shown.map((e) => `${e.id}:${e.score}`).join('|')
+  const enterMs = show ? shown.length * 140 + 700 : 700
+  const moved = shown.some((e) => e.prev_rank !== null && e.prev_rank !== e.rank)
+  const scored = shown.some((e) => e.prev_score !== null && e.prev_score !== e.score)
 
   useEffect(() => {
     if (!animate) return
     setSettled(false)
-    const id = window.setTimeout(() => setSettled(true), 700)
-    return () => window.clearTimeout(id)
+    const timers = [
+      window.setTimeout(() => {
+        setSettled(true)
+        if (!sound) return
+        if (moved) sfx.whoosh()
+        if (scored) sfx.countUp(1)
+      }, enterMs),
+    ]
+    if (sound) timers.push(window.setTimeout(() => (moved ? sfx.fanfare() : sfx.pop()), enterMs + 1100))
+    return () => timers.forEach((id) => window.clearTimeout(id))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, animate])
 
   const final = new Map(shown.map((e, i) => [e.id, i]))
@@ -142,15 +162,21 @@ export function Board({
       {shown.map((e) => {
         const slot = (settled ? final : before).get(e.id) ?? 0
         const gained = e.score - (e.prev_score ?? 0)
+        const lead = show && settled && e.rank === 1 && e.score > 0
         return (
           <li
             key={e.id}
-            className={`board-row${e.id === highlightId ? ' me' : ''}`}
-            style={{ transform: `translateY(calc(var(--row) * ${slot}))`, ['--c' as string]: e.colour ?? 'transparent' }}
+            className={`board-row${e.id === highlightId ? ' me' : ''}${show ? ' enter' : ''}${lead ? ' lead' : ''}`}
+            style={{
+              transform: `translateY(calc(var(--row) * ${slot}))`,
+              ['--c' as string]: e.colour ?? 'transparent',
+              ['--d' as string]: `${(shown.length - 1 - (before.get(e.id) ?? 0)) * 0.14}s`,
+            }}
           >
             <span className="board-rank">{settled ? e.rank : (e.prev_rank ?? e.rank)}</span>
             <span className="board-name">
               {e.colour && <i />}
+              {lead && <span className="crown">👑</span>}
               {e.name}
             </span>
             {settled && gained !== 0 && e.prev_score !== null && (
@@ -159,7 +185,9 @@ export function Board({
                 {gained.toLocaleString()}
               </span>
             )}
-            <span className="board-score">{(settled ? e.score : (e.prev_score ?? 0)).toLocaleString()}</span>
+            <span className="board-score">
+              <CountUp from={e.prev_score ?? 0} to={e.score} run={settled} />
+            </span>
           </li>
         )
       })}

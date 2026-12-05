@@ -443,6 +443,30 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
 
   const open = state.phase === 'question_open'
   const locked = me.answer
+
+  // Hold the answer back for a moment on multiple-choice reveals, so phones
+  // don't beat the TV's drum roll. Then splash the result across the screen.
+  const [ready, setReady] = useState(state.phase === 'reveal')
+  const [splash, setSplash] = useState(false)
+  const holdMs = q && isOptionKind(q.kind) ? 1250 : 0
+  useEffect(() => {
+    if (state.phase !== 'reveal') {
+      setReady(false)
+      setSplash(false)
+      return
+    }
+    if (ready) return
+    const timers = [
+      window.setTimeout(() => {
+        setReady(true)
+        setSplash(true)
+      }, holdMs),
+      window.setTimeout(() => setSplash(false), holdMs + 1900),
+    ]
+    return () => timers.forEach((id) => window.clearTimeout(id))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.phase, qid])
+  const phase = state.phase === 'reveal' && !ready ? 'question_closed' : state.phase
   const otherTeams = state.teams.filter((t) => t.id !== me.team_id)
 
   // Auto lock-in: a choice made but not sent is sent just before time runs
@@ -468,7 +492,7 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
   useEffect(() => {
     if (lockedKey) buzz(60)
   }, [lockedKey, qid])
-  const resultKnown = me.result !== null
+  const resultKnown = me.result !== null && phase === 'reveal'
   useEffect(() => {
     if (resultKnown && me.result) buzz(me.result.points > 0 ? [40, 60, 40] : 200)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -494,14 +518,14 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
 
   let status: React.ReactNode = null
   const mine = nameStandings(q).find((x) => x.team_id === me.team_id)
-  if (state.phase === 'reveal' && q.kind === 'team_names') {
+  if (phase === 'reveal' && q.kind === 'team_names') {
     status = (
       <div className={`result ${mine && mine.points > 0 ? 'good' : 'locked'}`}>
         <b>{mine ? `${team?.name ?? 'Your team'} came ${ordinal(mine.rank)}` : 'The votes are in'}</b>
         <span>{mine ? `+${mine.points.toLocaleString()} for the team · ${mine.firsts} first-place ${mine.firsts === 1 ? 'vote' : 'votes'}` : ''}</span>
       </div>
     )
-  } else if (state.phase === 'reveal' && me.result) {
+  } else if (phase === 'reveal' && me.result) {
     const pts = me.result.points
     const good = pts > 0
     const headline = !locked
@@ -565,6 +589,15 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
         <TimerBar q={q} now={now} active={open} />
       </div>
       <h2 className="q-prompt">{q.prompt}</h2>
+      {splash && me.result && q.kind !== 'team_names' && (
+        <div className={`splash ${me.result.points > 0 ? 'good' : 'bad'}`} aria-hidden="true">
+          <b>
+            {me.result.points > 0 ? '+' : me.result.points < 0 ? '−' : ''}
+            {Math.abs(me.result.points).toLocaleString()}
+          </b>
+          <span>{me.result.points > 0 ? (isTeam ? 'Nice one, team!' : 'Nice one!') : me.result.points < 0 ? 'Ouch.' : locked ? 'Not this time' : 'No answer'}</span>
+        </div>
+      )}
       {q.kind === 'picture_reveal' && open && !locked && <p className="muted small">Watch the TV. The sooner you're right, the more it's worth. One go only.</p>}
       {status}
 
@@ -572,14 +605,14 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
         <>
           <div className="options">
             {q.options.map((opt, i) => {
-              const isCorrect = state.phase === 'reveal' && q.correct === i
+              const isCorrect = phase === 'reveal' && q.correct === i
               const isMine = locked?.payload.choice === i
               const cls = [
                 'option',
                 `o${i}`,
                 picked === i ? 'picked' : '',
                 isMine ? 'mine' : '',
-                state.phase === 'reveal' ? (isCorrect ? 'correct' : 'dim') : locked && !isMine ? 'dim' : '',
+                phase === 'reveal' ? (isCorrect ? 'correct' : 'dim') : locked && !isMine ? 'dim' : '',
               ].join(' ')
               return (
                 <button
@@ -625,7 +658,7 @@ function QuestionScreen({ state, me, team, now, busy, act, token }: ScreenProps)
           </button>
         </>
       )}
-      {q.kind === 'who_in_room' && state.phase === 'reveal' && q.tally && (
+      {q.kind === 'who_in_room' && phase === 'reveal' && q.tally && (
         <ol className="tally">
           {q.tally.map((t) => (
             <li key={t.guest_id} className={Array.isArray(q.correct) && (q.correct as string[]).includes(t.guest_id) ? 'top' : ''}>

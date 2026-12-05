@@ -7,6 +7,7 @@ import { getItem, setItem } from '../lib/storage'
 import { isOptionKind, jokerAllowed, nameStandings, type GameState, type Snapshot } from '../lib/types'
 import { useGame, useTicker } from '../lib/useGame'
 import { Board, LETTERS, Snow, TeamChip, fmtValue, modeBlurb, useRemaining, useWakeLock, wordSize } from '../components/common'
+import { Backdrop, Confetti, Stamp, Wipe, useScene } from '../components/show'
 import { KoTv } from './Knockout'
 
 interface Floater {
@@ -77,6 +78,7 @@ export default function Tv() {
   })
 
   useTvSounds(snap?.state ?? null, now)
+  const { shown, wipe } = useScene(snap?.state ?? null)
 
   if (!snap) {
     return (
@@ -87,13 +89,15 @@ export default function Tv() {
     )
   }
 
-  const { state } = snap
+  const state = shown ?? snap.state
   const snowy = state.phase === 'lobby' || state.phase === 'awards' || state.ko?.stage === 'champion'
 
   return (
     <main className="tv">
+      <Backdrop />
       {snowy && <Snow />}
       <TvScreen state={state} code={code} now={now} />
+      {wipe > 0 && <Wipe key={wipe} n={wipe} />}
       <div className="floaters" aria-hidden="true">
         {floaters.map((f) => (
           <span key={f.id} style={{ left: `${f.left}%` }}>
@@ -144,7 +148,10 @@ function useTvSounds(state: GameState | null, now: () => number) {
 
   const lastSecs = useRef(-1)
   useEffect(() => {
-    if (secs > 0 && secs !== lastSecs.current && lastSecs.current !== -1) sfx.tick(secs <= 5)
+    if (secs > 0 && secs !== lastSecs.current && lastSecs.current !== -1) {
+      sfx.tick(secs <= 5)
+      if (secs <= 5) sfx.heartbeat()
+    }
     lastSecs.current = secs
   }, [secs])
 
@@ -180,16 +187,8 @@ function useTvSounds(state: GameState | null, now: () => number) {
       case 'question_closed':
         sfx.timeUp()
         break
-      case 'reveal':
-        sfx.sting()
-        break
-      case 'leaderboard':
-        if (state.leaderboard.teams.some((x) => x.prev_rank !== null && x.prev_rank !== x.rank)) sfx.fanfare()
-        else sfx.pop()
-        break
-      case 'awards':
-        sfx.fanfare(true)
-        break
+      // The reveal, the leaderboard and the awards play their own sounds,
+      // in time with what they show.
       case 'bee':
         if (state.bee?.stage === 'speller') sfx.fanfare()
         else if (state.bee?.stage === 'judged') state.bee.correct ? sfx.sting() : sfx.wrong()
@@ -206,11 +205,11 @@ function TvScreen({ state, code, now }: { state: GameState; code: string; now: (
     case 'teams':
       return <Teams state={state} />
     case 'round_intro':
-      return <RoundIntro state={state} />
+      return <RoundIntro key={state.round?.id} state={state} />
     case 'question_open':
     case 'question_closed':
     case 'reveal':
-      return <QuestionView state={state} now={now} />
+      return <QuestionView key={state.question?.id} state={state} now={now} />
     case 'bee':
       return <BeeView state={state} />
     case 'ko':
@@ -220,13 +219,13 @@ function TvScreen({ state, code, now }: { state: GameState; code: string; now: (
       return (
         <section className={`tv-boards${solo ? '' : ' single'}`}>
           <div>
-            <p className="tv-eyebrow">Teams</p>
-            <Board entries={state.leaderboard.teams} rowHeight="11vh" />
+            <p className="tv-eyebrow">The standings</p>
+            <Board entries={state.leaderboard.teams} rowHeight="11vh" show sound />
           </div>
           {solo && (
             <div>
               <p className="tv-eyebrow">Top players</p>
-              <Board entries={state.leaderboard.players} limit={6} rowHeight="9vh" />
+              <Board entries={state.leaderboard.players} limit={6} rowHeight="9vh" show />
             </div>
           )}
         </section>
@@ -243,7 +242,7 @@ function Lobby({ state, code }: { state: GameState; code: string }) {
   const url = `${origin}/play?g=${encodeURIComponent(code)}`
   const [qr, setQr] = useState('')
   useEffect(() => {
-    QRCode.toDataURL(url, { margin: 1, width: 720, color: { dark: '#10241c', light: '#f6f0e1' } })
+    QRCode.toDataURL(url, { margin: 1, width: 720, color: { dark: '#160c38', light: '#fff8e7' } })
       .then(setQr)
       .catch(() => setQr(''))
   }, [url])
@@ -252,7 +251,7 @@ function Lobby({ state, code }: { state: GameState; code: string }) {
     <section className="tv-lobby">
       <div className="tv-lobby-left">
         <p className="tv-eyebrow">Saturday 5 December</p>
-        <h1 className="display tv-title">
+        <h1 className="display tv-title wobble">
           Friendsmas <em>Quiz</em>
         </h1>
         <p className="tv-sub">Scan to join, then tap your name.</p>
@@ -268,6 +267,7 @@ function Lobby({ state, code }: { state: GameState; code: string }) {
         </p>
       </div>
       <div className="tv-qr">
+        <b className="sticker">Scan me!</b>
         {qr && <img src={qr} alt="QR code to join" />}
         <small>{url.replace(/^https?:\/\//, '')}</small>
       </div>
@@ -369,6 +369,10 @@ function Teams({ state }: { state: GameState }) {
 
 function RoundIntro({ state }: { state: GameState }) {
   const r = state.round
+  useEffect(() => {
+    const id = window.setTimeout(() => sfx.slam(), 380)
+    return () => window.clearTimeout(id)
+  }, [])
   if (!r) return null
   const jokers = state.teams.filter((t) => r.jokers.includes(t.id))
   const blurb =
@@ -386,23 +390,36 @@ function RoundIntro({ state }: { state: GameState }) {
             ? `Type a number. Closest wins. ${r.mode === 'team' ? 'One guess per team.' : 'Everyone guesses.'}`
             : r.type === 'picture_reveal'
               ? `The picture sharpens as time runs out. Answer early for more. ${r.mode === 'team' ? 'One go per team.' : 'One go each.'}`
-              : modeBlurb(r.mode)
+              : modeBlurb(r.mode).replace(/^(Team|Solo) round[.] /, '') // the badge already says which
+  const badge =
+    r.type === 'team_names' ? 'Everyone votes'
+      : r.type === 'spelling_bee' ? 'Stand-up round'
+      : r.type === 'spelling_knockout' ? 'Every speller for themselves'
+      : r.type === 'final_wager' ? 'All or nothing'
+      : r.mode === 'team' ? 'Team round' : 'Solo round'
   return (
-    <section className="tv-center">
-      <p className="tv-eyebrow">
-        Round {r.number} of {state.round_count}
+    <section className="tv-center tv-intro">
+      <p className="intro-stamp">
+        Round {r.number} <small>of {state.round_count}</small>
       </p>
-      <h1 className="display tv-title">{r.title}</h1>
+      <h1 className={`display tv-title intro-title${r.title.length > 18 ? ' long' : ''}`}>
+        {r.title.split(' ').map((w, i) => (
+          <span key={i} style={{ ['--i' as string]: i }}>
+            {w}
+          </span>
+        ))}
+      </h1>
+      <p className={`intro-mode ${r.mode}`}>{badge}</p>
       {r.type === 'final_wager' && r.category && (
-        <p className="tv-sub">
+        <p className="tv-sub intro-line">
           Category: <b className="gold">{r.category}</b>
         </p>
       )}
-      <p className="tv-sub">{blurb}</p>
+      <p className="tv-sub intro-line">{blurb}</p>
       {r.type === 'team_names' ? (
         <TeamNameCards state={state} />
       ) : r.type === 'final_wager' ? (
-        <div className="tv-results center">
+        <div className="tv-results center intro-line">
           {state.teams.map((t) => (
             <span key={t.id} className={`tv-result${r.wagers_in.includes(t.id) ? '' : ' waiting'}`} style={{ ['--c' as string]: t.colour }}>
               <i />
@@ -412,7 +429,7 @@ function RoundIntro({ state }: { state: GameState }) {
         </div>
       ) : (
         <>
-          {r.question_count > 0 && <p className="tv-sub dim">{r.question_count} {r.question_count === 1 ? 'question' : 'questions'}</p>}
+          {r.question_count > 0 && <p className="tv-sub dim intro-line">{r.question_count} {r.question_count === 1 ? 'question' : 'questions'}</p>}
           {jokers.length > 0 && (
             <div className="tv-results center">
               {jokers.map((t) => (
@@ -453,9 +470,43 @@ function hash(s: string): number {
 function QuestionView({ state, now }: { state: GameState; now: () => number }) {
   const q = state.question
   const open = state.phase === 'question_open'
-  const revealed = state.phase === 'reveal'
   const { seconds, fraction } = useRemaining(q, now, open)
+  const optionKind = !!q && isOptionKind(q.kind)
+
+  // The reveal is staged here: a drum roll while the options flicker, then
+  // the answer lands. Arriving straight into a reveal (a refresh) skips it.
+  const [ready, setReady] = useState(state.phase === 'reveal')
+  const [burst, setBurst] = useState(false)
+  const [stamp, setStamp] = useState<{ text: string; tone: 'red' | 'green' } | null>(null)
+  const lastPhase = useRef(state.phase)
+  useEffect(() => {
+    const was = lastPhase.current
+    lastPhase.current = state.phase
+    if (was === state.phase) return
+    if (state.phase === 'question_closed' && was === 'question_open') {
+      setStamp(q && q.answered >= q.expected ? { text: "Everyone's in!", tone: 'green' } : { text: "Time's up!", tone: 'red' })
+      sfx.slam()
+      const id = window.setTimeout(() => setStamp(null), 1500)
+      return () => window.clearTimeout(id)
+    }
+    if (state.phase === 'reveal') {
+      setStamp(null)
+      const land = () => {
+        setReady(true)
+        setBurst(true)
+        sfx.sting()
+      }
+      if (!optionKind) return land()
+      sfx.drumroll(1.15)
+      const id = window.setTimeout(land, 1200)
+      return () => window.clearTimeout(id)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.phase])
+
   if (!q) return null
+  const revealed = state.phase === 'reveal' && ready
+  const suspense = state.phase === 'reveal' && !ready
   const isTeam = state.round?.mode === 'team'
   const total = Math.max(1, ...(q.spread?.map((s) => s.count) ?? [1]))
   const listenOnly = q.audio_cue && open
@@ -487,13 +538,15 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
             ? `${q.answered} of ${q.expected} ${isTeam ? 'teams' : 'players'} in`
             : revealed
               ? q.kind === 'team_names' ? 'The results' : 'The answer'
+              : suspense
+                ? 'And the answer is…'
               : q.kind === 'who_in_room' || q.kind === 'team_names'
                 ? 'The votes are in'
                 : 'Answers are in'}
         </span>
       </header>
 
-      <div className="tv-prompt-row">
+      <div className="tv-prompt-row promptin">
         {q.kind === 'picture_reveal' && q.image && (
           <div className="tv-picture">
             <img src={q.image} alt="" style={pictureStyle} />
@@ -505,18 +558,21 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
         </h1>
         {open && (
           <div className={`tv-clock${seconds <= 5 ? ' urgent' : ''}`} style={{ ['--f' as string]: fraction }}>
-            <span>{seconds}</span>
+            <span key={seconds}>{seconds}</span>
           </div>
         )}
       </div>
+      {open && seconds <= 5 && <div className="tv-danger" aria-hidden="true" />}
+      {stamp && <Stamp text={stamp.text} tone={stamp.tone} />}
+      {burst && <Confetti />}
 
       {isOptionKind(q.kind) && (
         <div className={`tv-options n${q.options.length}`}>
           {q.options.map((opt, i) => {
             const spread = q.spread?.find((s) => s.option === i)
-            const cls = ['tv-option', `o${i}`, revealed ? (q.correct === i ? 'correct' : 'dim') : ''].join(' ')
+            const cls = ['tv-option', `o${i}`, revealed ? (q.correct === i ? 'correct' : 'dim') : suspense ? 'roulette' : ''].join(' ')
             return (
-              <div key={i} className={cls}>
+              <div key={i} className={cls} style={{ ['--i' as string]: i }}>
                 <span className="letter">{LETTERS[i]}</span>
                 <span className="text">{opt}</span>
                 {spread && (
@@ -582,7 +638,7 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
               {q.ranking.map((r, i) => {
                 const t = state.teams.find((x) => x.id === r.team_id)
                 return (
-                  <li key={i} style={{ ['--c' as string]: t?.colour ?? 'var(--line)' }}>
+                  <li key={i} className="pop" style={{ ['--c' as string]: t?.colour ?? 'var(--line)', animationDelay: `${0.3 + i * 0.12}s` }}>
                     <span>{r.name}</span>
                     <em>{fmtValue(r.value)}</em>
                     <b>+{r.points.toLocaleString()}</b>
@@ -608,10 +664,10 @@ function QuestionView({ state, now }: { state: GameState; now: () => number }) {
 
       {revealed && q.results && q.kind !== 'closest_wins' && q.kind !== 'team_names' && (
         <footer className="tv-results">
-          {q.results.map((r) => {
+          {q.results.map((r, i) => {
             const t = state.teams.find((x) => x.id === r.team_id)
             return (
-              <span key={r.team_id} className="tv-result" style={{ ['--c' as string]: t?.colour }}>
+              <span key={r.team_id} className={`tv-result pop${r.points > 0 ? ' won' : ''}`} style={{ ['--c' as string]: t?.colour, animationDelay: `${0.5 + i * 0.18}s` }}>
                 <i />
                 {t?.name}{' '}
                 <b className={r.points < 0 ? 'neg' : ''}>
@@ -642,6 +698,7 @@ function BeeView({ state }: { state: GameState }) {
       </p>
       {bee.stage === 'judged' ? (
         <>
+          {bee.correct && <Confetti count={50} />}
           <h1
             key="word"
             className={`display tv-word ${bee.correct ? 'right' : 'wrong'}`}
@@ -670,6 +727,12 @@ function BeeView({ state }: { state: GameState }) {
   )
 }
 
+const AWARD_GAP_MS = 900
+
+/**
+ * The finale, played in stages: a drum roll, the winners with confetti, the
+ * award cards one at a time, then the final table.
+ */
 function Awards({ state }: { state: GameState }) {
   const winners = state.leaderboard.teams.filter((t) => t.rank === 1)
   const champs = state.leaderboard.players.filter((p) => p.rank === 1 && p.score > 0)
@@ -677,13 +740,41 @@ function Awards({ state }: { state: GameState }) {
     ...(champs.length ? [{ key: 'solo', title: 'Solo champion', name: champs.map((c) => c.name).join(' & '), detail: `${champs[0].score.toLocaleString()} points` }] : []),
     ...(state.awards ?? []),
   ]
+  const [stage, setStage] = useState(0)
+  const n = cards.length
+  useEffect(() => {
+    sfx.drumroll(2.2)
+    const timers = [
+      window.setTimeout(() => {
+        setStage(1)
+        sfx.slam()
+        sfx.fanfare(true)
+      }, 2300),
+      window.setTimeout(() => setStage(2), 5200),
+      ...Array.from({ length: n }, (_, i) => window.setTimeout(() => sfx.lock(), 5200 + i * AWARD_GAP_MS + 150)),
+      window.setTimeout(() => {
+        setStage(3)
+        sfx.fanfare()
+      }, 5200 + n * AWARD_GAP_MS + 400),
+    ]
+    return () => timers.forEach((id) => window.clearTimeout(id))
+    // Once, when the finale arrives: a later change to the cards must not replay it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   return (
-    <section className="tv-awards">
+    <section className={`tv-awards s${stage}`}>
+      {stage >= 1 && <Confetti mode="rain" count={90} />}
       <div className="tv-awards-top">
-        <p className="tv-eyebrow">Friendsmas champions</p>
-        <h1 className="display tv-title gold">{winners.map((w) => w.name).join(' & ') || 'Nobody yet'}</h1>
+        <p className="tv-eyebrow">{stage === 0 ? 'And the Friendsmas champions are…' : 'Friendsmas champions'}</p>
+        {stage === 0 ? (
+          <h1 className="display tv-title await">🥁</h1>
+        ) : (
+          <h1 key="w" className="display tv-title gold winner">
+            {winners.map((w) => w.name).join(' & ') || 'Nobody yet'}
+          </h1>
+        )}
         {winners[0] && (
-          <p className="tv-sub">
+          <p className="tv-sub later">
             {winners[0].score.toLocaleString()} points ·{' '}
             {state.guests
               .filter((g) => winners.some((w) => w.id === g.team_id))
@@ -694,7 +785,7 @@ function Awards({ state }: { state: GameState }) {
       </div>
       <div className="award-grid">
         {cards.map((a, i) => (
-          <article key={a.key} className="award pop" style={{ animationDelay: `${0.4 + i * 0.25}s` }}>
+          <article key={a.key} className="award" style={{ animationDelay: `${(i * AWARD_GAP_MS) / 1000}s` }}>
             <small>{a.title}</small>
             <b>{a.name}</b>
             <span>{a.detail}</span>
