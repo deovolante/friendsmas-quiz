@@ -1,6 +1,10 @@
 {
   "rounds": [
     {
+      "title": "Name your team",
+      "type": "team_names"
+    },
+    {
       "title": "Wait, what?",
       "type": "multiple_choice",
       "mode": "team",
