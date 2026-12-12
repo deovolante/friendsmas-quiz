@@ -1,0 +1,2448 @@
+[
+  {
+    "id": "db8435b8-05e8-487a-a9ce-2cee9236bd4a",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8de46484-e251-49bb-8ba8-4ed1942cb6c2",
+    "seq": 17,
+    "prompt": "Name this meme.",
+    "payload": {
+      "image": "/images/meme-harold.jpg",
+      "options": [
+        "Scumbag Steve",
+        "Good Guy Greg",
+        "Hide the Pain Harold",
+        "Bad Luck Brian"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:06:53.601736+00:00"
+  },
+  {
+    "id": "a421beda-30b4-4ae4-bb87-7262881dfe87",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "7e1db276-b4b3-4aad-9b7c-bba0f0aca20a",
+    "seq": 18,
+    "prompt": "What is 17 × 23?",
+    "payload": {},
+    "correct": 391,
+    "time_limit": 40,
+    "host_notes": null,
+    "status": "pending",
+    "voided": false,
+    "opened_at": null
+  },
+  {
+    "id": "11088f8a-2d8a-4544-b247-0053e9e60a1b",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "7e1db276-b4b3-4aad-9b7c-bba0f0aca20a",
+    "seq": 19,
+    "prompt": "At 70 beats a minute, how many times does a heart beat in a day?",
+    "payload": {
+      "unit": "beats"
+    },
+    "correct": 100800,
+    "time_limit": 45,
+    "host_notes": null,
+    "status": "pending",
+    "voided": false,
+    "opened_at": null
+  },
+  {
+    "id": "a5ea338d-b1a4-475f-948d-cc082df003e5",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "7e1db276-b4b3-4aad-9b7c-bba0f0aca20a",
+    "seq": 20,
+    "prompt": "By how many points did the Seahawks win the last Super Bowl?",
+    "payload": {
+      "unit": "points"
+    },
+    "correct": 16,
+    "time_limit": 40,
+    "host_notes": "Seahawks 29, Patriots 13. February 2026.",
+    "status": "pending",
+    "voided": false,
+    "opened_at": null
+  },
+  {
+    "id": "4443e298-1fbf-43cd-9c59-543cc48873e3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "7e1db276-b4b3-4aad-9b7c-bba0f0aca20a",
+    "seq": 21,
+    "prompt": "How tall is the Burj Khalifa, in metres?",
+    "payload": {
+      "unit": "m"
+    },
+    "correct": 828,
+    "time_limit": 40,
+    "host_notes": null,
+    "status": "pending",
+    "voided": false,
+    "opened_at": null
+  },
+  {
+    "id": "cd781a01-035d-4b6a-8465-625aece30d10",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "7e1db276-b4b3-4aad-9b7c-bba0f0aca20a",
+    "seq": 22,
+    "prompt": "How many bones does a shark have?",
+    "payload": {
+      "unit": "bones"
+    },
+    "correct": 0,
+    "time_limit": 30,
+    "host_notes": "None. The whole skeleton is cartilage.",
+    "status": "pending",
+    "voided": false,
+    "opened_at": null
+  },
+  {
+    "id": "f51f27ff-9f20-4f61-8d94-77de8e27bc00",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "324d8076-0cac-46be-8ee0-b626cc552189",
+    "seq": 7,
+    "prompt": "Who will be late to their own wedding?",
+    "payload": {},
+    "correct": [
+      "64e5fb27-5bc1-47d1-b7b9-dcdda77a914c"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": true,
+    "opened_at": "2026-12-05T05:59:24.166198+00:00"
+  },
+  {
+    "id": "443e0621-7e58-4fdf-b859-4d835c113ccd",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "cab20ad6-dd29-465d-9c42-a24b695b3a9c",
+    "seq": 2,
+    "prompt": "What shape is wombat poo?",
+    "payload": {
+      "options": [
+        "Spheres",
+        "Pyramids",
+        "Cubes",
+        "Spirals"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T05:58:12.873232+00:00"
+  },
+  {
+    "id": "5ab55dfc-1d38-4761-b1c9-eaa1f027c553",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "cab20ad6-dd29-465d-9c42-a24b695b3a9c",
+    "seq": 3,
+    "prompt": "What is Scotland's national animal?",
+    "payload": {
+      "options": [
+        "The unicorn",
+        "The stag",
+        "The Highland cow",
+        "The golden eagle"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T05:58:45.567174+00:00"
+  },
+  {
+    "id": "829050b9-a434-4f94-813b-8871658e0a35",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "cab20ad6-dd29-465d-9c42-a24b695b3a9c",
+    "seq": 4,
+    "prompt": "Nintendo was founded in 1889. What did it sell?",
+    "payload": {
+      "options": [
+        "Toy soldiers",
+        "Fireworks",
+        "Sake",
+        "Playing cards"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:13.404398+00:00"
+  },
+  {
+    "id": "2cc0c6b1-8051-40b6-8083-dfdab822b341",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "cab20ad6-dd29-465d-9c42-a24b695b3a9c",
+    "seq": 6,
+    "prompt": "Which of these was invented in Australia?",
+    "payload": {
+      "options": [
+        "The zipper",
+        "The microwave",
+        "The goon bag",
+        "The ballpoint pen"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Cask wine, Thomas Angove, South Australia, 1965.",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:17.925283+00:00"
+  },
+  {
+    "id": "b551214b-4bbc-4cae-b5f0-feeb4367b282",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "324d8076-0cac-46be-8ee0-b626cc552189",
+    "seq": 9,
+    "prompt": "Who is the worst housemate in this room?",
+    "payload": {},
+    "correct": null,
+    "time_limit": 25,
+    "host_notes": "Four share houses in the room. Ask Ben and Damo to comment.",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:44.499589+00:00"
+  },
+  {
+    "id": "34cbd25e-fe2e-45a8-9c17-b82aafec7681",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "324d8076-0cac-46be-8ee0-b626cc552189",
+    "seq": 8,
+    "prompt": "Who is taking this quiz far too seriously?",
+    "payload": {},
+    "correct": null,
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:43.372796+00:00"
+  },
+  {
+    "id": "923fee89-7745-4e39-8aac-05c194ba15fb",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "324d8076-0cac-46be-8ee0-b626cc552189",
+    "seq": 10,
+    "prompt": "Who is most likely to be asleep on the couch by 10pm?",
+    "payload": {},
+    "correct": null,
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:45.66651+00:00"
+  },
+  {
+    "id": "51ec25c5-a1c6-4386-a51e-230151bec9a7",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "324d8076-0cac-46be-8ee0-b626cc552189",
+    "seq": 11,
+    "prompt": "Who would die first in a zombie apocalypse?",
+    "payload": {},
+    "correct": null,
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:47.188422+00:00"
+  },
+  {
+    "id": "644d5ae8-a08a-44fa-b1a9-b7688f2b30ab",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "e8985810-8f79-4645-ab14-9e7dd87658ea",
+    "seq": 15,
+    "prompt": "What is this dog saying?",
+    "payload": {
+      "image": "/images/meme-fine.jpg",
+      "options": [
+        "\"Send help\"",
+        "\"Not my problem\"",
+        "\"I should go\"",
+        "\"This is fine\""
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:00:40.707113+00:00"
+  },
+  {
+    "id": "b5d33b5b-a145-4ef5-adc4-594dc5eec8e1",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "e8985810-8f79-4645-ab14-9e7dd87658ea",
+    "seq": 12,
+    "prompt": "Name this meme.",
+    "payload": {
+      "image": "/images/meme-boyfriend.jpg",
+      "options": [
+        "Bad Luck Brian",
+        "Distracted Boyfriend",
+        "Overly Attached Girlfriend",
+        "Disaster Girl"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:51.582093+00:00"
+  },
+  {
+    "id": "51938a95-77ef-4c88-859b-6f7ea25f09a3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "e8985810-8f79-4645-ab14-9e7dd87658ea",
+    "seq": 13,
+    "prompt": "What breed is this dog?",
+    "payload": {
+      "image": "/images/meme-doge.jpg",
+      "options": [
+        "Akita",
+        "Corgi",
+        "Shiba Inu",
+        "Dingo"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Doge. Her name was Kabosu.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:00:18.838028+00:00"
+  },
+  {
+    "id": "8195598b-26ba-4d96-a57e-d088e7bb1afd",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "e8985810-8f79-4645-ab14-9e7dd87658ea",
+    "seq": 14,
+    "prompt": "What is the cat's name?",
+    "payload": {
+      "image": "/images/meme-cat.jpg",
+      "options": [
+        "Tardar Sauce",
+        "Smudge",
+        "Kabosu",
+        "Lil Bub"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "Tardar Sauce is Grumpy Cat and Kabosu is Doge.",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:00:37.929008+00:00"
+  },
+  {
+    "id": "784cfa53-cb4b-4ff7-bf2c-05a1ee616c79",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "e8985810-8f79-4645-ab14-9e7dd87658ea",
+    "seq": 16,
+    "prompt": "Name this meme.",
+    "payload": {
+      "image": "/images/meme-harold.jpg",
+      "options": [
+        "Scumbag Steve",
+        "Good Guy Greg",
+        "Hide the Pain Harold",
+        "Bad Luck Brian"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:00:42.050447+00:00"
+  },
+  {
+    "id": "61b88af5-20d8-4af0-a3d5-2b44a7c3b7d3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "e8985810-8f79-4645-ab14-9e7dd87658ea",
+    "seq": 17,
+    "prompt": "What is this kid holding in his fist?",
+    "payload": {
+      "image": "/images/meme-success.jpg",
+      "options": [
+        "Sand",
+        "Nothing",
+        "A chip",
+        "A crayon"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "Success Kid. He was at the beach and about to eat it.",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:00:43.436842+00:00"
+  },
+  {
+    "id": "30441b7b-60bf-4b33-bb29-5a2d299720f1",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "seq": 28,
+    "prompt": "Which kids' show is this the theme from?",
+    "payload": {
+      "options": [
+        "Lift Off",
+        "Ship to Shore",
+        "Blinky Bill",
+        "Round the Twist"
+      ],
+      "audio_cue": true
+    },
+    "correct": 3,
+    "time_limit": 25,
+    "host_notes": "PLAY: Round the Twist theme. First 15 seconds. https://www.youtube.com/results?search_query=Round+the+Twist+theme+song",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:02:06.701443+00:00"
+  },
+  {
+    "id": "c388a044-880e-4a53-a0c9-66807552e79a",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "seq": 23,
+    "prompt": "Name this track.",
+    "payload": {
+      "options": [
+        "Sandstorm",
+        "Kernkraft 400",
+        "Better Off Alone",
+        "Blue (Da Ba Dee)"
+      ],
+      "audio_cue": true
+    },
+    "correct": 0,
+    "time_limit": 25,
+    "host_notes": "PLAY: Sandstorm by Darude. Start at the main riff, about 15 seconds. https://www.youtube.com/results?search_query=Darude+Sandstorm+official",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:00:55.124037+00:00"
+  },
+  {
+    "id": "15a323f0-8094-4f25-a08a-2be2b31297d4",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "seq": 24,
+    "prompt": "Who is this?",
+    "payload": {
+      "options": [
+        "T-Pain",
+        "Flo Rida",
+        "Soulja Boy",
+        "Chamillionaire"
+      ],
+      "audio_cue": true
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "PLAY: Crank That (Soulja Boy) by Soulja Boy Tell 'Em. Intro, first 15 seconds. https://www.youtube.com/results?search_query=Soulja+Boy+Crank+That+official",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:01:10.424639+00:00"
+  },
+  {
+    "id": "6aaef529-0570-44b4-8692-6028167d218e",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "seq": 25,
+    "prompt": "Who is the letter in this song written to?",
+    "payload": {
+      "options": [
+        "Joe",
+        "Dan",
+        "Roger",
+        "Stella"
+      ],
+      "audio_cue": true
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "PLAY: How to Make Gravy by Paul Kelly. Opening 20 seconds. Joe is the one writing, from prison. https://www.youtube.com/results?search_query=Paul+Kelly+How+to+Make+Gravy",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:02:01.159044+00:00"
+  },
+  {
+    "id": "2909b608-0039-4ebe-bade-d3709c27eb6d",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "seq": 27,
+    "prompt": "Who sings the female verse on this track?",
+    "payload": {
+      "options": [
+        "Sia",
+        "Lorde",
+        "Missy Higgins",
+        "Kimbra"
+      ],
+      "audio_cue": true
+    },
+    "correct": 3,
+    "time_limit": 25,
+    "host_notes": "PLAY: Somebody That I Used to Know by Gotye. First verse only. Stop before she comes in. https://www.youtube.com/results?search_query=Gotye+Somebody+That+I+Used+to+Know+official",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:02:04.837955+00:00"
+  },
+  {
+    "id": "b92c96ec-c13f-40c6-b7a4-addd67e0b892",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "2c732fa7-201f-4e4a-8f6a-ea309ac083be",
+    "seq": 3,
+    "prompt": "What shape is wombat poo?",
+    "payload": {
+      "options": [
+        "Spheres",
+        "Pyramids",
+        "Cubes",
+        "Spirals"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T09:58:37.769621+00:00"
+  },
+  {
+    "id": "18ae2bd7-f87d-4f77-97c8-aeede91d413e",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "2c732fa7-201f-4e4a-8f6a-ea309ac083be",
+    "seq": 4,
+    "prompt": "What is Scotland's national animal?",
+    "payload": {
+      "options": [
+        "The unicorn",
+        "The stag",
+        "The Highland cow",
+        "The golden eagle"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T09:59:02.810523+00:00"
+  },
+  {
+    "id": "0e23b3a2-a65b-4e27-a1aa-b70f1a3ec46c",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 51,
+    "prompt": "A nurse counts 18 beats in 15 seconds. What's the heart rate?",
+    "payload": {
+      "options": [
+        "54",
+        "64",
+        "90",
+        "72"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 30,
+    "host_notes": "Kim, this is the only maths you do at work. 18 × 4.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:12:31.900363+00:00"
+  },
+  {
+    "id": "a0c7b110-c970-4ea9-aa56-e8c9ea459f3d",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "seq": 43,
+    "prompt": "In ACOTAR, Rhysand is High Lord of which court?",
+    "payload": {
+      "options": [
+        "Spring",
+        "Autumn",
+        "Dawn",
+        "Night"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:10:04.15682+00:00"
+  },
+  {
+    "id": "d15f295f-c2c3-4fc0-a2b7-cf1fe5a55db1",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "seq": 44,
+    "prompt": "What do ACOTAR fans call Rhysand, Cassian and Azriel?",
+    "payload": {
+      "options": [
+        "The Night Boys",
+        "The Bat Boys",
+        "The Wing Men",
+        "The Shadow Lords"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:10:15.561202+00:00"
+  },
+  {
+    "id": "7cedb150-281a-439b-a5c6-94566ede1eb0",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "seq": 29,
+    "prompt": "This singer came second on Australian Idol. Who beat him?",
+    "payload": {
+      "options": [
+        "Anthony Callea",
+        "Guy Sebastian",
+        "Cosima De Vito",
+        "Casey Donovan"
+      ],
+      "audio_cue": true
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "PLAY: What About Me by Shannon Noll. Chorus, about 15 seconds. First season, 2003. https://www.youtube.com/results?search_query=Shannon+Noll+What+About+Me",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:02:09.490991+00:00"
+  },
+  {
+    "id": "9c2f9631-df43-4c88-97a4-143089d0333e",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 50,
+    "prompt": "How many of each animal did Moses take on the ark?",
+    "payload": {
+      "options": [
+        "None",
+        "1",
+        "2",
+        "7"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "It was Noah.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:12:22.063929+00:00"
+  },
+  {
+    "id": "7cbd960b-59d5-4986-893a-f913767e783c",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 30,
+    "prompt": "L3Harris is headquartered in Melbourne. In which country?",
+    "payload": {
+      "options": [
+        "Australia",
+        "USA",
+        "UK",
+        "Canada"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "Melbourne, Florida. Emma and Bec should know this.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:06:11.917427+00:00"
+  },
+  {
+    "id": "964c1124-bfbd-4012-a48a-c103f449c8b3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 31,
+    "prompt": "What did the three L's in \"L3\" originally stand for?",
+    "payload": {
+      "options": [
+        "Land, Launch, Logistics",
+        "Level 3 clearance",
+        "Lanza, LaPenta, Lehman",
+        "Lockheed's third division"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "Founders Frank Lanza and Robert LaPenta, plus their backer Lehman Brothers. Merged with Harris in 2019.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:06:19.561415+00:00"
+  },
+  {
+    "id": "31eb219c-c885-48f1-981b-9ffbfc812c4e",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 32,
+    "prompt": "Who founded BYD?",
+    "payload": {
+      "options": [
+        "Li Shufu",
+        "William Li",
+        "He Xiaopeng",
+        "Wang Chuanfu"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": "Nick and Ben. He started it in 1995 making phone batteries. The others founded Geely, NIO and XPeng.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:06:51.258982+00:00"
+  },
+  {
+    "id": "a761dbfe-b284-43a1-a564-b788298a530f",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 33,
+    "prompt": "On a film set, what is the \"Abby Singer\"?",
+    "payload": {
+      "options": [
+        "First shot of the day",
+        "Second-last shot of the day",
+        "A reshoot",
+        "The last shot of the day"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:07:00.72968+00:00"
+  },
+  {
+    "id": "36a03f53-65ca-44a0-9f11-281aeeb62af2",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 34,
+    "prompt": "Which Australian architect's motto is \"touch the earth lightly\"?",
+    "payload": {
+      "options": [
+        "Glenn Murcutt",
+        "Harry Seidler",
+        "Robin Gibson",
+        "Peter Stutchbury"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "Damo. Pritzker Prize 2002, still the only Australian winner. Works alone and draws by hand.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:07:10.892007+00:00"
+  },
+  {
+    "id": "180ee57e-bb20-45a7-8839-453868c5f9df",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 35,
+    "prompt": "Which bridge famously shook itself apart in the wind in 1940?",
+    "payload": {
+      "options": [
+        "Tay Bridge",
+        "West Gate Bridge",
+        "Tacoma Narrows",
+        "Silver Bridge"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Conor. Brisbane's Story Bridge opened the same year and is still standing.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:07:19.299623+00:00"
+  },
+  {
+    "id": "c516be1a-a8ac-49d3-bca4-02358f5a1dc3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 36,
+    "prompt": "Which US law tightened auditing rules after the Enron collapse?",
+    "payload": {
+      "options": [
+        "Dodd-Frank",
+        "Sarbanes-Oxley",
+        "Glass-Steagall",
+        "Basel III"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "Sheela.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:07:25.58144+00:00"
+  },
+  {
+    "id": "1724a050-77d5-42a2-a0c4-c587db722e6c",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 37,
+    "prompt": "In insurance, what is subrogation?",
+    "payload": {
+      "options": [
+        "Insuring another insurer",
+        "Cancelling a policy early",
+        "Splitting a claim between insurers",
+        "Recovering costs from the at-fault party"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 25,
+    "host_notes": "Faraaz.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:07:40.390195+00:00"
+  },
+  {
+    "id": "36879421-e1b9-4fd0-ae09-365bb150ec7b",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "seq": 38,
+    "prompt": "On a medication chart, what does \"PRN\" mean?",
+    "payload": {
+      "options": [
+        "Before meals",
+        "Every night",
+        "As needed",
+        "By mouth"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Kim and Rachel. Latin: pro re nata.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:07:46.138399+00:00"
+  },
+  {
+    "id": "917d7dd3-c295-47b5-af4e-159b77356218",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "seq": 40,
+    "prompt": "Who won the Super Bowl in February 2026?",
+    "payload": {
+      "options": [
+        "Patriots",
+        "Chiefs",
+        "Eagles",
+        "Seahawks"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": "Seahawks 29, Patriots 13.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:09:18.770941+00:00"
+  },
+  {
+    "id": "8281e62a-8af3-4901-8e51-ff960206c4e8",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "seq": 41,
+    "prompt": "In Catan, how many cards can you hold when a 7 is rolled without discarding?",
+    "payload": {
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "More than seven and you discard half, rounded down.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:09:36.563053+00:00"
+  },
+  {
+    "id": "288c0472-6035-43d8-973f-c9990553ede0",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "seq": 42,
+    "prompt": "In Catan, can a development card ever be used on the turn you buy it?",
+    "payload": {
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "One exception: a victory point card that takes you to 10 points is revealed straight away to win.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:09:41.446055+00:00"
+  },
+  {
+    "id": "7c2da871-ffd9-4366-a1b9-0ffa29442702",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "seq": 45,
+    "prompt": "Fifty Shades of Grey began as fan fiction of what?",
+    "payload": {
+      "options": [
+        "Harry Potter",
+        "The Vampire Diaries",
+        "Twilight",
+        "The Hunger Games"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:10:41.696504+00:00"
+  },
+  {
+    "id": "52b85c0d-4d2d-4f42-b09d-c2575616e3a4",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 52,
+    "prompt": "What is ½ + ⅓?",
+    "payload": {
+      "options": [
+        "⅖",
+        "⅙",
+        "⅚",
+        "⅔"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 30,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:12:46.362153+00:00"
+  },
+  {
+    "id": "6efdb830-8520-42d6-916a-96cdf4b6e779",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 48,
+    "prompt": "You overtake second place in a race. What position are you in?",
+    "payload": {
+      "options": [
+        "First",
+        "Third",
+        "Second",
+        "Depends"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:11:15.14486+00:00"
+  },
+  {
+    "id": "f7e202c2-60ed-4886-8626-306d975c2c4c",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 47,
+    "prompt": "How many months have 28 days?",
+    "payload": {
+      "options": [
+        "1",
+        "2",
+        "11",
+        "12"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": "All of them.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:11:09.322479+00:00"
+  },
+  {
+    "id": "384bdd8e-5abe-4143-9468-a2820ad5a5d8",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 49,
+    "prompt": "What is 30 divided by ½, plus 10?",
+    "payload": {
+      "options": [
+        "25",
+        "70",
+        "40",
+        "20"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "Dividing by a half doubles it: 60, plus 10.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:11:19.377477+00:00"
+  },
+  {
+    "id": "880fe0b0-42bb-4016-b7d6-b2a3da2a9884",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "2c732fa7-201f-4e4a-8f6a-ea309ac083be",
+    "seq": 6,
+    "prompt": "PM Harold Holt drowned in 1967. What did Melbourne name after him?",
+    "payload": {
+      "options": [
+        "A beach",
+        "A swimming pool",
+        "A lifeboat",
+        "A pier"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 25,
+    "host_notes": "The Harold Holt Memorial Swimming Centre. Really.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:00:10.34918+00:00"
+  },
+  {
+    "id": "36cdc665-b6ad-4701-837d-e3b9c012d223",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "2c732fa7-201f-4e4a-8f6a-ea309ac083be",
+    "seq": 7,
+    "prompt": "Which of these was invented in Australia?",
+    "payload": {
+      "options": [
+        "The zipper",
+        "The microwave",
+        "The goon bag",
+        "The ballpoint pen"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Cask wine, Thomas Angove, South Australia, 1965.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:00:54.364208+00:00"
+  },
+  {
+    "id": "5fbf1650-f810-43b1-aaa8-b0c102b1bea2",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "cab20ad6-dd29-465d-9c42-a24b695b3a9c",
+    "seq": 5,
+    "prompt": "PM Harold Holt drowned in 1967. What did Melbourne name after him?",
+    "payload": {
+      "options": [
+        "A beach",
+        "A swimming pool",
+        "A lifeboat",
+        "A pier"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 25,
+    "host_notes": "The Harold Holt Memorial Swimming Centre. Really.",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T05:59:15.917731+00:00"
+  },
+  {
+    "id": "2f4ec577-d08a-4edc-9a1c-17d39b2a074e",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8de46484-e251-49bb-8ba8-4ed1942cb6c2",
+    "seq": 18,
+    "prompt": "What is this kid holding in his fist?",
+    "payload": {
+      "image": "/images/meme-success.jpg",
+      "options": [
+        "Sand",
+        "Nothing",
+        "A chip",
+        "A crayon"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "Success Kid. He was at the beach and about to eat it.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:07:13.163292+00:00"
+  },
+  {
+    "id": "10cc13d0-b223-4959-9640-e1d23db03ec3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 53,
+    "prompt": "A lily pad patch doubles daily and fills the pond on day 48. When was it half full?",
+    "payload": {
+      "options": [
+        "Day 24",
+        "Day 47",
+        "Day 12",
+        "Day 46"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:12:51.36084+00:00"
+  },
+  {
+    "id": "fa30bd3d-dd25-4f06-9364-aa8b168824f7",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "da8a4903-7bf5-4f8a-8e17-17b8746d452a",
+    "seq": 11,
+    "prompt": "Who is most likely to be asleep on the couch by 10pm?",
+    "payload": {},
+    "correct": [
+      "c1355cc5-20ae-494a-849d-db5fd4e1fa1b"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:03:52.560282+00:00"
+  },
+  {
+    "id": "383e4c6d-461c-4b0c-93e9-c6342f35b38e",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "da8a4903-7bf5-4f8a-8e17-17b8746d452a",
+    "seq": 8,
+    "prompt": "Who will be late to their own wedding?",
+    "payload": {},
+    "correct": [
+      "2be4d0eb-4fc8-4a90-a5e4-ecbd38ee8baa"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:01:55.399569+00:00"
+  },
+  {
+    "id": "4dfe03a7-778a-4882-b677-a285ff2c7a49",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "f9b8d5e1-fe72-4876-8530-418af7a1ad5d",
+    "seq": 54,
+    "prompt": "Who will be the last one standing tonight?",
+    "payload": {},
+    "correct": [],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:13:03.049951+00:00"
+  },
+  {
+    "id": "024aeec6-74b5-43f0-b622-759de6959242",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "f9b8d5e1-fe72-4876-8530-418af7a1ad5d",
+    "seq": 55,
+    "prompt": "Who sends the most \"just circling back\" emails?",
+    "payload": {},
+    "correct": [],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:13:11.142677+00:00"
+  },
+  {
+    "id": "5e3f8a75-9116-4cd4-913b-c41acb8bb193",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "da8a4903-7bf5-4f8a-8e17-17b8746d452a",
+    "seq": 9,
+    "prompt": "Who is taking this quiz far too seriously?",
+    "payload": {},
+    "correct": [
+      "7a98c596-3798-436c-adc9-394569626572"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:02:32.025057+00:00"
+  },
+  {
+    "id": "11c8c0b3-7101-487d-b1b4-2c97a318001e",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "da8a4903-7bf5-4f8a-8e17-17b8746d452a",
+    "seq": 12,
+    "prompt": "Who would die first in a zombie apocalypse?",
+    "payload": {},
+    "correct": [
+      "b4b8dc0c-5bf5-4905-a849-2a41d937f08c"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:04:22.686026+00:00"
+  },
+  {
+    "id": "66928b8b-7f3b-4dfd-a599-22fc6bbb3a83",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "f9b8d5e1-fe72-4876-8530-418af7a1ad5d",
+    "seq": 56,
+    "prompt": "Who would move back to Biloela tomorrow if they could?",
+    "payload": {},
+    "correct": [],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:13:15.601659+00:00"
+  },
+  {
+    "id": "5b80c272-cb0b-4fc6-8e6d-42a88430a11f",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8de46484-e251-49bb-8ba8-4ed1942cb6c2",
+    "seq": 13,
+    "prompt": "Name this meme.",
+    "payload": {
+      "image": "/images/meme-boyfriend.jpg",
+      "options": [
+        "Bad Luck Brian",
+        "Distracted Boyfriend",
+        "Overly Attached Girlfriend",
+        "Disaster Girl"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:05:18.628928+00:00"
+  },
+  {
+    "id": "60ff5f2b-a81e-4b2a-8b1b-64e9dda99fd0",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "f9b8d5e1-fe72-4876-8530-418af7a1ad5d",
+    "seq": 57,
+    "prompt": "Who has dropped a needle on their own shoe five times?",
+    "payload": {},
+    "correct": [],
+    "time_limit": 25,
+    "host_notes": "It's Kim. Rachel, you're cleared.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:13:19.75815+00:00"
+  },
+  {
+    "id": "82668eb1-c443-4a1c-be9f-ae86117f4fec",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "da8a4903-7bf5-4f8a-8e17-17b8746d452a",
+    "seq": 10,
+    "prompt": "Who is the worst housemate in this room?",
+    "payload": {},
+    "correct": [
+      "c1355cc5-20ae-494a-849d-db5fd4e1fa1b"
+    ],
+    "time_limit": 25,
+    "host_notes": "Four share houses in the room. Ask Ben and Damo to comment.",
+    "status": "closed",
+    "voided": true,
+    "opened_at": "2026-12-05T10:02:55.927511+00:00"
+  },
+  {
+    "id": "f6453934-b7a3-45db-9813-8de54038a043",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "f9b8d5e1-fe72-4876-8530-418af7a1ad5d",
+    "seq": 58,
+    "prompt": "Who kept emptying Ben's water bottle at Nick and Kim's wedding?",
+    "payload": {},
+    "correct": [],
+    "time_limit": 25,
+    "host_notes": "Confession time: it was us.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:13:27.560595+00:00"
+  },
+  {
+    "id": "040466e8-a2e4-47d6-8f73-28cdb8728c93",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "93a934f9-866e-491f-84cc-f82bc56fa7d3",
+    "seq": 59,
+    "prompt": "Which Sydney Harbour island was once officially renamed Biloela?",
+    "payload": {
+      "options": [
+        "Goat Island",
+        "Shark Island",
+        "Cockatoo Island",
+        "Fort Denison"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 30,
+    "host_notes": "Renamed in 1871 to shake off its convict past. Biloela means cockatoo.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:13:39.281094+00:00"
+  },
+  {
+    "id": "99d65b69-b0f3-456d-a043-a3fe3017e2be",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8de46484-e251-49bb-8ba8-4ed1942cb6c2",
+    "seq": 14,
+    "prompt": "What breed is this dog?",
+    "payload": {
+      "image": "/images/meme-doge.jpg",
+      "options": [
+        "Akita",
+        "Corgi",
+        "Shiba Inu",
+        "Dingo"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Doge. Her name was Kabosu.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:05:42.012289+00:00"
+  },
+  {
+    "id": "f3f0b987-226f-4a41-9c52-d4aaecf72586",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8de46484-e251-49bb-8ba8-4ed1942cb6c2",
+    "seq": 15,
+    "prompt": "What is the cat's name?",
+    "payload": {
+      "image": "/images/meme-cat.jpg",
+      "options": [
+        "Tardar Sauce",
+        "Smudge",
+        "Kabosu",
+        "Lil Bub"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "Tardar Sauce is Grumpy Cat and Kabosu is Doge.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:06:04.317447+00:00"
+  },
+  {
+    "id": "e7991906-78be-4dea-a91e-589d3b885a02",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8de46484-e251-49bb-8ba8-4ed1942cb6c2",
+    "seq": 16,
+    "prompt": "What is this dog saying?",
+    "payload": {
+      "image": "/images/meme-fine.jpg",
+      "options": [
+        "\"Send help\"",
+        "\"Not my problem\"",
+        "\"I should go\"",
+        "\"This is fine\""
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:06:32.427507+00:00"
+  },
+  {
+    "id": "bc0bfa9f-e2c3-437f-828b-70b8179f6d61",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "a85aa1ac-b4d8-44d0-9bf4-f0b88bc59405",
+    "seq": 19,
+    "prompt": "What is 17 × 23?",
+    "payload": {},
+    "correct": 391,
+    "time_limit": 40,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:08:20.438363+00:00"
+  },
+  {
+    "id": "420e97be-b3ee-436e-80ec-1a5dfe9abcd6",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "a85aa1ac-b4d8-44d0-9bf4-f0b88bc59405",
+    "seq": 20,
+    "prompt": "At 70 beats a minute, how many times does a heart beat in a day?",
+    "payload": {
+      "unit": "beats"
+    },
+    "correct": 100800,
+    "time_limit": 45,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:09:10.667856+00:00"
+  },
+  {
+    "id": "7041dfe0-5390-463c-9558-b5d7ac1f5f69",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "a85aa1ac-b4d8-44d0-9bf4-f0b88bc59405",
+    "seq": 21,
+    "prompt": "By how many points did the Seahawks win the last Super Bowl?",
+    "payload": {
+      "unit": "points"
+    },
+    "correct": 16,
+    "time_limit": 40,
+    "host_notes": "Seahawks 29, Patriots 13. February 2026.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:10:53.562435+00:00"
+  },
+  {
+    "id": "169cbf3e-c252-4122-a651-80ceb9c9f747",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "a85aa1ac-b4d8-44d0-9bf4-f0b88bc59405",
+    "seq": 22,
+    "prompt": "How tall is the Burj Khalifa, in metres?",
+    "payload": {
+      "unit": "m"
+    },
+    "correct": 828,
+    "time_limit": 40,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:11:49.393729+00:00"
+  },
+  {
+    "id": "b1151a1d-159b-4631-b73b-8c8f6bd0dc0e",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "a85aa1ac-b4d8-44d0-9bf4-f0b88bc59405",
+    "seq": 23,
+    "prompt": "How many bones does a shark have?",
+    "payload": {
+      "unit": "bones"
+    },
+    "correct": 0,
+    "time_limit": 30,
+    "host_notes": "None. The whole skeleton is cartilage. ••• MUSIC ROUND IS NEXT. First clip: Sandstorm by Darude, from the main riff https://www.youtube.com/results?search_query=Darude+Sandstorm+official",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:12:39.031726+00:00"
+  },
+  {
+    "id": "b9cffcbd-cbf9-4485-aa2e-6f18d813237d",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "seq": 24,
+    "prompt": "Name this track.",
+    "payload": {
+      "options": [
+        "Sandstorm",
+        "Kernkraft 400",
+        "Better Off Alone",
+        "Blue (Da Ba Dee)"
+      ],
+      "audio_cue": true
+    },
+    "correct": 0,
+    "time_limit": 25,
+    "host_notes": "PLAY NOW: Sandstorm by Darude. Start at the main riff, about 15 seconds. https://www.youtube.com/results?search_query=Darude+Sandstorm+official ••• NEXT UP: Crank That by Soulja Boy, intro https://www.youtube.com/results?search_query=Soulja+Boy+Crank+That+official",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:14:06.764453+00:00"
+  },
+  {
+    "id": "9b58463b-3751-4fa2-a404-2106f157a824",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "seq": 25,
+    "prompt": "Who is this?",
+    "payload": {
+      "options": [
+        "T-Pain",
+        "Flo Rida",
+        "Soulja Boy",
+        "Chamillionaire"
+      ],
+      "audio_cue": true
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "PLAY NOW: Crank That (Soulja Boy) by Soulja Boy Tell 'Em. Intro, first 15 seconds. https://www.youtube.com/results?search_query=Soulja+Boy+Crank+That+official ••• NEXT UP: How to Make Gravy by Paul Kelly, opening https://www.youtube.com/results?search_query=Paul+Kelly+How+to+Make+Gravy",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:14:45.310331+00:00"
+  },
+  {
+    "id": "68fb04c9-d6e8-4dcf-96ff-c10ab57551b1",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "seq": 26,
+    "prompt": "Who is the letter in this song written to?",
+    "payload": {
+      "options": [
+        "Joe",
+        "Dan",
+        "Roger",
+        "Stella"
+      ],
+      "audio_cue": true
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "PLAY NOW: How to Make Gravy by Paul Kelly. Opening 20 seconds. Joe is the one writing, from prison. https://www.youtube.com/results?search_query=Paul+Kelly+How+to+Make+Gravy ••• NEXT UP: Untouched by The Veronicas, string intro https://www.youtube.com/results?search_query=The+Veronicas+Untouched+official",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:15:03.148575+00:00"
+  },
+  {
+    "id": "0b5d2e8c-9ea6-4a04-8944-ab04afb94469",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "seq": 27,
+    "prompt": "Name this Veronicas song.",
+    "payload": {
+      "options": [
+        "4ever",
+        "Hook Me Up",
+        "Untouched",
+        "Everything I'm Not"
+      ],
+      "audio_cue": true
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "PLAY NOW: Untouched by The Veronicas. String intro, first 15 seconds. https://www.youtube.com/results?search_query=The+Veronicas+Untouched+official ••• NEXT UP: Somebody That I Used to Know by Gotye, first verse only https://www.youtube.com/results?search_query=Gotye+Somebody+That+I+Used+to+Know+official",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:15:48.187772+00:00"
+  },
+  {
+    "id": "828ed7c1-4197-4551-84af-6230f0059ea7",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "seq": 28,
+    "prompt": "Who sings the female verse on this track?",
+    "payload": {
+      "options": [
+        "Sia",
+        "Lorde",
+        "Missy Higgins",
+        "Kimbra"
+      ],
+      "audio_cue": true
+    },
+    "correct": 3,
+    "time_limit": 25,
+    "host_notes": "PLAY NOW: Somebody That I Used to Know by Gotye. First verse only. Stop before she comes in. https://www.youtube.com/results?search_query=Gotye+Somebody+That+I+Used+to+Know+official ••• NEXT UP: Round the Twist theme, first 15 seconds https://www.youtube.com/results?search_query=Round+the+Twist+theme+song",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:16:21.735635+00:00"
+  },
+  {
+    "id": "4ad9595c-fa34-46c6-b795-38ddefefa7fd",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "seq": 29,
+    "prompt": "Which kids' show is this the theme from?",
+    "payload": {
+      "options": [
+        "Lift Off",
+        "Ship to Shore",
+        "Blinky Bill",
+        "Round the Twist"
+      ],
+      "audio_cue": true
+    },
+    "correct": 3,
+    "time_limit": 25,
+    "host_notes": "PLAY NOW: Round the Twist theme. First 15 seconds. https://www.youtube.com/results?search_query=Round+the+Twist+theme+song ••• NEXT UP: What About Me by Shannon Noll, chorus https://www.youtube.com/results?search_query=Shannon+Noll+What+About+Me",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:16:50.455854+00:00"
+  },
+  {
+    "id": "079cca42-3a5d-4cd0-bc2a-261fa496ed37",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "seq": 30,
+    "prompt": "This singer came second on Australian Idol. Who beat him?",
+    "payload": {
+      "options": [
+        "Anthony Callea",
+        "Guy Sebastian",
+        "Cosima De Vito",
+        "Casey Donovan"
+      ],
+      "audio_cue": true
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "PLAY NOW: What About Me by Shannon Noll. Chorus, about 15 seconds. First season, 2003. https://www.youtube.com/results?search_query=Shannon+Noll+What+About+Me ••• Last clip. Spelling bee is next.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:17:17.26706+00:00"
+  },
+  {
+    "id": "161b7b2b-66bc-4b41-a48d-8dd31f5e0a23",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 31,
+    "prompt": "L3Harris is headquartered in Melbourne. In which country?",
+    "payload": {
+      "options": [
+        "Australia",
+        "USA",
+        "UK",
+        "Canada"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "Melbourne, Florida. Emma and Bec should know this.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:25:21.787344+00:00"
+  },
+  {
+    "id": "c8cb2355-6fed-49f1-a151-fab961ce75c5",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 32,
+    "prompt": "What did the three L's in \"L3\" originally stand for?",
+    "payload": {
+      "options": [
+        "Land, Launch, Logistics",
+        "Level 3 clearance",
+        "Lanza, LaPenta, Lehman",
+        "Lockheed's third division"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "Founders Frank Lanza and Robert LaPenta, plus their backer Lehman Brothers. Merged with Harris in 2019.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:25:55.960772+00:00"
+  },
+  {
+    "id": "bbf3de9b-4ec9-4311-af7c-db071baba010",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 33,
+    "prompt": "Who founded BYD?",
+    "payload": {
+      "options": [
+        "Li Shufu",
+        "William Li",
+        "He Xiaopeng",
+        "Wang Chuanfu"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": "Nick and Ben. He started it in 1995 making phone batteries. The others founded Geely, NIO and XPeng.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:26:26.507352+00:00"
+  },
+  {
+    "id": "a2b0bb13-0baa-4115-8260-690006db3826",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 34,
+    "prompt": "On a film set, what is the \"Abby Singer\"?",
+    "payload": {
+      "options": [
+        "First shot of the day",
+        "Second-last shot of the day",
+        "A reshoot",
+        "The last shot of the day"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:27:07.362985+00:00"
+  },
+  {
+    "id": "56772284-54db-4998-bcd2-8784a2df17ca",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 35,
+    "prompt": "Which Australian architect's motto is \"touch the earth lightly\"?",
+    "payload": {
+      "options": [
+        "Glenn Murcutt",
+        "Harry Seidler",
+        "Robin Gibson",
+        "Peter Stutchbury"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "Damo. Pritzker Prize 2002, still the only Australian winner. Works alone and draws by hand.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:27:52.046819+00:00"
+  },
+  {
+    "id": "c6ea666b-c007-40d6-9e9b-062a5531b53d",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 36,
+    "prompt": "Which bridge famously shook itself apart in the wind in 1940?",
+    "payload": {
+      "options": [
+        "Tay Bridge",
+        "West Gate Bridge",
+        "Tacoma Narrows",
+        "Silver Bridge"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Conor. Brisbane's Story Bridge opened the same year and is still standing.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:28:18.443998+00:00"
+  },
+  {
+    "id": "339bfb54-3230-4b92-9707-8e75e8bf6e1a",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 37,
+    "prompt": "Which US law tightened auditing rules after the Enron collapse?",
+    "payload": {
+      "options": [
+        "Dodd-Frank",
+        "Sarbanes-Oxley",
+        "Glass-Steagall",
+        "Basel III"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "Sheela.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:28:43.575607+00:00"
+  },
+  {
+    "id": "e103a935-0477-4a78-9aa5-b6d421f14328",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 38,
+    "prompt": "In insurance, what is subrogation?",
+    "payload": {
+      "options": [
+        "Insuring another insurer",
+        "Cancelling a policy early",
+        "Splitting a claim between insurers",
+        "Recovering costs from the at-fault party"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 25,
+    "host_notes": "Faraaz.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:29:12.669908+00:00"
+  },
+  {
+    "id": "740e635c-4089-4831-8109-04c8e23725af",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "seq": 43,
+    "prompt": "In Catan, can a development card ever be used on the turn you buy it?",
+    "payload": {
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "One exception: a victory point card that takes you to 10 points is revealed straight away to win.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:32:28.989878+00:00"
+  },
+  {
+    "id": "091e1fd8-1a25-4182-b5a1-0ba6ffce28d7",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "seq": 39,
+    "prompt": "At the 2021 Abu Dhabi GP, where Lewis was robbed, who finished third?",
+    "payload": {
+      "options": [
+        "Valtteri Bottas",
+        "Sergio Pérez",
+        "Carlos Sainz",
+        "Lando Norris"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "Bottas was third in the championship but sixth in the race. Pérez retired. Norris was seventh.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:08:46.97197+00:00"
+  },
+  {
+    "id": "884eeb79-da35-4281-a102-2ed190bb2764",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "seq": 46,
+    "prompt": "A bat and ball cost $1.10. The bat costs $1 more. What does the ball cost?",
+    "payload": {
+      "options": [
+        "10c",
+        "5c",
+        "1c",
+        "15c"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "Ball 5c, bat $1.05.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T06:11:03.631783+00:00"
+  },
+  {
+    "id": "49901bf9-782e-4a00-b33b-c197f3a153a2",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "seq": 39,
+    "prompt": "On a medication chart, what does \"PRN\" mean?",
+    "payload": {
+      "options": [
+        "Before meals",
+        "Every night",
+        "As needed",
+        "By mouth"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Kim and Rachel. Latin: pro re nata.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:29:49.532836+00:00"
+  },
+  {
+    "id": "6b1f0221-9d46-4d38-a507-183915ccabee",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "seq": 40,
+    "prompt": "At the 2021 Abu Dhabi GP, where Lewis was robbed, who finished third?",
+    "payload": {
+      "options": [
+        "Valtteri Bottas",
+        "Sergio Pérez",
+        "Carlos Sainz",
+        "Lando Norris"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "Bottas was third in the championship but sixth in the race. Pérez retired. Norris was seventh.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:30:47.988067+00:00"
+  },
+  {
+    "id": "fea65276-c509-4c34-a7d0-694e0bb50d22",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "seq": 44,
+    "prompt": "What is the answer to Amarantha's riddle in ACOTAR?",
+    "payload": {
+      "options": [
+        "Death",
+        "Love",
+        "Time",
+        "Fear"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 25,
+    "host_notes": "Feyre works it out just in time Under the Mountain. Getting it wrong would have meant death.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:33:00.770981+00:00"
+  },
+  {
+    "id": "79971958-5006-4377-9c44-887ae8a98362",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "seq": 41,
+    "prompt": "Who won the Super Bowl in February 2024?",
+    "payload": {
+      "options": [
+        "49ers",
+        "Eagles",
+        "Chiefs",
+        "Ravens"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "Chiefs 25, 49ers 22 in overtime, in Las Vegas. The Eagles won the year after.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:31:26.265635+00:00"
+  },
+  {
+    "id": "d224daa2-e038-4d81-8110-d48671c20eb4",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "seq": 42,
+    "prompt": "In Catan, how many cards can you hold when a 7 is rolled without discarding?",
+    "payload": {
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": "More than seven and you discard half, rounded down.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:31:50.663441+00:00"
+  },
+  {
+    "id": "c4867155-38e0-4701-939b-cdb2ecce82f9",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "cab20ad6-dd29-465d-9c42-a24b695b3a9c",
+    "seq": 1,
+    "prompt": "In 1932 Australia went to war against which animal, and lost?",
+    "payload": {
+      "options": [
+        "Rabbits",
+        "Emus",
+        "Camels",
+        "Cane toads"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "The Great Emu War, Western Australia. Soldiers with machine guns. The emus won.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T05:57:29.489945+00:00"
+  },
+  {
+    "id": "296e5059-f966-4b5e-a4b7-79ff86d9bc95",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "round_id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "seq": 26,
+    "prompt": "Name this Veronicas song.",
+    "payload": {
+      "options": [
+        "4ever",
+        "Hook Me Up",
+        "Untouched",
+        "Everything I'm Not"
+      ],
+      "audio_cue": true
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "PLAY: Untouched by The Veronicas. String intro, first 15 seconds. https://www.youtube.com/results?search_query=The+Veronicas+Untouched+official",
+    "status": "skipped",
+    "voided": false,
+    "opened_at": "2026-12-05T06:02:02.798827+00:00"
+  },
+  {
+    "id": "202c7029-d31f-443d-8910-a001e7fdae11",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "seq": 45,
+    "prompt": "Which of these is NOT a Sarah J. Maas book?",
+    "payload": {
+      "options": [
+        "A Court of Mist and Fury",
+        "A Court of Silver Flames",
+        "A Court of Blood and Ash",
+        "A Court of Wings and Ruin"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 25,
+    "host_notes": "From Blood and Ash is Jennifer L. Armentrout. The other three are ACOTAR books 2, 5 and 3.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:33:30.283175+00:00"
+  },
+  {
+    "id": "36292e57-1146-4587-ae81-231eaa1ebe6c",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "seq": 46,
+    "prompt": "Fifty Shades of Grey began as fan fiction of what?",
+    "payload": {
+      "options": [
+        "Harry Potter",
+        "The Vampire Diaries",
+        "Twilight",
+        "The Hunger Games"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:34:02.759154+00:00"
+  },
+  {
+    "id": "b6f59f3a-c739-4674-89a3-537cdafbe619",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 53,
+    "prompt": "What is ½ + ⅓?",
+    "payload": {
+      "options": [
+        "⅖",
+        "⅙",
+        "⅚",
+        "⅔"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 30,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:40:18.422705+00:00"
+  },
+  {
+    "id": "02fe5a59-c675-406b-875c-f9b2d35b8b64",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 47,
+    "prompt": "A bat and ball cost $1.10. The bat costs $1 more. What does the ball cost?",
+    "payload": {
+      "options": [
+        "10c",
+        "5c",
+        "1c",
+        "15c"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "Ball 5c, bat $1.05.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:34:57.157805+00:00"
+  },
+  {
+    "id": "61b7b4dc-997b-4e47-8499-5a535ed90635",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 48,
+    "prompt": "How many months have 28 days?",
+    "payload": {
+      "options": [
+        "1",
+        "2",
+        "11",
+        "12"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": "All of them.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:35:51.896803+00:00"
+  },
+  {
+    "id": "d83b1195-2f15-47db-967f-2600bbc18cc4",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 54,
+    "prompt": "A lily pad patch doubles daily and fills the pond on day 48. When was it half full?",
+    "payload": {
+      "options": [
+        "Day 24",
+        "Day 47",
+        "Day 12",
+        "Day 46"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:41:11.025885+00:00"
+  },
+  {
+    "id": "74794834-9310-4e25-b36b-6ba9e82f10eb",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 49,
+    "prompt": "You overtake second place in a race. What position are you in?",
+    "payload": {
+      "options": [
+        "First",
+        "Third",
+        "Second",
+        "Depends"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:36:28.400019+00:00"
+  },
+  {
+    "id": "bb1c0624-7c9b-48fb-8e95-bea3765ee053",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "66e4019b-ff78-4ba0-bf36-fe3d0bea33b4",
+    "seq": 59,
+    "prompt": "Who kept emptying Ben's water bottle at Nick and Kim's wedding?",
+    "payload": {},
+    "correct": [
+      "c1355cc5-20ae-494a-849d-db5fd4e1fa1b"
+    ],
+    "time_limit": 25,
+    "host_notes": "Confession time: it was us.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:44:56.939583+00:00"
+  },
+  {
+    "id": "383ca572-0a13-4a91-bc3d-a9b6bc696c07",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 50,
+    "prompt": "What is 30 divided by ½, plus 10?",
+    "payload": {
+      "options": [
+        "25",
+        "70",
+        "40",
+        "20"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 30,
+    "host_notes": "Dividing by a half doubles it: 60, plus 10.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:37:18.95412+00:00"
+  },
+  {
+    "id": "f787abb3-537d-487e-b9c6-0da55cb75f7d",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 51,
+    "prompt": "How many of each animal did Moses take on the ark?",
+    "payload": {
+      "options": [
+        "None",
+        "1",
+        "2",
+        "7"
+      ],
+      "audio_cue": false
+    },
+    "correct": 0,
+    "time_limit": 20,
+    "host_notes": "It was Noah.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:38:23.477237+00:00"
+  },
+  {
+    "id": "9867a2b5-1f0c-407f-9e5c-794278606888",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "72938729-7a3b-446c-bca7-e7e8a303761d",
+    "seq": 60,
+    "prompt": "Which Sydney Harbour island was once officially renamed Biloela?",
+    "payload": {
+      "options": [
+        "Goat Island",
+        "Shark Island",
+        "Cockatoo Island",
+        "Fort Denison"
+      ],
+      "audio_cue": false
+    },
+    "correct": 2,
+    "time_limit": 30,
+    "host_notes": "Renamed in 1871 to shake off its convict past. Biloela means cockatoo.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:46:42.632404+00:00"
+  },
+  {
+    "id": "2ebb0dc1-17bc-4158-96cc-84b09c440c13",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "seq": 52,
+    "prompt": "A nurse counts 18 beats in 15 seconds. What's the heart rate?",
+    "payload": {
+      "options": [
+        "54",
+        "64",
+        "90",
+        "72"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 30,
+    "host_notes": "Kim, this is the only maths you do at work. 18 × 4.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:39:26.156367+00:00"
+  },
+  {
+    "id": "ab8e51ec-e943-4cb9-9bd0-bbe0ce9440f1",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "66e4019b-ff78-4ba0-bf36-fe3d0bea33b4",
+    "seq": 55,
+    "prompt": "Who will be the last one standing tonight?",
+    "payload": {},
+    "correct": [
+      "7a98c596-3798-436c-adc9-394569626572",
+      "e61acad9-b903-4e7d-95e3-08d65d8ae6a4"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:42:42.038586+00:00"
+  },
+  {
+    "id": "05d8eea4-5a3d-4bee-9d75-67746e0a41c4",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "66e4019b-ff78-4ba0-bf36-fe3d0bea33b4",
+    "seq": 56,
+    "prompt": "Who sends the most \"just circling back\" emails?",
+    "payload": {},
+    "correct": [
+      "7a98c596-3798-436c-adc9-394569626572"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:43:17.333165+00:00"
+  },
+  {
+    "id": "d9780e21-a1b8-47bd-b5af-ff1b2ad89477",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "66e4019b-ff78-4ba0-bf36-fe3d0bea33b4",
+    "seq": 57,
+    "prompt": "Who would move back to Biloela tomorrow if they could?",
+    "payload": {},
+    "correct": [
+      "c1355cc5-20ae-494a-849d-db5fd4e1fa1b"
+    ],
+    "time_limit": 25,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:43:51.647357+00:00"
+  },
+  {
+    "id": "0c8f5b5a-517c-47cc-8dea-ae240ed15df6",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "66e4019b-ff78-4ba0-bf36-fe3d0bea33b4",
+    "seq": 58,
+    "prompt": "Who has dropped a needle on their own shoe five times?",
+    "payload": {},
+    "correct": [
+      "b4b8dc0c-5bf5-4905-a849-2a41d937f08c"
+    ],
+    "time_limit": 25,
+    "host_notes": "It's Kim. Rachel, you're cleared.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T10:44:25.359182+00:00"
+  },
+  {
+    "id": "91e50e34-775c-49a8-b9a4-5da48135850b",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "aabb4ec9-584d-4f4f-90ed-50b9b35e4e49",
+    "seq": 1,
+    "prompt": "Rank the team names, best first.",
+    "payload": {},
+    "correct": [
+      {
+        "rank": 1,
+        "votes": 9,
+        "firsts": 3,
+        "points": 1000,
+        "team_id": "08ebceee-b4c9-4239-80a5-c4dd7986aeec"
+      },
+      {
+        "rank": 2,
+        "votes": 10,
+        "firsts": 5,
+        "points": 667,
+        "team_id": "cf04a468-ccc5-47a6-83bf-414d1f94103d"
+      },
+      {
+        "rank": 3,
+        "votes": 10,
+        "firsts": 4,
+        "points": 333,
+        "team_id": "2e991072-8e06-481b-a1ab-21bf3c4fe0f3"
+      },
+      {
+        "rank": 4,
+        "votes": 10,
+        "firsts": 1,
+        "points": 0,
+        "team_id": "809bc318-9b23-4683-a2f2-61b16d46d06e"
+      }
+    ],
+    "time_limit": 60,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T09:57:22.469974+00:00"
+  },
+  {
+    "id": "1a48a677-e205-42dd-8712-33a8012de849",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "2c732fa7-201f-4e4a-8f6a-ea309ac083be",
+    "seq": 2,
+    "prompt": "In 1932 Australia went to war against which animal, and lost?",
+    "payload": {
+      "options": [
+        "Rabbits",
+        "Emus",
+        "Camels",
+        "Cane toads"
+      ],
+      "audio_cue": false
+    },
+    "correct": 1,
+    "time_limit": 20,
+    "host_notes": "The Great Emu War, Western Australia. Soldiers with machine guns. The emus won.",
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T09:58:12.419298+00:00"
+  },
+  {
+    "id": "702b0b6e-0e24-4bb4-bc6c-1849b54d09c6",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "round_id": "2c732fa7-201f-4e4a-8f6a-ea309ac083be",
+    "seq": 5,
+    "prompt": "Nintendo was founded in 1889. What did it sell?",
+    "payload": {
+      "options": [
+        "Toy soldiers",
+        "Fireworks",
+        "Sake",
+        "Playing cards"
+      ],
+      "audio_cue": false
+    },
+    "correct": 3,
+    "time_limit": 20,
+    "host_notes": null,
+    "status": "closed",
+    "voided": false,
+    "opened_at": "2026-12-05T09:59:45.502142+00:00"
+  }
+]
