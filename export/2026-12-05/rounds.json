@@ -1,0 +1,223 @@
+[
+  {
+    "id": "9d8aa9ee-5d00-4e21-a2ea-2ed23b6a6b5f",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 6,
+    "title": "Name that tune",
+    "type": "music",
+    "mode": "team",
+    "config": {}
+  },
+  {
+    "id": "cab20ad6-dd29-465d-9c42-a24b695b3a9c",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 1,
+    "title": "Wait, what?",
+    "type": "multiple_choice",
+    "mode": "team",
+    "config": {}
+  },
+  {
+    "id": "324d8076-0cac-46be-8ee0-b626cc552189",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 2,
+    "title": "Who in this room",
+    "type": "who_in_room",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "e8985810-8f79-4645-ab14-9e7dd87658ea",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 3,
+    "title": "Blurry memes",
+    "type": "picture_reveal",
+    "mode": "team",
+    "config": {
+      "effect": "blur"
+    }
+  },
+  {
+    "id": "7e1db276-b4b3-4aad-9b7c-bba0f0aca20a",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 4,
+    "title": "Closest wins",
+    "type": "closest_wins",
+    "mode": "team",
+    "config": {}
+  },
+  {
+    "id": "1c3b681f-76e0-475d-9756-47b4416b0bd3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 5,
+    "title": "Name that tune",
+    "type": "music",
+    "mode": "team",
+    "config": {}
+  },
+  {
+    "id": "4594c501-d328-45fa-8539-3b01656d8ccc",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 7,
+    "title": "Day jobs",
+    "type": "multiple_choice",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "ffa5b81a-08bb-44c9-81eb-95f720dc60cc",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 8,
+    "title": "Hobbies",
+    "type": "multiple_choice",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "76fe8501-9155-4a4f-b00f-4f9f0474a0f8",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 9,
+    "title": "Smarter than a Year 7?",
+    "type": "multiple_choice",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "f9b8d5e1-fe72-4876-8530-418af7a1ad5d",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 10,
+    "title": "Who in this room, part 2",
+    "type": "who_in_room",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "93a934f9-866e-491f-84cc-f82bc56fa7d3",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 11,
+    "title": "Final wager",
+    "type": "final_wager",
+    "mode": "team",
+    "config": {
+      "category": "Biloela"
+    }
+  },
+  {
+    "id": "233dc82f-6723-4396-9a71-a883aecc3c7f",
+    "game_id": "cc0219cd-b758-402b-a9af-a46ff3d1d95a",
+    "ord": 6,
+    "title": "Spelling Bee",
+    "type": "spelling_knockout",
+    "mode": "solo",
+    "config": {
+      "lives": 2,
+      "time_limit": 25
+    }
+  },
+  {
+    "id": "2c732fa7-201f-4e4a-8f6a-ea309ac083be",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 2,
+    "title": "Wait, what?",
+    "type": "multiple_choice",
+    "mode": "team",
+    "config": {}
+  },
+  {
+    "id": "da8a4903-7bf5-4f8a-8e17-17b8746d452a",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 3,
+    "title": "Who in this room",
+    "type": "who_in_room",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "8de46484-e251-49bb-8ba8-4ed1942cb6c2",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 4,
+    "title": "Blurry memes",
+    "type": "picture_reveal",
+    "mode": "team",
+    "config": {
+      "effect": "blur"
+    }
+  },
+  {
+    "id": "a85aa1ac-b4d8-44d0-9bf4-f0b88bc59405",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 5,
+    "title": "Closest wins",
+    "type": "closest_wins",
+    "mode": "team",
+    "config": {}
+  },
+  {
+    "id": "8e9ab3d8-e8a8-4c1a-b282-9e4b77f20863",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 8,
+    "title": "General knowledge",
+    "type": "multiple_choice",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "83f36df7-aea7-40d0-b3df-44a94a29a0a6",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 9,
+    "title": "Pot luck",
+    "type": "multiple_choice",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "7cb0254a-5361-4636-b0ba-1db938ddcc3a",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 10,
+    "title": "Smarter than a Fifth Grader?",
+    "type": "multiple_choice",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "66e4019b-ff78-4ba0-bf36-fe3d0bea33b4",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 11,
+    "title": "Who in this room, part 2",
+    "type": "who_in_room",
+    "mode": "solo",
+    "config": {}
+  },
+  {
+    "id": "72938729-7a3b-446c-bca7-e7e8a303761d",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 12,
+    "title": "Final wager",
+    "type": "final_wager",
+    "mode": "team",
+    "config": {
+      "category": "Biloela"
+    }
+  },
+  {
+    "id": "248db01c-67fd-4973-91d4-07f6ace90d3b",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 7,
+    "title": "Spelling Bee",
+    "type": "spelling_knockout",
+    "mode": "solo",
+    "config": {
+      "lives": 2,
+      "time_limit": 25
+    }
+  },
+  {
+    "id": "aabb4ec9-584d-4f4f-90ed-50b9b35e4e49",
+    "game_id": "7faffba5-d995-4b79-a069-a38b60cad48e",
+    "ord": 1,
+    "title": "Name your team",
+    "type": "team_names",
+    "mode": "solo",
+    "config": {}
+  }
+]
